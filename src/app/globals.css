@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+
+@theme {
+  --color-ivory: #FAF8FC;
+  --color-beige: #EAE2F3;
+  --color-champagne: #C7B1DF;
+  --color-rose-muted: #DFC4E6;
+  --color-espresso: #2E1A47;
+  --color-espresso-light: #4D3A66;
+  --color-espresso-muted: #735F8C;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8FC;
+    color: #2E1A47;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8FC;
+    color: #2E1A47;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-serif {
+    font-family: var(--font-serif);
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8FC;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C7B1DF;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2E1A47;
+}

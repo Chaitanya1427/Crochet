@@ -1,0 +1,75 @@
+import React from "react";
+import type { Metadata } from "next";
+import { prisma } from "@/lib/prisma";
+import { CatalogBrowser } from "@/components/store/CatalogBrowser";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Shop All Collections",
+  description:
+    "Explore the complete CuratedByPoosha catalog across handcrafted crochet items, artificial jewellery, home decor, and hand-poured candles.",
+};
+
+export default async function ShopAllPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    q?: string;
+    newArrivals?: string;
+    bestSellers?: string;
+    featured?: string;
+  }>;
+}) {
+  const sp = await searchParams;
+  const [products, categories] = await Promise.all([
+    prisma.product.findMany({
+      where: { isActive: true },
+      orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+      include: {
+        category: true,
+        subcategory: true,
+        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
+        variants: { where: { isActive: true } },
+        reviews: { where: { isPublished: true }, select: { rating: true } },
+      },
+    }),
+    prisma.category.findMany({
+      where: { isActive: true },
+      orderBy: { sortOrder: "asc" },
+      include: {
+        subcategories: {
+          where: { isActive: true },
+          orderBy: { sortOrder: "asc" },
+        },
+      },
+    }),
+  ]);
+
+  return (
+    <div className="bg-[#FAF8FC]">
+      <section className="border-b border-[#EAE2F3] bg-white/60 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#735F8C]">
+            CuratedByPoosha Boutique
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+            {sp.q ? `Search Results for "${sp.q}"` : "Shop All Collections"}
+          </h1>
+          <p className="text-sm sm:text-base text-[#4D3A66] max-w-2xl mx-auto">
+            Handcrafted crochet jewellery, fashion accessories & decor, refined artificial jewellery, tactile decor, and botanical soy candles — thoughtfully curated in small batches.
+          </p>
+        </div>
+      </section>
+
+      <CatalogBrowser
+        initialProducts={products}
+        categories={categories}
+        initialSearch={sp.q || ""}
+        initialNewArrivals={sp.newArrivals === "true"}
+        initialBestSellers={sp.bestSellers === "true"}
+        initialFeatured={sp.featured === "true"}
+      />
+    </div>
+  );
+}

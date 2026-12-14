@@ -1,0 +1,32 @@
+import React from "react";
+import type { Metadata } from "next";
+import { getNavigationData } from "@/lib/store-data";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Terms and Conditions",
+  description: "Terms of service and order policies for CuratedByPoosha.",
+};
+
+export default async function TermsPage() {
+  const { settings } = await getNavigationData();
+
+  return (
+    <div className="bg-[#FAF8FC] py-14 sm:py-20">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="border-b border-[#EAE2F3] pb-6 space-y-2">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            Legal & Service
+          </p>
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+            Terms and Conditions
+          </h1>
+        </div>
+        <div className="bg-white rounded-2xl border border-[#EAE2F3] p-7 sm:p-9 space-y-4 text-sm text-[#4D3A66] leading-relaxed whitespace-pre-line">
+          {settings.termsConditions}
+        </div>
+      </div>
+    </div>
+  );
+}

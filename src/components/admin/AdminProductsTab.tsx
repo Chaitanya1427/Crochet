@@ -1,0 +1,698 @@
+"use client";
+
+import React, { useState } from "react";
+import { Plus, Pencil, Trash2, Upload, X } from "lucide-react";
+import { useStore } from "@/components/Providers";
+import { formatINR } from "@/lib/format";
+
+export interface AdminCategory {
+  id: string;
+  name: string;
+  slug: string;
+  subcategories: Array<{ id: string; name: string; slug: string }>;
+}
+
+export interface AdminProduct {
+  id: string;
+  title: string;
+  slug: string;
+  shortDescription: string;
+  description: string;
+  price: number;
+  originalPrice: number | null;
+  sku: string;
+  material: string;
+  color: string;
+  dimensions: string | null;
+  weight: string | null;
+  careInstructions: string | null;
+  stock: number;
+  lowStockThreshold: number;
+  isFeatured: boolean;
+  isBestSeller: boolean;
+  isNewArrival: boolean;
+  isActive: boolean;
+  isDemo: boolean;
+  videoUrl?: string | null;
+  categoryId: string;
+  subcategoryId: string | null;
+  category: { id: string; name: string };
+  subcategory?: { id: string; name: string } | null;
+  images: Array<{ id?: string; url: string; alt: string; isPrimary?: boolean }>;
+  variants: Array<{
+    id?: string;
+    name: string;
+    colorName?: string | null;
+    colorHex?: string | null;
+    sku?: string;
+    priceDelta: number;
+    stock: number;
+  }>;
+}
+
+const EMPTY_FORM = {
+  id: "",
+  title: "",
+  shortDescription: "",
+  description: "",
+  price: 999,
+  originalPrice: "",
+  sku: "",
+  material: "Mercerized Cotton & Brass",
+  color: "Warm Ivory",
+  dimensions: "",
+  weight: "",
+  careInstructions: "",
+  stock: 10,
+  lowStockThreshold: 5,
+  categoryId: "",
+  subcategoryId: "",
+  isFeatured: false,
+  isBestSeller: false,
+  isNewArrival: true,
+  isActive: true,
+  isDemo: false,
+  videoUrl: "",
+  images: [] as Array<{ url: string; alt: string; isPrimary?: boolean }>,
+  variants: [] as Array<{
+    name: string;
+    colorName?: string | null;
+    colorHex?: string | null;
+    priceDelta: number;
+    stock: number;
+  }>,
+};
+
+export function AdminProductsTab({
+  products,
+  categories,
+  onReload,
+}: {
+  products: AdminProduct[];
+  categories: AdminCategory[];
+  onReload: () => Promise<void>;
+}) {
+  const { showToast } = useStore();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const openNew = () => {
+    setForm({
+      ...EMPTY_FORM,
+      categoryId: categories[0]?.id || "",
+      subcategoryId: categories[0]?.subcategories[0]?.id || "",
+    });
+    setModalOpen(true);
+  };
+
+  const openEdit = (p: AdminProduct) => {
+    setForm({
+      id: p.id,
+      title: p.title,
+      shortDescription: p.shortDescription,
+      description: p.description,
+      price: p.price,
+      originalPrice: p.originalPrice ? String(p.originalPrice) : "",
+      sku: p.sku,
+      material: p.material,
+      color: p.color,
+      dimensions: p.dimensions || "",
+      weight: p.weight || "",
+      careInstructions: p.careInstructions || "",
+      stock: p.stock,
+      lowStockThreshold: p.lowStockThreshold,
+      categoryId: p.categoryId,
+      subcategoryId: p.subcategoryId || "",
+      isFeatured: p.isFeatured,
+      isBestSeller: p.isBestSeller,
+      isNewArrival: p.isNewArrival,
+      isActive: p.isActive,
+      isDemo: p.isDemo,
+      videoUrl: p.videoUrl || "",
+      images: p.images.map((i) => ({ url: i.url, alt: i.alt, isPrimary: i.isPrimary })),
+      variants: p.variants.map((v) => ({
+        name: v.name,
+        colorName: v.colorName,
+        colorHex: v.colorHex,
+        priceDelta: v.priceDelta,
+        stock: v.stock,
+      })),
+    });
+    setModalOpen(true);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+    setUploading(true);
+    try {
+      for (const file of Array.from(files)) {
+        const fd = new FormData();
+        fd.append("file", file);
+        const res = await fetch("/api/upload", { method: "POST", body: fd });
+        const data = await res.json();
+        if (res.ok && data.url) {
+          setForm((f) => ({
+            ...f,
+            images: [
+              ...f.images,
+              { url: data.url, alt: f.title || "Product photo", isPrimary: f.images.length === 0 },
+            ],
+          }));
+        } else {
+          showToast(data.error || "Upload failed", "error");
+        }
+      }
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleVideoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const res = await fetch("/api/upload", { method: "POST", body: fd });
+      const data = await res.json();
+      if (res.ok && data.url) {
+        setForm((f) => ({ ...f, videoUrl: data.url }));
+        showToast("Product video uploaded!");
+      } else {
+        showToast(data.error || "Video upload failed", "error");
+      }
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const payload = {
+        ...form,
+        price: Number(form.price),
+        originalPrice: form.originalPrice ? Number(form.originalPrice) : null,
+        stock: Number(form.stock),
+        lowStockThreshold: Number(form.lowStockThreshold),
+        subcategoryId: form.subcategoryId || null,
+      };
+      const res = await fetch(
+        form.id ? `/api/products/${form.id}` : "/api/products",
+        {
+          method: form.id ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        }
+      );
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Could not save product", "error");
+        return;
+      }
+      showToast(form.id ? "Product updated" : "Product created");
+      setModalOpen(false);
+      await onReload();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string, title: string) => {
+    if (!confirm(`Delete or archive "${title}"?`)) return;
+    const res = await fetch(`/api/products/${id}`, { method: "DELETE" });
+    const data = await res.json();
+    if (res.ok) {
+      showToast(data.message || "Product removed");
+      await onReload();
+    } else {
+      showToast(data.error || "Could not delete product", "error");
+    }
+  };
+
+  const selectedCatObj = categories.find((c) => c.id === form.categoryId);
+  const filtered = products.filter(
+    (p) =>
+      p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      p.category.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search products by name, SKU, or category..."
+          className="w-full sm:w-80 px-4 py-2.5 rounded-md border border-[#C7B1DF] bg-white text-sm"
+        />
+        <button
+          type="button"
+          onClick={openNew}
+          className="px-5 py-2.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2"
+        >
+          <Plus className="w-4 h-4" />
+          Add New Product
+        </button>
+      </div>
+
+      <div className="bg-white rounded-xl border border-[#EAE2F3] overflow-x-auto">
+        <table className="w-full text-left text-sm">
+          <thead className="bg-[#FAF8FC] border-b border-[#EAE2F3] text-xs uppercase tracking-wider text-[#735F8C]">
+            <tr>
+              <th className="px-4 py-3">Product</th>
+              <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Price</th>
+              <th className="px-4 py-3">Stock</th>
+              <th className="px-4 py-3">Flags</th>
+              <th className="px-4 py-3 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-[#EAE2F3]">
+            {filtered.map((p) => (
+              <tr key={p.id} className="hover:bg-[#FAF8FC]/60">
+                <td className="px-4 py-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={p.images[0]?.url || "/images/categories/crochet-jewelry.jpg"}
+                      alt={p.title}
+                      className="w-11 h-12 object-cover rounded bg-[#EAE2F3]"
+                    />
+                    <div>
+                      <p className="font-medium text-[#2E1A47]">{p.title}</p>
+                      <p className="text-xs text-[#735F8C]">SKU: {p.sku}</p>
+                    </div>
+                  </div>
+                </td>
+                <td className="px-4 py-3 text-xs text-[#4D3A66]">
+                  {p.category.name}
+                  {p.subcategory ? ` / ${p.subcategory.name}` : ""}
+                </td>
+                <td className="px-4 py-3 font-medium">
+                  {formatINR(p.price)}
+                  {p.originalPrice && (
+                    <span className="block text-xs text-[#735F8C] line-through">
+                      {formatINR(p.originalPrice)}
+                    </span>
+                  )}
+                </td>
+                <td className="px-4 py-3">
+                  <span
+                    className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      p.stock <= p.lowStockThreshold
+                        ? "bg-amber-100 text-amber-900"
+                        : "bg-emerald-50 text-emerald-800"
+                    }`}
+                  >
+                    {p.stock}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-[11px] space-x-1">
+                  {!p.isActive && (
+                    <span className="px-2 py-0.5 rounded bg-red-100 text-red-800">Hidden</span>
+                  )}
+                  {p.isFeatured && (
+                    <span className="px-2 py-0.5 rounded bg-[#EAE2F3]">Featured</span>
+                  )}
+                  {p.isBestSeller && (
+                    <span className="px-2 py-0.5 rounded bg-[#DFC4E6]/50">Best</span>
+                  )}
+                  {p.isNewArrival && (
+                    <span className="px-2 py-0.5 rounded bg-[#C7B1DF]/40">New</span>
+                  )}
+                </td>
+                <td className="px-4 py-3 text-right space-x-2 whitespace-nowrap">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(p)}
+                    className="p-1.5 text-[#2E1A47] hover:bg-[#EAE2F3] rounded"
+                    aria-label="Edit product"
+                  >
+                    <Pencil className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(p.id, p.title)}
+                    className="p-1.5 text-red-700 hover:bg-red-50 rounded"
+                    aria-label="Delete product"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Product Add/Edit Modal */}
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 bg-[#2E1A47]/50 flex items-center justify-center p-4 overflow-y-auto">
+          <form
+            onSubmit={handleSave}
+            className="bg-[#FAF8FC] w-full max-w-3xl rounded-2xl border border-[#C7B1DF] p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between pb-3 border-b border-[#EAE2F3]">
+              <h3 className="font-serif text-3xl text-[#2E1A47]">
+                {form.id ? "Edit Product" : "Add New Product"}
+              </h3>
+              <button type="button" onClick={() => setModalOpen(false)}>
+                <X className="w-5 h-5 text-[#2E1A47]" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Product Title *</label>
+                <input
+                  type="text"
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">SKU</label>
+                <input
+                  type="text"
+                  value={form.sku}
+                  onChange={(e) => setForm({ ...form, sku: e.target.value })}
+                  placeholder="Auto-generated if blank"
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Category *</label>
+                <select
+                  value={form.categoryId}
+                  onChange={(e) => {
+                    const cat = categories.find((c) => c.id === e.target.value);
+                    setForm({
+                      ...form,
+                      categoryId: e.target.value,
+                      subcategoryId: cat?.subcategories[0]?.id || "",
+                    });
+                  }}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                >
+                  {categories.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Subcategory</label>
+                <select
+                  value={form.subcategoryId}
+                  onChange={(e) => setForm({ ...form, subcategoryId: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                >
+                  <option value="">None</option>
+                  {(selectedCatObj?.subcategories || []).map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Price (₹) *</label>
+                <input
+                  type="number"
+                  required
+                  min={1}
+                  value={form.price}
+                  onChange={(e) => setForm({ ...form, price: Number(e.target.value) })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Original Price (₹)</label>
+                <input
+                  type="number"
+                  value={form.originalPrice}
+                  onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Stock *</label>
+                <input
+                  type="number"
+                  required
+                  min={0}
+                  value={form.stock}
+                  onChange={(e) => setForm({ ...form, stock: Number(e.target.value) })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Low Stock Alert</label>
+                <input
+                  type="number"
+                  min={0}
+                  value={form.lowStockThreshold}
+                  onChange={(e) =>
+                    setForm({ ...form, lowStockThreshold: Number(e.target.value) })
+                  }
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Material</label>
+                <input
+                  type="text"
+                  value={form.material}
+                  onChange={(e) => setForm({ ...form, material: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-[#4D3A66] mb-1">Color</label>
+                <input
+                  type="text"
+                  value={form.color}
+                  onChange={(e) => setForm({ ...form, color: e.target.value })}
+                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs text-[#4D3A66] mb-1">Short Description</label>
+              <input
+                type="text"
+                required
+                value={form.shortDescription}
+                onChange={(e) => setForm({ ...form, shortDescription: e.target.value })}
+                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs text-[#4D3A66] mb-1">Full Description</label>
+              <textarea
+                rows={3}
+                required
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+              />
+            </div>
+
+            {/* Image Upload Manager */}
+            <div className="bg-white rounded-xl border border-[#EAE2F3] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs uppercase tracking-wider font-semibold text-[#2E1A47]">
+                  Product Photography ({form.images.length})
+                </span>
+                <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  {uploading ? "Uploading..." : "Upload Images"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleImageUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {form.images.map((img, idx) => (
+                  <div key={idx} className="relative w-20 h-24 rounded border border-[#EAE2F3] overflow-hidden">
+                    <img src={img.url} alt={img.alt} className="w-full h-full object-cover" />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((f) => ({
+                          ...f,
+                          images: f.images.filter((_, i) => i !== idx),
+                        }))
+                      }
+                      className="absolute top-1 right-1 p-0.5 rounded-full bg-white text-red-700"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <div className="pt-3 border-t border-[#EAE2F3] flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <input
+                  type="text"
+                  value={form.videoUrl}
+                  onChange={(e) => setForm({ ...form, videoUrl: e.target.value })}
+                  placeholder="Optional product video URL or upload MP4/WebM..."
+                  className="flex-1 px-3 py-1.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-xs"
+                />
+                <label className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-[#2E1A47] text-[#2E1A47] text-xs cursor-pointer">
+                  <Upload className="w-3.5 h-3.5" />
+                  Upload Video
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    onChange={handleVideoUpload}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+            </div>
+
+            {/* Variants */}
+            <div className="bg-white rounded-xl border border-[#EAE2F3] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs uppercase tracking-wider font-semibold text-[#2E1A47]">
+                  Product Variants ({form.variants.length})
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm((f) => ({
+                      ...f,
+                      variants: [
+                        ...f.variants,
+                        { name: "Standard Edition", colorName: "", colorHex: "#FAF8FC", priceDelta: 0, stock: 5 },
+                      ],
+                    }))
+                  }
+                  className="text-xs underline font-medium text-[#2E1A47]"
+                >
+                  + Add Variant
+                </button>
+              </div>
+              {form.variants.map((v, idx) => (
+                <div key={idx} className="grid grid-cols-4 gap-2 items-center">
+                  <input
+                    type="text"
+                    value={v.name}
+                    onChange={(e) => {
+                      const next = [...form.variants];
+                      next[idx].name = e.target.value;
+                      setForm({ ...form, variants: next });
+                    }}
+                    placeholder="Variant name"
+                    className="col-span-2 px-2.5 py-1.5 rounded border border-[#C7B1DF] text-xs"
+                  />
+                  <input
+                    type="number"
+                    value={v.priceDelta}
+                    onChange={(e) => {
+                      const next = [...form.variants];
+                      next[idx].priceDelta = Number(e.target.value);
+                      setForm({ ...form, variants: next });
+                    }}
+                    placeholder="Price +₹"
+                    className="px-2.5 py-1.5 rounded border border-[#C7B1DF] text-xs"
+                  />
+                  <div className="flex items-center gap-1">
+                    <input
+                      type="number"
+                      value={v.stock}
+                      onChange={(e) => {
+                        const next = [...form.variants];
+                        next[idx].stock = Number(e.target.value);
+                        setForm({ ...form, variants: next });
+                      }}
+                      placeholder="Stock"
+                      className="w-full px-2.5 py-1.5 rounded border border-[#C7B1DF] text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setForm((f) => ({
+                          ...f,
+                          variants: f.variants.filter((_, i) => i !== idx),
+                        }))
+                      }
+                      className="text-red-700 p-1"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Flags */}
+            <div className="flex flex-wrap gap-5 text-sm">
+              {[
+                { key: "isActive" as const, label: "Visible on Storefront" },
+                { key: "isFeatured" as const, label: "Featured" },
+                { key: "isBestSeller" as const, label: "Best Seller" },
+                { key: "isNewArrival" as const, label: "New Arrival" },
+                { key: "isDemo" as const, label: "Demo Sample" },
+              ].map((flag) => (
+                <label key={flag.key} className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={form[flag.key]}
+                    onChange={(e) => setForm({ ...form, [flag.key]: e.target.checked })}
+                    className="accent-[#2E1A47]"
+                  />
+                  {flag.label}
+                </label>
+              ))}
+            </div>
+
+            <div className="flex justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="px-5 py-2.5 rounded-md border border-[#C7B1DF] text-xs uppercase tracking-wider"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="px-6 py-2.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold"
+              >
+                {saving ? "Saving..." : "Save Product"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}
