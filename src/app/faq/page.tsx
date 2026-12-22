@@ -15,13 +15,13 @@ export default async function FaqPage() {
   const faqs = safeJsonParse<Array<{ q: string; a: string }>>(settings.faqJson, []);
 
   return (
-    <div className="bg-[#FAF8FC] py-14 sm:py-20">
+    <div className="bg-[#FFFDF8] py-14 sm:py-20">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="text-center space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             Support & Guidance
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
             Frequently Asked Questions
           </h1>
         </div>
@@ -30,10 +30,10 @@ export default async function FaqPage() {
           {faqs.map((item, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-2"
+              className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-2"
             >
-              <h2 className="font-serif text-2xl text-[#2E1A47]">{item.q}</h2>
-              <p className="text-sm text-[#4D3A66] leading-relaxed">{item.a}</p>
+              <h2 className="font-serif text-2xl text-[#5E2B7A]">{item.q}</h2>
+              <p className="text-sm text-[#6F4B86] leading-relaxed">{item.a}</p>
             </div>
           ))}
         </div>

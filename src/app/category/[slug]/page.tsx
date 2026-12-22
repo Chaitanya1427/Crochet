@@ -90,19 +90,19 @@ export default async function CategoryPage({
   });
 
   return (
-    <div className="bg-[#FAF8FC]">
+    <div className="bg-[#FFFDF8]">
       {/* Category Editorial Banner */}
-      <section className="relative border-b border-[#EAE2F3] bg-white/60">
+      <section className="relative border-b border-[#F3E8FA] bg-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <p className="text-[11px] uppercase tracking-[0.25em] text-[#735F8C]">
+              <p className="text-[11px] uppercase tracking-[0.25em] text-[#8A65A3]">
                 Curated Collection · {products.length} {products.length === 1 ? "Piece" : "Pieces"}
               </p>
-              <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+              <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
                 {category.name}
               </h1>
-              <p className="text-sm sm:text-base text-[#4D3A66] leading-relaxed max-w-2xl">
+              <p className="text-sm sm:text-base text-[#6F4B86] leading-relaxed max-w-2xl">
                 {category.description}
               </p>
 
@@ -112,8 +112,8 @@ export default async function CategoryPage({
                     href={`/category/${category.slug}`}
                     className={`px-3.5 py-1.5 rounded-full text-xs transition-colors ${
                       !sp.subcategory
-                        ? "bg-[#2E1A47] text-[#FAF8FC]"
-                        : "bg-[#EAE2F3]/70 text-[#2E1A47] hover:bg-[#C7B1DF]/70"
+                        ? "bg-[#5E2B7A] text-[#FFFDF8]"
+                        : "bg-[#F3E8FA]/70 text-[#5E2B7A] hover:bg-[#D8B8EB]/70"
                     }`}
                   >
                     Shop All
@@ -128,10 +128,10 @@ export default async function CategoryPage({
                       }
                       className={`px-3.5 py-1.5 rounded-full text-xs transition-colors ${
                         sp.subcategory === sub.slug
-                          ? "bg-[#2E1A47] text-[#FAF8FC]"
+                          ? "bg-[#5E2B7A] text-[#FFFDF8]"
                           : sub.slug === "customize-crochet"
-                          ? "bg-[#DFC4E6]/60 text-[#2E1A47] font-semibold hover:bg-[#DFC4E6]"
-                          : "bg-[#EAE2F3]/70 text-[#2E1A47] hover:bg-[#C7B1DF]/70"
+                          ? "bg-[#E7CFF2]/60 text-[#5E2B7A] font-semibold hover:bg-[#E7CFF2]"
+                          : "bg-[#F3E8FA]/70 text-[#5E2B7A] hover:bg-[#D8B8EB]/70"
                       }`}
                     >
                       {sub.name}
@@ -144,9 +144,9 @@ export default async function CategoryPage({
                 <div className="pt-2">
                   <Link
                     href="/customize-crochet"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#3F2561] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.16em] font-semibold hover:bg-[#4A1F63] transition-colors"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#C7B1DF]" />
+                    <Sparkles className="w-3.5 h-3.5 text-[#D8B8EB]" />
                     <span>Upload Photo to Customize Crochet</span>
                   </Link>
                 </div>
@@ -154,7 +154,7 @@ export default async function CategoryPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="aspect-[16/10] rounded-xl overflow-hidden border border-[#C7B1DF]/50 bg-[#EAE2F3]">
+              <div className="aspect-[16/10] rounded-xl overflow-hidden border border-[#D8B8EB]/50 bg-[#F3E8FA]">
                 <img
                   src={category.bannerImage}
                   alt={category.name}

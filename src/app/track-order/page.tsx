@@ -79,23 +79,23 @@ function TrackOrderInner() {
   const currentStageIndex = order ? STAGES.indexOf(order.status) : -1;
 
   return (
-    <div className="bg-[#FAF8FC] min-h-[75vh] py-12 sm:py-16">
+    <div className="bg-[#FFFDF8] min-h-[75vh] py-12 sm:py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="text-center space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             Live Parcel Status
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
             Track Your Order
           </h1>
-          <p className="text-sm text-[#4D3A66]">
+          <p className="text-sm text-[#6F4B86]">
             Enter your Order ID (e.g. CBP-2026-1001) and the email or mobile number used at checkout.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white rounded-xl border border-[#EAE2F3] p-6 grid grid-cols-1 sm:grid-cols-12 gap-3"
+          className="bg-white rounded-xl border border-[#F3E8FA] p-6 grid grid-cols-1 sm:grid-cols-12 gap-3"
         >
           <input
             type="text"
@@ -103,7 +103,7 @@ function TrackOrderInner() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="Order ID (CBP-...)"
-            className="sm:col-span-5 px-3.5 py-3 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm uppercase"
+            className="sm:col-span-5 px-3.5 py-3 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm uppercase"
           />
           <input
             type="text"
@@ -111,12 +111,12 @@ function TrackOrderInner() {
             value={contact}
             onChange={(e) => setContact(e.target.value)}
             placeholder="Email or Mobile Number"
-            className="sm:col-span-5 px-3.5 py-3 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="sm:col-span-5 px-3.5 py-3 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
           <button
             type="submit"
             disabled={loading}
-            className="sm:col-span-2 py-3 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-1.5"
+            className="sm:col-span-2 py-3 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold flex items-center justify-center gap-1.5"
           >
             <Search className="w-3.5 h-3.5" />
             {loading ? "..." : "Track"}
@@ -130,15 +130,15 @@ function TrackOrderInner() {
         )}
 
         {order && (
-          <div className="bg-white rounded-2xl border border-[#C7B1DF] p-6 sm:p-8 space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE2F3]">
+          <div className="bg-white rounded-2xl border border-[#D8B8EB] p-6 sm:p-8 space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F3E8FA]">
               <div>
-                <h2 className="font-serif text-3xl text-[#2E1A47]">{order.orderNumber}</h2>
-                <p className="text-xs text-[#735F8C]">
+                <h2 className="font-serif text-3xl text-[#5E2B7A]">{order.orderNumber}</h2>
+                <p className="text-xs text-[#8A65A3]">
                   Delivering to {order.customerName} · {order.shippingCity}, {order.shippingState} - {order.shippingPincode}
                 </p>
               </div>
-              <span className="px-3.5 py-1.5 rounded-full bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold">
                 {order.status}
               </span>
             </div>
@@ -158,15 +158,15 @@ function TrackOrderInner() {
                       <div
                         className={`w-9 h-9 rounded-full mx-auto flex items-center justify-center border ${
                           done
-                            ? "bg-[#2E1A47] text-[#FAF8FC] border-[#2E1A47]"
-                            : "bg-[#FAF8FC] text-[#735F8C] border-[#EAE2F3]"
+                            ? "bg-[#5E2B7A] text-[#FFFDF8] border-[#5E2B7A]"
+                            : "bg-[#FFFDF8] text-[#8A65A3] border-[#F3E8FA]"
                         }`}
                       >
                         <st.icon className="w-4 h-4" />
                       </div>
                       <p
                         className={`text-[11px] ${
-                          done ? "font-semibold text-[#2E1A47]" : "text-[#735F8C]"
+                          done ? "font-semibold text-[#5E2B7A]" : "text-[#8A65A3]"
                         }`}
                       >
                         {st.label}
@@ -178,19 +178,19 @@ function TrackOrderInner() {
             )}
 
             {order.trackingNumber && (
-              <div className="p-4 rounded-lg bg-[#FAF8FC] border border-[#EAE2F3] flex flex-wrap items-center justify-between gap-2 text-sm">
+              <div className="p-4 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] flex flex-wrap items-center justify-between gap-2 text-sm">
                 <div>
-                  <span className="text-[#735F8C]">Courier:</span>{" "}
-                  <strong className="text-[#2E1A47]">{order.trackingCarrier || "Partner Courier"}</strong> ·{" "}
-                  <span className="text-[#735F8C]">AWB:</span>{" "}
-                  <strong className="text-[#2E1A47]">{order.trackingNumber}</strong>
+                  <span className="text-[#8A65A3]">Courier:</span>{" "}
+                  <strong className="text-[#5E2B7A]">{order.trackingCarrier || "Partner Courier"}</strong> ·{" "}
+                  <span className="text-[#8A65A3]">AWB:</span>{" "}
+                  <strong className="text-[#5E2B7A]">{order.trackingNumber}</strong>
                 </div>
                 {order.trackingUrl && (
                   <a
                     href={order.trackingUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="underline text-xs font-semibold text-[#2E1A47]"
+                    className="underline text-xs font-semibold text-[#5E2B7A]"
                   >
                     Open Courier Tracking
                   </a>
@@ -198,22 +198,22 @@ function TrackOrderInner() {
               </div>
             )}
 
-            <div className="space-y-3 pt-2 border-t border-[#EAE2F3]">
+            <div className="space-y-3 pt-2 border-t border-[#F3E8FA]">
               {order.items.map((item) => (
                 <div key={item.id} className="flex items-center gap-3 text-sm">
                   <img
                     src={item.productImage}
                     alt={item.productTitle}
-                    className="w-12 h-14 object-cover rounded bg-[#EAE2F3]"
+                    className="w-12 h-14 object-cover rounded bg-[#F3E8FA]"
                   />
                   <div className="flex-1">
-                    <p className="font-medium text-[#2E1A47]">{item.productTitle}</p>
-                    <p className="text-xs text-[#735F8C]">Qty {item.quantity}</p>
+                    <p className="font-medium text-[#5E2B7A]">{item.productTitle}</p>
+                    <p className="text-xs text-[#8A65A3]">Qty {item.quantity}</p>
                   </div>
                   <span className="font-medium">{formatINR(item.lineTotal)}</span>
                 </div>
               ))}
-              <div className="flex justify-between pt-3 border-t border-[#EAE2F3] font-semibold text-[#2E1A47]">
+              <div className="flex justify-between pt-3 border-t border-[#F3E8FA] font-semibold text-[#5E2B7A]">
                 <span>Total ({order.paymentMethod})</span>
                 <span>{formatINR(order.totalAmount)}</span>
               </div>
@@ -227,7 +227,7 @@ function TrackOrderInner() {
 
 export default function TrackOrderPage() {
   return (
-    <Suspense fallback={<div className="min-h-[60vh] bg-[#FAF8FC]" />}>
+    <Suspense fallback={<div className="min-h-[60vh] bg-[#FFFDF8]" />}>
       <TrackOrderInner />
     </Suspense>
   );

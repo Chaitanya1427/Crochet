@@ -158,28 +158,28 @@ export default function AccountPage() {
   };
 
   if (authLoading || !user) {
-    return <div className="min-h-[60vh] bg-[#FAF8FC]" />;
+    return <div className="min-h-[60vh] bg-[#FFFDF8]" />;
   }
 
   return (
-    <div className="bg-[#FAF8FC] min-h-[75vh] py-12 sm:py-16">
+    <div className="bg-[#FFFDF8] min-h-[75vh] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#EAE2F3] mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#F3E8FA] mb-8">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               Customer Studio
             </p>
-            <h1 className="font-serif text-4xl text-[#2E1A47]">
+            <h1 className="font-serif text-4xl text-[#5E2B7A]">
               Hello, {user.name}
             </h1>
-            <p className="text-xs text-[#735F8C] mt-0.5">{user.email}</p>
+            <p className="text-xs text-[#8A65A3] mt-0.5">{user.email}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {user.role === "ADMIN" && (
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#C7B1DF] text-[#2E1A47] text-xs uppercase tracking-wider font-semibold"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#D8B8EB] text-[#5E2B7A] text-xs uppercase tracking-wider font-semibold"
               >
                 <ShieldCheck className="w-4 h-4" />
                 Open Admin Dashboard
@@ -187,7 +187,7 @@ export default function AccountPage() {
             )}
             <Link
               href="/wishlist"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#C7B1DF] bg-white text-xs uppercase tracking-wider"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#D8B8EB] bg-white text-xs uppercase tracking-wider"
             >
               <Heart className="w-3.5 h-3.5" />
               Wishlist
@@ -195,7 +195,7 @@ export default function AccountPage() {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#2E1A47] text-xs uppercase tracking-wider hover:bg-[#2E1A47] hover:text-[#FAF8FC] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md border border-[#5E2B7A] text-xs uppercase tracking-wider hover:bg-[#5E2B7A] hover:text-[#FFFDF8] transition-colors"
             >
               <LogOut className="w-3.5 h-3.5" />
               Sign Out
@@ -216,8 +216,8 @@ export default function AccountPage() {
               onClick={() => setTab(t.id)}
               className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.14em] font-medium whitespace-nowrap transition-colors ${
                 tab === t.id
-                  ? "bg-[#2E1A47] text-[#FAF8FC]"
-                  : "bg-white border border-[#EAE2F3] text-[#2E1A47]"
+                  ? "bg-[#5E2B7A] text-[#FFFDF8]"
+                  : "bg-white border border-[#F3E8FA] text-[#5E2B7A]"
               }`}
             >
               <t.icon className="w-3.5 h-3.5" />
@@ -230,14 +230,14 @@ export default function AccountPage() {
         {tab === "orders" && (
           <div className="space-y-4">
             {orders.length === 0 ? (
-              <div className="bg-white rounded-xl border border-[#EAE2F3] p-10 text-center space-y-3">
-                <p className="font-serif text-2xl text-[#2E1A47]">No orders yet</p>
-                <p className="text-sm text-[#4D3A66]">
+              <div className="bg-white rounded-xl border border-[#F3E8FA] p-10 text-center space-y-3">
+                <p className="font-serif text-2xl text-[#5E2B7A]">No orders yet</p>
+                <p className="text-sm text-[#6F4B86]">
                   Your curated purchases and tracking updates will appear here.
                 </p>
                 <Link
                   href="/shop"
-                  className="inline-block px-6 py-3 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider"
+                  className="inline-block px-6 py-3 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider"
                 >
                   Explore Collections
                 </Link>
@@ -246,23 +246,23 @@ export default function AccountPage() {
               orders.map((order) => (
                 <div
                   key={order.id}
-                  className="bg-white rounded-xl border border-[#EAE2F3] p-5 sm:p-6 space-y-4"
+                  className="bg-white rounded-xl border border-[#F3E8FA] p-5 sm:p-6 space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE2F3]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#F3E8FA]">
                     <div>
-                      <p className="font-serif text-xl text-[#2E1A47]">
+                      <p className="font-serif text-xl text-[#5E2B7A]">
                         {order.orderNumber}
                       </p>
-                      <p className="text-xs text-[#735F8C]">
+                      <p className="text-xs text-[#8A65A3]">
                         Placed on {new Date(order.createdAt).toLocaleDateString("en-IN")} ·{" "}
                         {order.paymentMethod} ({order.paymentStatus})
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <span className="px-3 py-1 rounded-full bg-[#EAE2F3] text-xs font-semibold text-[#2E1A47]">
+                      <span className="px-3 py-1 rounded-full bg-[#F3E8FA] text-xs font-semibold text-[#5E2B7A]">
                         {order.status}
                       </span>
-                      <span className="text-base font-semibold text-[#2E1A47]">
+                      <span className="text-base font-semibold text-[#5E2B7A]">
                         {formatINR(order.totalAmount)}
                       </span>
                     </div>
@@ -274,11 +274,11 @@ export default function AccountPage() {
                         <img
                           src={item.productImage}
                           alt={item.productTitle}
-                          className="w-12 h-14 object-cover rounded bg-[#EAE2F3]"
+                          className="w-12 h-14 object-cover rounded bg-[#F3E8FA]"
                         />
                         <div className="flex-1">
-                          <p className="font-medium text-[#2E1A47]">{item.productTitle}</p>
-                          <p className="text-xs text-[#735F8C]">
+                          <p className="font-medium text-[#5E2B7A]">{item.productTitle}</p>
+                          <p className="text-xs text-[#8A65A3]">
                             Qty {item.quantity}
                             {item.variantName ? ` · ${item.variantName}` : ""}
                           </p>
@@ -289,14 +289,14 @@ export default function AccountPage() {
                   </div>
 
                   <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
-                    <span className="text-[#4D3A66]">
+                    <span className="text-[#6F4B86]">
                       {order.trackingNumber
                         ? `Tracking: ${order.trackingCarrier || "Courier"} — ${order.trackingNumber}`
                         : "Tracking details will appear once parcel dispatches."}
                     </span>
                     <Link
                       href={`/track-order?orderNumber=${encodeURIComponent(order.orderNumber)}&contact=${encodeURIComponent(user.email)}`}
-                      className="underline font-medium text-[#2E1A47]"
+                      className="underline font-medium text-[#5E2B7A]"
                     >
                       View Live Tracking
                     </Link>
@@ -312,36 +312,36 @@ export default function AccountPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-6 space-y-4">
               {addresses.length === 0 ? (
-                <div className="bg-white rounded-xl border border-[#EAE2F3] p-6 text-sm text-[#4D3A66]">
+                <div className="bg-white rounded-xl border border-[#F3E8FA] p-6 text-sm text-[#6F4B86]">
                   No saved addresses yet. Add one using the form.
                 </div>
               ) : (
                 addresses.map((addr) => (
                   <div
                     key={addr.id}
-                    className="bg-white rounded-xl border border-[#EAE2F3] p-5 flex justify-between gap-4"
+                    className="bg-white rounded-xl border border-[#F3E8FA] p-5 flex justify-between gap-4"
                   >
                     <div className="space-y-1 text-sm">
                       <div className="flex items-center gap-2">
-                        <span className="font-semibold text-[#2E1A47]">{addr.label}</span>
+                        <span className="font-semibold text-[#5E2B7A]">{addr.label}</span>
                         {addr.isDefault && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#EAE2F3] text-[#2E1A47]">
+                          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F3E8FA] text-[#5E2B7A]">
                             Default
                           </span>
                         )}
                       </div>
-                      <p className="text-[#2E1A47]">{addr.fullName} · {addr.phone}</p>
-                      <p className="text-[#4D3A66] text-xs">
+                      <p className="text-[#5E2B7A]">{addr.fullName} · {addr.phone}</p>
+                      <p className="text-[#6F4B86] text-xs">
                         {addr.line1} {addr.line2 ? `, ${addr.line2}` : ""}
                       </p>
-                      <p className="text-[#4D3A66] text-xs">
+                      <p className="text-[#6F4B86] text-xs">
                         {addr.city}, {addr.state} - {addr.pincode}
                       </p>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleDeleteAddress(addr.id)}
-                      className="p-2 text-[#735F8C] hover:text-red-700 self-start"
+                      className="p-2 text-[#8A65A3] hover:text-red-700 self-start"
                       aria-label="Delete address"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -353,9 +353,9 @@ export default function AccountPage() {
 
             <form
               onSubmit={handleAddAddress}
-              className="lg:col-span-6 bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-4"
+              className="lg:col-span-6 bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2E1A47]">Add New Address</h2>
+              <h2 className="font-serif text-2xl text-[#5E2B7A]">Add New Address</h2>
               <div className="grid grid-cols-2 gap-3">
                 <input
                   type="text"
@@ -363,7 +363,7 @@ export default function AccountPage() {
                   value={addrForm.label}
                   onChange={(e) => setAddrForm({ ...addrForm, label: e.target.value })}
                   placeholder="Label (Home / Office)"
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
                 <input
                   type="text"
@@ -371,7 +371,7 @@ export default function AccountPage() {
                   value={addrForm.fullName}
                   onChange={(e) => setAddrForm({ ...addrForm, fullName: e.target.value })}
                   placeholder="Full Name"
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -381,7 +381,7 @@ export default function AccountPage() {
                   value={addrForm.phone}
                   onChange={(e) => setAddrForm({ ...addrForm, phone: e.target.value })}
                   placeholder="Phone Number"
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
                 <input
                   type="text"
@@ -390,7 +390,7 @@ export default function AccountPage() {
                   value={addrForm.pincode}
                   onChange={(e) => setAddrForm({ ...addrForm, pincode: e.target.value })}
                   placeholder="6-digit PIN Code"
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <input
@@ -399,7 +399,7 @@ export default function AccountPage() {
                 value={addrForm.line1}
                 onChange={(e) => setAddrForm({ ...addrForm, line1: e.target.value })}
                 placeholder="Address Line 1"
-                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
               <div className="grid grid-cols-2 gap-3">
                 <input
@@ -408,12 +408,12 @@ export default function AccountPage() {
                   value={addrForm.city}
                   onChange={(e) => setAddrForm({ ...addrForm, city: e.target.value })}
                   placeholder="City"
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
                 <select
                   value={addrForm.state}
                   onChange={(e) => setAddrForm({ ...addrForm, state: e.target.value })}
-                  className="px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 >
                   {INDIAN_STATES.map((s) => (
                     <option key={s} value={s}>
@@ -424,7 +424,7 @@ export default function AccountPage() {
               </div>
               <button
                 type="submit"
-                className="w-full py-3 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.16em] font-semibold"
+                className="w-full py-3 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.16em] font-semibold"
               >
                 Save Address
               </button>
@@ -437,31 +437,31 @@ export default function AccountPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <form
               onSubmit={handleProfileSave}
-              className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-4"
+              className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2E1A47]">Account Details</h2>
+              <h2 className="font-serif text-2xl text-[#5E2B7A]">Account Details</h2>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Full Name</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Full Name</label>
                 <input
                   type="text"
                   required
                   value={profileForm.name}
                   onChange={(e) => setProfileForm({ ...profileForm, name: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Mobile Number</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Mobile Number</label>
                 <input
                   type="tel"
                   value={profileForm.phone}
                   onChange={(e) => setProfileForm({ ...profileForm, phone: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold"
+                className="px-6 py-3 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold"
               >
                 Save Changes
               </button>
@@ -469,11 +469,11 @@ export default function AccountPage() {
 
             <form
               onSubmit={handlePasswordChange}
-              className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-4"
+              className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4"
             >
-              <h2 className="font-serif text-2xl text-[#2E1A47]">Change Password</h2>
+              <h2 className="font-serif text-2xl text-[#5E2B7A]">Change Password</h2>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Current Password</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Current Password</label>
                 <input
                   type="password"
                   required
@@ -481,23 +481,23 @@ export default function AccountPage() {
                   onChange={(e) =>
                     setPwForm({ ...pwForm, currentPassword: e.target.value })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">New Password</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">New Password</label>
                 <input
                   type="password"
                   required
                   minLength={6}
                   value={pwForm.newPassword}
                   onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <button
                 type="submit"
-                className="px-6 py-3 rounded-md border border-[#2E1A47] text-[#2E1A47] text-xs uppercase tracking-wider font-semibold hover:bg-[#2E1A47] hover:text-[#FAF8FC]"
+                className="px-6 py-3 rounded-md border border-[#5E2B7A] text-[#5E2B7A] text-xs uppercase tracking-wider font-semibold hover:bg-[#5E2B7A] hover:text-[#FFFDF8]"
               >
                 Update Password
               </button>

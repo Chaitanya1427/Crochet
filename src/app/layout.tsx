@@ -53,7 +53,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#FAF8FC] text-[#2E1A47]">
+      <body className="min-h-screen flex flex-col bg-[#FFFDF8] text-[#5E2B7A]">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}

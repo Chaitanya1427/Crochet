@@ -4,3 +4,5 @@
 prisma/*.db
 prisma/*.db-journal
 public/uploads/
+
+.next-dev/

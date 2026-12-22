@@ -90,9 +90,9 @@ export function AdminOrdersTab({
 
   return (
     <div className="space-y-6">
-      <div className="bg-white rounded-xl border border-[#EAE2F3] overflow-x-auto">
+      <div className="bg-white rounded-xl border border-[#F3E8FA] overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#FAF8FC] border-b border-[#EAE2F3] text-xs uppercase tracking-wider text-[#735F8C]">
+          <thead className="bg-[#FFFDF8] border-b border-[#F3E8FA] text-xs uppercase tracking-wider text-[#8A65A3]">
             <tr>
               <th className="px-4 py-3">Order</th>
               <th className="px-4 py-3">Customer</th>
@@ -103,39 +103,39 @@ export function AdminOrdersTab({
               <th className="px-4 py-3 text-right">Manage</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EAE2F3]">
+          <tbody className="divide-y divide-[#F3E8FA]">
             {orders.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-10 text-center text-[#735F8C]">
+                <td colSpan={7} className="px-4 py-10 text-center text-[#8A65A3]">
                   No orders placed yet.
                 </td>
               </tr>
             ) : (
               orders.map((order) => (
-                <tr key={order.id} className="hover:bg-[#FAF8FC]/50">
+                <tr key={order.id} className="hover:bg-[#FFFDF8]/50">
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-[#2E1A47]">{order.orderNumber}</p>
-                    <p className="text-xs text-[#735F8C]">
+                    <p className="font-semibold text-[#5E2B7A]">{order.orderNumber}</p>
+                    <p className="text-xs text-[#8A65A3]">
                       {new Date(order.createdAt).toLocaleDateString("en-IN")}
                     </p>
                   </td>
                   <td className="px-4 py-3 text-xs">
-                    <p className="font-medium text-[#2E1A47]">{order.customerName}</p>
-                    <p className="text-[#735F8C]">{order.customerEmail}</p>
-                    <p className="text-[#735F8C]">
+                    <p className="font-medium text-[#5E2B7A]">{order.customerName}</p>
+                    <p className="text-[#8A65A3]">{order.customerEmail}</p>
+                    <p className="text-[#8A65A3]">
                       {order.shippingCity}, {order.shippingState} - {order.shippingPincode}
                     </p>
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#4D3A66]">
+                  <td className="px-4 py-3 text-xs text-[#6F4B86]">
                     {order.items.map((i) => `${i.productTitle} × ${i.quantity}`).join(", ")}
                   </td>
                   <td className="px-4 py-3 font-semibold">{formatINR(order.totalAmount)}</td>
                   <td className="px-4 py-3 text-xs">
                     <span className="font-medium">{order.paymentMethod}</span>
-                    <span className="block text-[#735F8C]">{order.paymentStatus}</span>
+                    <span className="block text-[#8A65A3]">{order.paymentStatus}</span>
                   </td>
                   <td className="px-4 py-3">
-                    <span className="px-2.5 py-1 rounded-full bg-[#EAE2F3] text-xs font-semibold text-[#2E1A47]">
+                    <span className="px-2.5 py-1 rounded-full bg-[#F3E8FA] text-xs font-semibold text-[#5E2B7A]">
                       {order.status}
                     </span>
                   </td>
@@ -143,7 +143,7 @@ export function AdminOrdersTab({
                     <button
                       type="button"
                       onClick={() => startEdit(order)}
-                      className="px-3 py-1.5 rounded-md border border-[#C7B1DF] text-xs hover:bg-[#2E1A47] hover:text-[#FAF8FC] transition-colors"
+                      className="px-3 py-1.5 rounded-md border border-[#D8B8EB] text-xs hover:bg-[#5E2B7A] hover:text-[#FFFDF8] transition-colors"
                     >
                       Update
                     </button>
@@ -156,22 +156,22 @@ export function AdminOrdersTab({
       </div>
 
       {editingOrder && (
-        <div className="fixed inset-0 z-50 bg-[#2E1A47]/50 flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#5E2B7A]/50 flex items-center justify-center p-4">
           <form
             onSubmit={handleSave}
-            className="bg-[#FAF8FC] w-full max-w-lg rounded-2xl border border-[#C7B1DF] p-6 space-y-4"
+            className="bg-[#FFFDF8] w-full max-w-lg rounded-2xl border border-[#D8B8EB] p-6 space-y-4"
           >
-            <h3 className="font-serif text-3xl text-[#2E1A47]">
+            <h3 className="font-serif text-3xl text-[#5E2B7A]">
               Manage {editingOrder.orderNumber}
             </h3>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Order Status</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Order Status</label>
                 <select
                   value={patchForm.status}
                   onChange={(e) => setPatchForm({ ...patchForm, status: e.target.value })}
-                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
                 >
                   {ORDER_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -181,13 +181,13 @@ export function AdminOrdersTab({
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Payment Status</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Payment Status</label>
                 <select
                   value={patchForm.paymentStatus}
                   onChange={(e) =>
                     setPatchForm({ ...patchForm, paymentStatus: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
                 >
                   {PAYMENT_STATUSES.map((s) => (
                     <option key={s} value={s}>
@@ -200,7 +200,7 @@ export function AdminOrdersTab({
 
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Courier Partner</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Courier Partner</label>
                 <input
                   type="text"
                   value={patchForm.trackingCarrier}
@@ -208,29 +208,29 @@ export function AdminOrdersTab({
                     setPatchForm({ ...patchForm, trackingCarrier: e.target.value })
                   }
                   placeholder="Delhivery / BlueDart"
-                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Tracking / AWB Number</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Tracking / AWB Number</label>
                 <input
                   type="text"
                   value={patchForm.trackingNumber}
                   onChange={(e) =>
                     setPatchForm({ ...patchForm, trackingNumber: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                  className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Tracking Link (Optional)</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Tracking Link (Optional)</label>
               <input
                 type="url"
                 value={patchForm.trackingUrl}
                 onChange={(e) => setPatchForm({ ...patchForm, trackingUrl: e.target.value })}
-                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-white text-sm"
+                className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
               />
             </div>
 
@@ -238,14 +238,14 @@ export function AdminOrdersTab({
               <button
                 type="button"
                 onClick={() => setEditingOrder(null)}
-                className="px-4 py-2 rounded-md border border-[#C7B1DF] text-xs uppercase tracking-wider"
+                className="px-4 py-2 rounded-md border border-[#D8B8EB] text-xs uppercase tracking-wider"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-2 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold"
+                className="px-6 py-2 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold"
               >
                 {saving ? "Saving..." : "Save Order"}
               </button>

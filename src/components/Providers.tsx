@@ -325,14 +325,14 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
             key={toast.id}
             className={`pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg border text-sm transition-all ${
               toast.type === "error"
-                ? "bg-[#2E1A47] text-white border-[#DFC4E6]"
-                : "bg-white text-[#2E1A47] border-[#C7B1DF]"
+                ? "bg-[#5E2B7A] text-white border-[#E7CFF2]"
+                : "bg-white text-[#5E2B7A] border-[#D8B8EB]"
             }`}
           >
             {toast.type === "error" ? (
-              <AlertCircle className="w-4 h-4 text-[#DFC4E6] shrink-0" />
+              <AlertCircle className="w-4 h-4 text-[#E7CFF2] shrink-0" />
             ) : (
-              <CheckCircle2 className="w-4 h-4 text-[#2E1A47] shrink-0" />
+              <CheckCircle2 className="w-4 h-4 text-[#5E2B7A] shrink-0" />
             )}
             <span className="flex-1">{toast.message}</span>
             <button

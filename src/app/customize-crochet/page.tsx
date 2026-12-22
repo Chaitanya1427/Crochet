@@ -92,25 +92,25 @@ export default function CustomizeCrochetPage() {
 
   if (submittedRequest) {
     return (
-      <div className="bg-[#FAF8FC] min-h-[75vh] py-16 px-4">
-        <div className="max-w-xl mx-auto bg-white rounded-2xl border border-[#C7B1DF] p-8 sm:p-10 text-center space-y-5">
+      <div className="bg-[#FFFDF8] min-h-[75vh] py-16 px-4">
+        <div className="max-w-xl mx-auto bg-white rounded-2xl border border-[#D8B8EB] p-8 sm:p-10 text-center space-y-5">
           <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-700">
             <CheckCircle2 className="w-8 h-8" />
           </div>
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             Bespoke Request Received
           </p>
-          <h1 className="font-serif text-4xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl text-[#5E2B7A]">
             Thank You!
           </h1>
-          <p className="text-sm text-[#4D3A66] leading-relaxed">
+          <p className="text-sm text-[#6F4B86] leading-relaxed">
             Your custom request{" "}
-            <strong className="text-[#2E1A47]">{submittedRequest.requestNumber}</strong> for{" "}
-            <strong className="text-[#2E1A47]">{submittedRequest.categoryType}</strong> has been
+            <strong className="text-[#5E2B7A]">{submittedRequest.requestNumber}</strong> for{" "}
+            <strong className="text-[#5E2B7A]">{submittedRequest.categoryType}</strong> has been
             sent to Poosha&apos;s atelier. We will review your inspiration photo and share a quote &
             crafting timeline shortly.
           </p>
-          <div className="w-40 h-48 mx-auto rounded-xl overflow-hidden border border-[#EAE2F3]">
+          <div className="w-40 h-48 mx-auto rounded-xl overflow-hidden border border-[#F3E8FA]">
             <img
               src={submittedRequest.referenceImage}
               alt="Uploaded crochet reference"
@@ -130,13 +130,13 @@ export default function CustomizeCrochetPage() {
                   preferredSize: "",
                 }));
               }}
-              className="flex-1 py-3.5 rounded-md border border-[#C7B1DF] text-[#2E1A47] text-xs uppercase tracking-[0.16em] font-semibold"
+              className="flex-1 py-3.5 rounded-md border border-[#D8B8EB] text-[#5E2B7A] text-xs uppercase tracking-[0.16em] font-semibold"
             >
               Submit Another Idea
             </button>
             <Link
               href="/category/crochet-items"
-              className="flex-1 py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-1.5"
+              className="flex-1 py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-1.5"
             >
               <span>Browse Crochet Items</span>
               <ArrowRight className="w-4 h-4" />
@@ -148,18 +148,18 @@ export default function CustomizeCrochetPage() {
   }
 
   return (
-    <div className="bg-[#FAF8FC] py-12 sm:py-16">
+    <div className="bg-[#FFFDF8] py-12 sm:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Editorial Header */}
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE2F3]/80 border border-[#C7B1DF]/60 text-[11px] uppercase tracking-[0.22em] text-[#2E1A47]">
-            <Sparkles className="w-3.5 h-3.5 text-[#735F8C]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F3E8FA]/80 border border-[#D8B8EB]/60 text-[11px] uppercase tracking-[0.22em] text-[#5E2B7A]">
+            <Sparkles className="w-3.5 h-3.5 text-[#8A65A3]" />
             <span>Made To Order · Custom Crochet Studio</span>
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
             Customize Your Crochet Piece
           </h1>
-          <p className="text-sm sm:text-base text-[#4D3A66] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#6F4B86] leading-relaxed">
             Found a design on Google, Pinterest, or saved a screenshot? Upload any reference photo
             below and tell us your color & size preferences — our artisans will handcraft it for you.
           </p>
@@ -186,13 +186,13 @@ export default function CustomizeCrochetPage() {
           ].map((item) => (
             <div
               key={item.step}
-              className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-2"
+              className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-2"
             >
-              <span className="font-serif text-2xl text-[#C7B1DF] font-semibold">
+              <span className="font-serif text-2xl text-[#D8B8EB] font-semibold">
                 {item.step}
               </span>
-              <h2 className="font-serif text-xl text-[#2E1A47]">{item.title}</h2>
-              <p className="text-xs text-[#4D3A66] leading-relaxed">{item.desc}</p>
+              <h2 className="font-serif text-xl text-[#5E2B7A]">{item.title}</h2>
+              <p className="text-xs text-[#6F4B86] leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -203,16 +203,16 @@ export default function CustomizeCrochetPage() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
         >
           {/* Left: Photo Upload Box */}
-          <div className="lg:col-span-5 bg-white rounded-2xl border border-[#C7B1DF]/70 p-6 space-y-4">
-            <h2 className="font-serif text-2xl text-[#2E1A47]">
+          <div className="lg:col-span-5 bg-white rounded-2xl border border-[#D8B8EB]/70 p-6 space-y-4">
+            <h2 className="font-serif text-2xl text-[#5E2B7A]">
               1. Upload Inspiration Photo *
             </h2>
-            <p className="text-xs text-[#4D3A66]">
+            <p className="text-xs text-[#6F4B86]">
               Supports JPG, PNG, WebP, or phone screenshots (up to 8 MB).
             </p>
 
             {form.referenceImage ? (
-              <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#EAE2F3] bg-[#FAF8FC]">
+              <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-[#F3E8FA] bg-[#FFFDF8]">
                 <img
                   src={form.referenceImage}
                   alt="Custom crochet reference preview"
@@ -221,26 +221,26 @@ export default function CustomizeCrochetPage() {
                 <button
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, referenceImage: "" }))}
-                  className="absolute top-3 right-3 p-2 rounded-full bg-white/95 text-[#2E1A47] shadow hover:bg-white"
+                  className="absolute top-3 right-3 p-2 rounded-full bg-white/95 text-[#5E2B7A] shadow hover:bg-white"
                   aria-label="Remove uploaded photo"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center aspect-[4/4] rounded-xl border-2 border-dashed border-[#C7B1DF] bg-[#FAF8FC] hover:bg-[#EAE2F3]/30 transition-colors cursor-pointer p-6 text-center space-y-3">
-                <div className="w-14 h-14 rounded-full bg-[#EAE2F3] flex items-center justify-center text-[#2E1A47]">
+              <label className="flex flex-col items-center justify-center aspect-[4/4] rounded-xl border-2 border-dashed border-[#D8B8EB] bg-[#FFFDF8] hover:bg-[#F3E8FA]/30 transition-colors cursor-pointer p-6 text-center space-y-3">
+                <div className="w-14 h-14 rounded-full bg-[#F3E8FA] flex items-center justify-center text-[#5E2B7A]">
                   <ImagePlus className="w-6 h-6" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-semibold text-[#2E1A47]">
+                  <p className="text-sm font-semibold text-[#5E2B7A]">
                     {uploading ? "Uploading your photo..." : "Click to upload photo or screenshot"}
                   </p>
-                  <p className="text-xs text-[#735F8C]">
+                  <p className="text-xs text-[#8A65A3]">
                     Google images, Pinterest saves, or camera roll photos
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider">
                   <Upload className="w-3.5 h-3.5" />
                   Choose Image
                 </span>
@@ -259,18 +259,18 @@ export default function CustomizeCrochetPage() {
           </div>
 
           {/* Right: Customization Details */}
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#EAE2F3] p-6 sm:p-8 space-y-5">
-            <h2 className="font-serif text-2xl text-[#2E1A47]">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-[#F3E8FA] p-6 sm:p-8 space-y-5">
+            <h2 className="font-serif text-2xl text-[#5E2B7A]">
               2. Design & Contact Details
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Crochet Category *</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Crochet Category *</label>
                 <select
                   value={form.categoryType}
                   onChange={(e) => setForm({ ...form, categoryType: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 >
                   <option value="Crochet Jewellery">Crochet Jewellery</option>
                   <option value="Crochet Fashion Accessories">Crochet Fashion Accessories</option>
@@ -279,7 +279,7 @@ export default function CustomizeCrochetPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Quantity *</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Quantity *</label>
                 <input
                   type="number"
                   min={1}
@@ -287,46 +287,46 @@ export default function CustomizeCrochetPage() {
                   required
                   value={form.quantity}
                   onChange={(e) => setForm({ ...form, quantity: Number(e.target.value) })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Preferred Colors</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Preferred Colors</label>
                 <input
                   type="text"
                   value={form.preferredColor}
                   onChange={(e) => setForm({ ...form, preferredColor: e.target.value })}
                   placeholder="e.g. Ivory & Muted Rose"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Size / Dimensions</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Size / Dimensions</label>
                 <input
                   type="text"
                   value={form.preferredSize}
                   onChange={(e) => setForm({ ...form, preferredSize: e.target.value })}
                   placeholder="e.g. 5 cm drop / Medium"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Budget (Optional)</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Budget (Optional)</label>
                 <input
                   type="text"
                   value={form.budgetRange}
                   onChange={(e) => setForm({ ...form, budgetRange: e.target.value })}
                   placeholder="e.g. ₹800 - ₹1,500"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">
+              <label className="block text-xs text-[#6F4B86] mb-1">
                 Tell Us About Your Custom Piece *
               </label>
               <textarea
@@ -335,40 +335,40 @@ export default function CustomizeCrochetPage() {
                 value={form.referenceNotes}
                 onChange={(e) => setForm({ ...form, referenceNotes: e.target.value })}
                 placeholder="Describe any changes you'd like from the reference photo (earring hooks vs studs, keychain/bag charm, coaster set of 4, gift deadline, etc.)..."
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
 
-            <div className="pt-2 border-t border-[#EAE2F3] grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="pt-2 border-t border-[#F3E8FA] grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Your Name *</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Your Name *</label>
                 <input
                   type="text"
                   required
                   value={form.customerName}
                   onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Email *</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Email *</label>
                 <input
                   type="email"
                   required
                   value={form.customerEmail}
                   onChange={(e) => setForm({ ...form, customerEmail: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
               <div>
-                <label className="block text-xs text-[#4D3A66] mb-1">Mobile / WhatsApp *</label>
+                <label className="block text-xs text-[#6F4B86] mb-1">Mobile / WhatsApp *</label>
                 <input
                   type="tel"
                   required
                   value={form.customerPhone}
                   onChange={(e) => setForm({ ...form, customerPhone: e.target.value })}
                   placeholder="+91 98765 43210"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
               </div>
             </div>
@@ -376,7 +376,7 @@ export default function CustomizeCrochetPage() {
             <button
               type="submit"
               disabled={submitting || uploading}
-              className="w-full py-4 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#3F2561] transition-colors disabled:opacity-60"
+              className="w-full py-4 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#4A1F63] transition-colors disabled:opacity-60"
             >
               {submitting ? "Submitting Request..." : "Submit Custom Crochet Request"}
             </button>

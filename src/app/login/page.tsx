@@ -119,13 +119,13 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="bg-[#FAF8FC] min-h-[75vh] py-14 px-4 flex items-center justify-center">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#C7B1DF]/70 p-8 shadow-xs space-y-6">
+    <div className="bg-[#FFFDF8] min-h-[75vh] py-14 px-4 flex items-center justify-center">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-[#D8B8EB]/70 p-8 shadow-xs space-y-6">
         <div className="text-center space-y-1.5">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             CuratedByPoosha Studio
           </p>
-          <h1 className="font-serif text-4xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl text-[#5E2B7A]">
             {mode === "login"
               ? "Welcome Back"
               : mode === "register"
@@ -136,12 +136,12 @@ export default function LoginPage() {
 
         {/* Mode Tabs */}
         {mode !== "forgot" && (
-          <div className="grid grid-cols-2 rounded-lg bg-[#FAF8FC] p-1 border border-[#EAE2F3]">
+          <div className="grid grid-cols-2 rounded-lg bg-[#FFFDF8] p-1 border border-[#F3E8FA]">
             <button
               type="button"
               onClick={() => setMode("login")}
               className={`py-2 text-xs uppercase tracking-[0.14em] font-medium rounded-md transition-colors ${
-                mode === "login" ? "bg-[#2E1A47] text-[#FAF8FC]" : "text-[#4D3A66]"
+                mode === "login" ? "bg-[#5E2B7A] text-[#FFFDF8]" : "text-[#6F4B86]"
               }`}
             >
               Sign In
@@ -150,7 +150,7 @@ export default function LoginPage() {
               type="button"
               onClick={() => setMode("register")}
               className={`py-2 text-xs uppercase tracking-[0.14em] font-medium rounded-md transition-colors ${
-                mode === "register" ? "bg-[#2E1A47] text-[#FAF8FC]" : "text-[#4D3A66]"
+                mode === "register" ? "bg-[#5E2B7A] text-[#FFFDF8]" : "text-[#6F4B86]"
               }`}
             >
               Register
@@ -161,29 +161,29 @@ export default function LoginPage() {
         {mode === "login" && (
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Email</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Email</label>
               <input
                 type="email"
                 required
                 value={loginForm.email}
                 onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Password</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Password</label>
               <input
                 type="password"
                 required
                 value={loginForm.password}
                 onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#3F2561]"
+              className="w-full py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#4A1F63]"
             >
               {loading ? "Signing In..." : "Sign In"}
             </button>
@@ -192,14 +192,14 @@ export default function LoginPage() {
               <button
                 type="button"
                 onClick={() => setMode("forgot")}
-                className="text-xs text-[#735F8C] hover:text-[#2E1A47] underline underline-offset-4"
+                className="text-xs text-[#8A65A3] hover:text-[#5E2B7A] underline underline-offset-4"
               >
                 Forgot your password?
               </button>
             </div>
 
-            <div className="pt-4 border-t border-[#EAE2F3] text-[11px] text-[#735F8C] space-y-1">
-              <p className="font-semibold text-[#4D3A66]">Seeded Demo Preview Accounts:</p>
+            <div className="pt-4 border-t border-[#F3E8FA] text-[11px] text-[#8A65A3] space-y-1">
+              <p className="font-semibold text-[#6F4B86]">Seeded Demo Preview Accounts:</p>
               <p>Customer: ananya@example.in / Poosha@2026</p>
               <p>Admin: admin@curatedbypoosha.in / Admin@Poosha2026</p>
             </div>
@@ -209,50 +209,50 @@ export default function LoginPage() {
         {mode === "register" && (
           <form onSubmit={handleRegister} className="space-y-4">
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Full Name *</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Full Name *</label>
               <input
                 type="text"
                 required
                 value={regForm.name}
                 onChange={(e) => setRegForm({ ...regForm, name: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Email *</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Email *</label>
               <input
                 type="email"
                 required
                 value={regForm.email}
                 onChange={(e) => setRegForm({ ...regForm, email: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Mobile Number</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Mobile Number</label>
               <input
                 type="tel"
                 value={regForm.phone}
                 onChange={(e) => setRegForm({ ...regForm, phone: e.target.value })}
                 placeholder="+91 98765 43210"
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs text-[#4D3A66] mb-1">Password * (min 6 chars)</label>
+              <label className="block text-xs text-[#6F4B86] mb-1">Password * (min 6 chars)</label>
               <input
                 type="password"
                 required
                 minLength={6}
                 value={regForm.password}
                 onChange={(e) => setRegForm({ ...regForm, password: e.target.value })}
-                className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#3F2561]"
+              className="w-full py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#4A1F63]"
             >
               {loading ? "Creating Account..." : "Create Account"}
             </button>
@@ -263,7 +263,7 @@ export default function LoginPage() {
           <div className="space-y-4">
             {!devResetToken ? (
               <form onSubmit={handleForgotRequest} className="space-y-4">
-                <p className="text-xs text-[#4D3A66] leading-relaxed">
+                <p className="text-xs text-[#6F4B86] leading-relaxed">
                   Enter your registered email address to request a password reset token.
                 </p>
                 <input
@@ -272,19 +272,19 @@ export default function LoginPage() {
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="your@email.com"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold"
+                  className="w-full py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold"
                 >
                   {loading ? "Processing..." : "Request Reset"}
                 </button>
               </form>
             ) : (
               <form onSubmit={handleResetPassword} className="space-y-4">
-                <div className="p-3 rounded bg-[#EAE2F3]/60 text-xs text-[#2E1A47] break-all">
+                <div className="p-3 rounded bg-[#F3E8FA]/60 text-xs text-[#5E2B7A] break-all">
                   <p className="font-semibold mb-1">Local Dev Reset Token:</p>
                   <code>{devResetToken}</code>
                 </div>
@@ -295,12 +295,12 @@ export default function LoginPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Enter new password (min 6 chars)"
-                  className="w-full px-3.5 py-2.5 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold"
+                  className="w-full py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold"
                 >
                   Update Password
                 </button>
@@ -313,7 +313,7 @@ export default function LoginPage() {
                 setMode("login");
                 setDevResetToken(null);
               }}
-              className="w-full text-xs text-[#735F8C] underline"
+              className="w-full text-xs text-[#8A65A3] underline"
             >
               Back to Sign In
             </button>

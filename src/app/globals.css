@@ -9,13 +9,13 @@
 @import "@fontsource/plus-jakarta-sans/700.css";
 
 @theme {
-  --color-ivory: #FAF8FC;
-  --color-beige: #EAE2F3;
-  --color-champagne: #C7B1DF;
-  --color-rose-muted: #DFC4E6;
-  --color-espresso: #2E1A47;
-  --color-espresso-light: #4D3A66;
-  --color-espresso-muted: #735F8C;
+  --color-ivory: #FFFDF8;
+  --color-beige: #F3E8FA;
+  --color-champagne: #D8B8EB;
+  --color-rose-muted: #E7CFF2;
+  --color-espresso: #5E2B7A;
+  --color-espresso-light: #6F4B86;
+  --color-espresso-muted: #8A65A3;
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -23,14 +23,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAF8FC;
-    color: #2E1A47;
+    background-color: #FFFDF8;
+    color: #5E2B7A;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #FAF8FC;
-    color: #2E1A47;
+    background-color: #FFFDF8;
+    color: #5E2B7A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -47,14 +47,14 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8FC;
+  background: #FFFDF8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C7B1DF;
+  background: #D8B8EB;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #2E1A47;
+  background: #5E2B7A;
 }

@@ -47,16 +47,16 @@ export default async function ShopAllPage({
   ]);
 
   return (
-    <div className="bg-[#FAF8FC]">
-      <section className="border-b border-[#EAE2F3] bg-white/60 py-12 sm:py-16">
+    <div className="bg-[#FFFDF8]">
+      <section className="border-b border-[#F3E8FA] bg-white/60 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.26em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#8A65A3]">
             CuratedByPoosha Boutique
           </p>
-          <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+          <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
             {sp.q ? `Search Results for "${sp.q}"` : "Shop All Collections"}
           </h1>
-          <p className="text-sm sm:text-base text-[#4D3A66] max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#6F4B86] max-w-2xl mx-auto">
             Handcrafted crochet jewellery, fashion accessories & decor, refined artificial jewellery, tactile decor, and botanical soy candles — thoughtfully curated in small batches.
           </p>
         </div>

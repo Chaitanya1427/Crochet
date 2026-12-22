@@ -27,18 +27,18 @@ export default function WishlistPage() {
   }, [wishlistIds]);
 
   return (
-    <div className="bg-[#FAF8FC] min-h-[70vh] py-12 sm:py-16">
+    <div className="bg-[#FFFDF8] min-h-[70vh] py-12 sm:py-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="border-b border-[#EAE2F3] pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="border-b border-[#F3E8FA] pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-1.5">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               Saved For Later
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl text-[#2E1A47]">
+            <h1 className="font-serif text-4xl sm:text-5xl text-[#5E2B7A]">
               Your Wishlist
             </h1>
           </div>
-          <p className="text-sm text-[#4D3A66]">
+          <p className="text-sm text-[#6F4B86]">
             {products.length} {products.length === 1 ? "saved piece" : "saved pieces"}
           </p>
         </div>
@@ -46,23 +46,23 @@ export default function WishlistPage() {
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="aspect-[3/4] rounded-xl bg-[#EAE2F3]/60 animate-pulse" />
+              <div key={i} className="aspect-[3/4] rounded-xl bg-[#F3E8FA]/60 animate-pulse" />
             ))}
           </div>
         ) : products.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-[#EAE2F3] p-12 text-center max-w-xl mx-auto space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#EAE2F3] flex items-center justify-center mx-auto text-[#2E1A47]">
+          <div className="bg-white rounded-2xl border border-[#F3E8FA] p-12 text-center max-w-xl mx-auto space-y-4">
+            <div className="w-14 h-14 rounded-full bg-[#F3E8FA] flex items-center justify-center mx-auto text-[#5E2B7A]">
               <Heart className="w-6 h-6" />
             </div>
-            <h2 className="font-serif text-3xl text-[#2E1A47]">
+            <h2 className="font-serif text-3xl text-[#5E2B7A]">
               Your wishlist is waiting
             </h2>
-            <p className="text-sm text-[#4D3A66]">
+            <p className="text-sm text-[#6F4B86]">
               Tap the heart icon on any crochet piece, jewelry set, decor accent, or scented candle to save it here.
             </p>
             <Link
               href="/shop"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold"
             >
               <span>Discover Pieces</span>
               <ArrowRight className="w-4 h-4" />

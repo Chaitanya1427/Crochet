@@ -219,8 +219,8 @@ async function main() {
       subcategorySlug: "crochet-jewellery",
       image: "/images/products/crochet-daisy-earrings.jpg",
       variants: [
-        { name: "Ivory & Champagne", colorName: "Ivory", colorHex: "#FAF8FC", sku: "CBP-CRJ-001-IV", priceDelta: 0, stock: 12 },
-        { name: "Muted Rose Edition", colorName: "Muted Rose", colorHex: "#DFC4E6", sku: "CBP-CRJ-001-RS", priceDelta: 50, stock: 6 },
+        { name: "Ivory & Champagne", colorName: "Ivory", colorHex: "#FFFDF8", sku: "CBP-CRJ-001-IV", priceDelta: 0, stock: 12 },
+        { name: "Muted Rose Edition", colorName: "Muted Rose", colorHex: "#E7CFF2", sku: "CBP-CRJ-001-RS", priceDelta: 50, stock: 6 },
       ],
     },
     {
@@ -252,7 +252,7 @@ async function main() {
       subcategorySlug: "crochet-fashion-accessories",
       image: "/images/products/crochet-rose-necklace.jpg",
       variants: [
-        { name: "Muted Rose & Cream", colorName: "Muted Rose", colorHex: "#DFC4E6", sku: "CBP-CRJ-002-RS", priceDelta: 0, stock: 10 },
+        { name: "Muted Rose & Cream", colorName: "Muted Rose", colorHex: "#E7CFF2", sku: "CBP-CRJ-002-RS", priceDelta: 0, stock: 10 },
       ],
     },
     {
@@ -283,7 +283,7 @@ async function main() {
       subcategorySlug: "crochet-jewellery",
       image: "/images/products/crochet-pearl-set.jpg",
       variants: [
-        { name: "Warm Ivory", colorName: "Warm Ivory", colorHex: "#FAF8FC", sku: "CBP-CRJ-003-IV", priceDelta: 0, stock: 4 },
+        { name: "Warm Ivory", colorName: "Warm Ivory", colorHex: "#FFFDF8", sku: "CBP-CRJ-003-IV", priceDelta: 0, stock: 4 },
       ],
     },
     {
@@ -314,7 +314,7 @@ async function main() {
       subcategorySlug: "earrings",
       image: "/images/products/kundan-crescent-earrings.jpg",
       variants: [
-        { name: "Champagne & Blush Pearl", colorName: "Champagne Gold", colorHex: "#C7B1DF", sku: "CBP-ARJ-001-CG", priceDelta: 0, stock: 15 },
+        { name: "Champagne & Blush Pearl", colorName: "Champagne Gold", colorHex: "#D8B8EB", sku: "CBP-ARJ-001-CG", priceDelta: 0, stock: 15 },
       ],
     },
     {
@@ -345,7 +345,7 @@ async function main() {
       subcategorySlug: "table-decor",
       image: "/images/products/fluted-ceramic-vase.jpg",
       variants: [
-        { name: "Matte Warm Ivory", colorName: "Warm Ivory", colorHex: "#FAF8FC", sku: "CBP-DEC-001-IV", priceDelta: 0, stock: 11 },
+        { name: "Matte Warm Ivory", colorName: "Warm Ivory", colorHex: "#FFFDF8", sku: "CBP-DEC-001-IV", priceDelta: 0, stock: 11 },
       ],
     },
     {
@@ -376,7 +376,7 @@ async function main() {
       subcategorySlug: "decorative-accessories",
       image: "/images/products/travertine-trinket-tray.jpg",
       variants: [
-        { name: "Natural Beige Stone", colorName: "Soft Beige", colorHex: "#EAE2F3", sku: "CBP-DEC-002-BG", priceDelta: 0, stock: 9 },
+        { name: "Natural Beige Stone", colorName: "Soft Beige", colorHex: "#F3E8FA", sku: "CBP-DEC-002-BG", priceDelta: 0, stock: 9 },
       ],
     },
     {
@@ -407,8 +407,8 @@ async function main() {
       subcategorySlug: "scented-candles",
       image: "/images/products/rose-oud-jar-candle.jpg",
       variants: [
-        { name: "180g Single Wick", colorName: "Blush Glass", colorHex: "#DFC4E6", sku: "CBP-CND-001-180", priceDelta: 0, stock: 16 },
-        { name: "Gift Wrapped Edition", colorName: "Blush + Ribbon Box", colorHex: "#C7B1DF", sku: "CBP-CND-001-GFT", priceDelta: 150, stock: 6 },
+        { name: "180g Single Wick", colorName: "Blush Glass", colorHex: "#E7CFF2", sku: "CBP-CND-001-180", priceDelta: 0, stock: 16 },
+        { name: "Gift Wrapped Edition", colorName: "Blush + Ribbon Box", colorHex: "#D8B8EB", sku: "CBP-CND-001-GFT", priceDelta: 150, stock: 6 },
       ],
     },
   ];

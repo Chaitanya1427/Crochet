@@ -50,7 +50,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
   return (
     <div className="group flex flex-col">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[#EAE2F3]/50 border border-[#EAE2F3]">
+      <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-[#F3E8FA]/50 border border-[#F3E8FA]">
         <Link href={`/product/${product.slug}`} className="block w-full h-full">
           <img
             src={primaryImage}
@@ -63,17 +63,17 @@ export function ProductCard({ product }: { product: ProductCardData }) {
         {/* Top Left Badges */}
         <div className="absolute top-3 left-3 flex flex-col gap-1.5 pointer-events-none">
           {discount > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#2E1A47] text-[#FAF8FC] text-[10px] uppercase tracking-wider font-medium">
+            <span className="px-2.5 py-1 rounded-full bg-[#5E2B7A] text-[#FFFDF8] text-[10px] uppercase tracking-wider font-medium">
               {discount}% Off
             </span>
           )}
           {product.isNewArrival && discount === 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#FAF8FC]/90 text-[#2E1A47] border border-[#C7B1DF] text-[10px] uppercase tracking-wider font-medium">
+            <span className="px-2.5 py-1 rounded-full bg-[#FFFDF8]/90 text-[#5E2B7A] border border-[#D8B8EB] text-[10px] uppercase tracking-wider font-medium">
               New
             </span>
           )}
           {product.isBestSeller && (
-            <span className="px-2.5 py-1 rounded-full bg-[#DFC4E6]/90 text-[#2E1A47] text-[10px] uppercase tracking-wider font-medium">
+            <span className="px-2.5 py-1 rounded-full bg-[#E7CFF2]/90 text-[#5E2B7A] text-[10px] uppercase tracking-wider font-medium">
               Best Seller
             </span>
           )}
@@ -85,8 +85,8 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           onClick={() => toggleWishlist(product.id)}
           className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-xs ${
             isWishlisted
-              ? "bg-[#2E1A47] text-[#DFC4E6]"
-              : "bg-[#FAF8FC]/90 text-[#2E1A47] hover:bg-white"
+              ? "bg-[#5E2B7A] text-[#E7CFF2]"
+              : "bg-[#FFFDF8]/90 text-[#5E2B7A] hover:bg-white"
           }`}
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
         >
@@ -99,7 +99,7 @@ export function ProductCard({ product }: { product: ProductCardData }) {
             type="button"
             disabled={adding || product.stock <= 0}
             onClick={handleQuickAdd}
-            className="pointer-events-auto w-full py-2.5 px-3 rounded-md bg-[#FAF8FC]/95 hover:bg-[#2E1A47] text-[#2E1A47] hover:text-[#FAF8FC] border border-[#C7B1DF] text-[11px] uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-1.5 backdrop-blur-xs transition-colors disabled:opacity-50"
+            className="pointer-events-auto w-full py-2.5 px-3 rounded-md bg-[#FFFDF8]/95 hover:bg-[#5E2B7A] text-[#5E2B7A] hover:text-[#FFFDF8] border border-[#D8B8EB] text-[11px] uppercase tracking-[0.14em] font-semibold flex items-center justify-center gap-1.5 backdrop-blur-xs transition-colors disabled:opacity-50"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             {product.stock <= 0
@@ -114,17 +114,17 @@ export function ProductCard({ product }: { product: ProductCardData }) {
       {/* Product Info */}
       <div className="pt-3.5 space-y-1 flex-1 flex flex-col justify-between">
         <div>
-          <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#735F8C]">
+          <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.14em] text-[#8A65A3]">
             <span className="truncate">{product.subcategory?.name || product.category.name}</span>
             {product.isDemo && (
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#EAE2F3] text-[#4D3A66] shrink-0">
+              <span className="text-[9px] px-1.5 py-0.5 rounded bg-[#F3E8FA] text-[#6F4B86] shrink-0">
                 Sample
               </span>
             )}
           </div>
           <Link
             href={`/product/${product.slug}`}
-            className="block mt-1 font-serif text-lg leading-snug text-[#2E1A47] hover:text-[#735F8C] transition-colors line-clamp-2"
+            className="block mt-1 font-serif text-lg leading-snug text-[#5E2B7A] hover:text-[#8A65A3] transition-colors line-clamp-2"
           >
             {product.title}
           </Link>
@@ -132,19 +132,19 @@ export function ProductCard({ product }: { product: ProductCardData }) {
 
         <div className="pt-1 flex items-center justify-between gap-2">
           <div className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold text-[#2E1A47]">
+            <span className="text-sm font-semibold text-[#5E2B7A]">
               {formatINR(product.price)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="text-xs text-[#735F8C] line-through">
+              <span className="text-xs text-[#8A65A3] line-through">
                 {formatINR(product.originalPrice)}
               </span>
             )}
           </div>
 
           {avgRating !== null && (
-            <div className="flex items-center gap-1 text-xs text-[#4D3A66]">
-              <Star className="w-3.5 h-3.5 fill-[#C7B1DF] text-[#C7B1DF]" />
+            <div className="flex items-center gap-1 text-xs text-[#6F4B86]">
+              <Star className="w-3.5 h-3.5 fill-[#D8B8EB] text-[#D8B8EB]" />
               <span>{avgRating.toFixed(1)}</span>
             </div>
           )}

@@ -77,10 +77,10 @@ export default async function HomePage() {
   ];
 
   return (
-    <div className="bg-[#FAF8FC]">
+    <div className="bg-[#FFFDF8]">
       {/* C. Full-Width Editorial Hero Banner + Visual Quick-Category Strip */}
-      <section className="border-b border-[#EAE2F3] bg-[#FAF8FC]">
-        <div className="relative overflow-hidden bg-[#2E1A47] text-[#FAF8FC]">
+      <section className="border-b border-[#F3E8FA] bg-[#FFFDF8]">
+        <div className="relative overflow-hidden bg-[#5E2B7A] text-[#FFFDF8]">
           {/* Right-aligned editorial photograph blended seamlessly into deep espresso */}
           <div className="absolute inset-0">
             <img
@@ -88,22 +88,22 @@ export default async function HomePage() {
               alt="CuratedByPoosha editorial collection"
               className="w-full h-full object-cover object-center lg:object-right opacity-85"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#2E1A47] via-[#2E1A47]/88 to-[#2E1A47]/20" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#5E2B7A] via-[#5E2B7A]/88 to-[#5E2B7A]/20" />
           </div>
 
           <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#C7B1DF]">
+                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#D8B8EB]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{hero?.subtitle || "CROCHET ITEMS · ARTIFICIAL JEWELLERY · HOME DECOR · CANDLES"}</span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] text-[#FAF8FC] leading-[1.06] tracking-tight max-w-2xl">
+                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] text-[#FFFDF8] leading-[1.06] tracking-tight max-w-2xl">
                   {hero?.title || "Beautiful Finds. Thoughtfully Curated."}
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#EAE2F3]/90 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-base text-[#F3E8FA]/90 leading-relaxed max-w-xl">
                   {hero?.description ||
                     "Discover handcrafted crochet details, timeless jewellery, tactile home decor and little things that make everyday living beautiful."}
                 </p>
@@ -111,14 +111,14 @@ export default async function HomePage() {
                 <div className="flex flex-wrap items-center gap-3.5 pt-1">
                   <Link
                     href={hero?.ctaLink || "/shop"}
-                    className="px-6 py-3.5 rounded-full bg-[#C7B1DF] text-[#2E1A47] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FAF8FC] transition-colors inline-flex items-center gap-2"
+                    className="px-6 py-3.5 rounded-full bg-[#D8B8EB] text-[#5E2B7A] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8] transition-colors inline-flex items-center gap-2"
                   >
                     <span>{hero?.ctaText || "Explore Collections"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href={hero?.secondaryCtaLink || "/customize-crochet"}
-                    className="px-6 py-3.5 rounded-full border border-[#C7B1DF]/70 text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FAF8FC]/10 transition-colors"
+                    className="px-6 py-3.5 rounded-full border border-[#D8B8EB]/70 text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8]/10 transition-colors"
                   >
                     {hero?.secondaryCtaText || "Customize Crochet"}
                   </Link>
@@ -129,15 +129,15 @@ export default async function HomePage() {
               <div className="lg:col-span-5 hidden lg:flex justify-end items-center pr-6">
                 <Link
                   href="/shop"
-                  className="w-36 h-36 rounded-full border border-[#C7B1DF]/70 bg-[#2E1A47]/75 backdrop-blur-md flex flex-col items-center justify-center text-center p-4 shadow-2xl hover:scale-105 transition-transform"
+                  className="w-36 h-36 rounded-full border border-[#D8B8EB]/70 bg-[#5E2B7A]/75 backdrop-blur-md flex flex-col items-center justify-center text-center p-4 shadow-2xl hover:scale-105 transition-transform"
                 >
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#C7B1DF]">
+                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#D8B8EB]">
                     First Order
                   </span>
-                  <span className="font-serif text-3xl text-[#FAF8FC] leading-tight mt-0.5">
+                  <span className="font-serif text-3xl text-[#FFFDF8] leading-tight mt-0.5">
                     10% Off
                   </span>
-                  <span className="text-[10px] tracking-[0.16em] text-[#EAE2F3] mt-1">
+                  <span className="text-[10px] tracking-[0.16em] text-[#F3E8FA] mt-1">
                     WELCOME10
                   </span>
                 </Link>
@@ -154,16 +154,16 @@ export default async function HomePage() {
       <section className="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div className="space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               Curated Worlds
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
               Shop by Category
             </h2>
           </div>
           <Link
             href="/shop"
-            className="text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1 self-start sm:self-auto hover:text-[#735F8C]"
+            className="text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1 self-start sm:self-auto hover:text-[#8A65A3]"
           >
             View All Pieces
           </Link>
@@ -174,9 +174,9 @@ export default async function HomePage() {
             <Link
               key={cat.id}
               href={`/category/${cat.slug}`}
-              className="group bg-white rounded-xl overflow-hidden border border-[#EAE2F3] hover:border-[#C7B1DF] transition-all flex flex-col"
+              className="group bg-white rounded-xl overflow-hidden border border-[#F3E8FA] hover:border-[#D8B8EB] transition-all flex flex-col"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-[#EAE2F3]">
+              <div className="aspect-[4/3] overflow-hidden bg-[#F3E8FA]">
                 <img
                   src={cat.cardImage}
                   alt={cat.name}
@@ -186,14 +186,14 @@ export default async function HomePage() {
               </div>
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-1.5">
-                  <h3 className="font-serif text-2xl text-[#2E1A47]">
+                  <h3 className="font-serif text-2xl text-[#5E2B7A]">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-[#4D3A66] leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#6F4B86] leading-relaxed line-clamp-2">
                     {cat.description}
                   </p>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#2E1A47] group-hover:gap-2.5 transition-all">
+                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] group-hover:gap-2.5 transition-all">
                   Explore Collection
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
@@ -204,20 +204,20 @@ export default async function HomePage() {
       </section>
 
       {/* E. New Arrivals */}
-      <section className="py-16 bg-white/70 border-y border-[#EAE2F3]">
+      <section className="py-16 bg-white/70 border-y border-[#F3E8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
                 Fresh From The Atelier
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
                 New Arrivals
               </h2>
             </div>
             <Link
               href="/shop?newArrivals=true"
-              className="text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1 self-start sm:self-auto hover:text-[#735F8C]"
+              className="text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1 self-start sm:self-auto hover:text-[#8A65A3]"
             >
               Explore New In
             </Link>
@@ -235,7 +235,7 @@ export default async function HomePage() {
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#C7B1DF]/50 bg-[#EAE2F3]">
+            <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#D8B8EB]/50 bg-[#F3E8FA]">
               <img
                 src={brandStory?.imageUrl || "/images/brand-story.jpg"}
                 alt="CuratedByPoosha studio craftsmanship"
@@ -246,19 +246,19 @@ export default async function HomePage() {
           </div>
 
           <div className="lg:col-span-6 space-y-5">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               {brandStory?.subtitle || "THE CURATEDBYPOOSHA PHILOSOPHY"}
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl text-[#2E1A47] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl text-[#5E2B7A] leading-tight">
               {brandStory?.title || "Curated With Love, Chosen For You."}
             </h2>
-            <p className="text-sm sm:text-base text-[#4D3A66] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#6F4B86] leading-relaxed">
               {brandStory?.description}
             </p>
             <div className="pt-2">
               <Link
                 href={brandStory?.ctaLink || "/about"}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-[#2E1A47] text-[#2E1A47] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#2E1A47] hover:text-[#FAF8FC] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-md border border-[#5E2B7A] text-[#5E2B7A] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#5E2B7A] hover:text-[#FFFDF8] transition-colors"
               >
                 <span>{brandStory?.ctaText || "Read Our Story"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -269,20 +269,20 @@ export default async function HomePage() {
       </section>
 
       {/* F. Best Sellers */}
-      <section className="py-16 bg-white/70 border-y border-[#EAE2F3]">
+      <section className="py-16 bg-white/70 border-y border-[#F3E8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
                 Most Loved Pieces
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
                 Best Sellers
               </h2>
             </div>
             <Link
               href="/shop?bestSellers=true"
-              className="text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1 self-start sm:self-auto hover:text-[#735F8C]"
+              className="text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1 self-start sm:self-auto hover:text-[#8A65A3]"
             >
               Shop Best Sellers
             </Link>
@@ -298,21 +298,21 @@ export default async function HomePage() {
 
       {/* H. Featured Collection Editorial Banner */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl overflow-hidden bg-[#2E1A47] text-[#FAF8FC] grid grid-cols-1 lg:grid-cols-12">
+        <div className="rounded-2xl overflow-hidden bg-[#5E2B7A] text-[#FFFDF8] grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center space-y-5">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#C7B1DF]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#D8B8EB]">
               {featuredBanner?.subtitle || "LIMITED SEASONAL CURATION"}
             </p>
-            <h2 className="font-serif text-3xl sm:text-5xl text-[#FAF8FC] leading-tight">
+            <h2 className="font-serif text-3xl sm:text-5xl text-[#FFFDF8] leading-tight">
               {featuredBanner?.title || "The Gifting & Festive Edit"}
             </h2>
-            <p className="text-sm sm:text-base text-[#EAE2F3]/85 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F3E8FA]/85 leading-relaxed">
               {featuredBanner?.description}
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={featuredBanner?.ctaLink || "/shop?featured=true"}
-                className="px-6 py-3.5 rounded-md bg-[#C7B1DF] text-[#2E1A47] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FAF8FC] transition-colors inline-flex items-center gap-2"
+                className="px-6 py-3.5 rounded-md bg-[#D8B8EB] text-[#5E2B7A] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8] transition-colors inline-flex items-center gap-2"
               >
                 <span>{featuredBanner?.ctaText || "Shop Featured Edit"}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export default async function HomePage() {
               {featuredBanner?.secondaryCtaText && (
                 <Link
                   href={featuredBanner.secondaryCtaLink || "/category/candles"}
-                  className="px-6 py-3.5 rounded-md border border-[#C7B1DF]/50 text-[#FAF8FC] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FAF8FC]/10 transition-colors"
+                  className="px-6 py-3.5 rounded-md border border-[#D8B8EB]/50 text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8]/10 transition-colors"
                 >
                   {featuredBanner.secondaryCtaText}
                 </Link>
@@ -340,13 +340,13 @@ export default async function HomePage() {
       </section>
 
       {/* I. Why Shop With Us */}
-      <section className="py-16 bg-[#EAE2F3]/40 border-y border-[#EAE2F3]">
+      <section className="py-16 bg-[#F3E8FA]/40 border-y border-[#F3E8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               The Boutique Promise
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
               Why Shop With CuratedByPoosha
             </h2>
           </div>
@@ -376,13 +376,13 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="bg-[#FAF8FC] p-6 rounded-xl border border-[#EAE2F3] space-y-3"
+                className="bg-[#FFFDF8] p-6 rounded-xl border border-[#F3E8FA] space-y-3"
               >
-                <div className="w-10 h-10 rounded-full bg-[#EAE2F3] flex items-center justify-center text-[#2E1A47]">
+                <div className="w-10 h-10 rounded-full bg-[#F3E8FA] flex items-center justify-center text-[#5E2B7A]">
                   <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-xl text-[#2E1A47]">{item.title}</h3>
-                <p className="text-xs text-[#4D3A66] leading-relaxed">{item.desc}</p>
+                <h3 className="font-serif text-xl text-[#5E2B7A]">{item.title}</h3>
+                <p className="text-xs text-[#6F4B86] leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -392,10 +392,10 @@ export default async function HomePage() {
       {/* J. Genuine Customer Reviews (Database-backed, no fake testimonials) */}
       <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-          <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             Community Notes
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
             Customer Reviews
           </h2>
         </div>
@@ -405,7 +405,7 @@ export default async function HomePage() {
             {reviews.map((rev) => (
               <div
                 key={rev.id}
-                className="bg-white p-6 rounded-xl border border-[#EAE2F3] space-y-3 flex flex-col justify-between"
+                className="bg-white p-6 rounded-xl border border-[#F3E8FA] space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-1">
@@ -414,22 +414,22 @@ export default async function HomePage() {
                         key={i}
                         className={`w-4 h-4 ${
                           i < rev.rating
-                            ? "fill-[#C7B1DF] text-[#C7B1DF]"
-                            : "text-[#EAE2F3]"
+                            ? "fill-[#D8B8EB] text-[#D8B8EB]"
+                            : "text-[#F3E8FA]"
                         }`}
                       />
                     ))}
                   </div>
-                  <h3 className="font-serif text-xl text-[#2E1A47]">{rev.title}</h3>
-                  <p className="text-sm text-[#4D3A66] leading-relaxed">
+                  <h3 className="font-serif text-xl text-[#5E2B7A]">{rev.title}</h3>
+                  <p className="text-sm text-[#6F4B86] leading-relaxed">
                     &ldquo;{rev.comment}&rdquo;
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[#EAE2F3] flex items-center justify-between text-xs text-[#735F8C]">
-                  <span className="font-medium text-[#2E1A47]">{rev.authorName}</span>
+                <div className="pt-3 border-t border-[#F3E8FA] flex items-center justify-between text-xs text-[#8A65A3]">
+                  <span className="font-medium text-[#5E2B7A]">{rev.authorName}</span>
                   <Link
                     href={`/product/${rev.product.slug}`}
-                    className="underline underline-offset-2 hover:text-[#2E1A47]"
+                    className="underline underline-offset-2 hover:text-[#5E2B7A]"
                   >
                     {rev.product.title}
                   </Link>
@@ -438,18 +438,18 @@ export default async function HomePage() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-[#EAE2F3] p-8 sm:p-10 text-center max-w-2xl mx-auto space-y-3">
-            <p className="font-serif text-2xl text-[#2E1A47]">
+          <div className="bg-white rounded-xl border border-[#F3E8FA] p-8 sm:p-10 text-center max-w-2xl mx-auto space-y-3">
+            <p className="font-serif text-2xl text-[#5E2B7A]">
               Verified Buyer Stories Live Here
             </p>
-            <p className="text-sm text-[#4D3A66] leading-relaxed">
+            <p className="text-sm text-[#6F4B86] leading-relaxed">
               We only publish genuine, unedited customer reviews submitted on our product pages
               and approved by our studio team. Purchased a piece? Share your experience on any
               product page.
             </p>
             <Link
               href="/shop"
-              className="inline-block mt-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1"
+              className="inline-block mt-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1"
             >
               Browse Collections
             </Link>
@@ -458,14 +458,14 @@ export default async function HomePage() {
       </section>
 
       {/* K. Instagram / Social Media Gallery */}
-      <section className="py-16 bg-white/70 border-t border-[#EAE2F3]">
+      <section className="py-16 bg-white/70 border-t border-[#F3E8FA]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
-              <p className="text-[11px] uppercase tracking-[0.24em] text-[#735F8C]">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
                 {instaSection?.subtitle || "EDITORIAL MOMENTS"}
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#2E1A47]">
+              <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
                 {instaSection?.title || "Inside Our World @curatedbypoosha"}
               </h2>
             </div>
@@ -473,7 +473,7 @@ export default async function HomePage() {
               href={instaSection?.ctaLink || "https://instagram.com/curatedbypoosha"}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1 self-start sm:self-auto"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1 self-start sm:self-auto"
             >
               <Instagram className="w-3.5 h-3.5" />
               <span>{instaSection?.ctaText || "Follow @curatedbypoosha"}</span>
@@ -487,7 +487,7 @@ export default async function HomePage() {
                 href={instaSection?.ctaLink || "https://instagram.com/curatedbypoosha"}
                 target="_blank"
                 rel="noreferrer"
-                className="group relative aspect-square rounded-xl overflow-hidden bg-[#EAE2F3] border border-[#EAE2F3]"
+                className="group relative aspect-square rounded-xl overflow-hidden bg-[#F3E8FA] border border-[#F3E8FA]"
               >
                 <img
                   src={img.src}
@@ -495,8 +495,8 @@ export default async function HomePage() {
                   loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-[#2E1A47]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
-                  <span className="text-xs text-[#FAF8FC] font-medium">
+                <div className="absolute inset-0 bg-[#5E2B7A]/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                  <span className="text-xs text-[#FFFDF8] font-medium">
                     {img.caption}
                   </span>
                 </div>

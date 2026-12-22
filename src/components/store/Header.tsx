@@ -62,22 +62,16 @@ export function Header({
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedMobileCat, setExpandedMobileCat] = useState<string | null>(null);
-  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
   const [suggestions, setSuggestions] = useState<SearchProductHit[]>([]);
   const [searching, setSearching] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setActiveMega(null);
     setMobileMenuOpen(false);
+    setSearchFocused(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -90,7 +84,7 @@ export function Header({
 
   useEffect(() => {
     const q = searchQuery.trim();
-    if (!q || !searchOpen) {
+    if (!q) {
       setSuggestions([]);
       return;
     }
@@ -109,12 +103,13 @@ export function Header({
       }
     }, 220);
     return () => clearTimeout(timer);
-  }, [searchQuery, searchOpen]);
+  }, [searchQuery]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchQuery.trim();
-    setSearchOpen(false);
+    setSearchFocused(false);
+    setMobileSearchOpen(false);
     if (q) {
       router.push(`/shop?q=${encodeURIComponent(q)}`);
     } else {
@@ -123,19 +118,20 @@ export function Header({
   };
 
   const currentAnnouncement = announcements[announcementIdx];
+  const isCustomMode = pathname === "/customize-crochet";
 
   return (
     <>
-      {/* Announcement Bar */}
+      {/* Top Announcement Bar */}
       {announcements.length > 0 && currentAnnouncement && (
-        <div className="bg-[#2E1A47] text-[#FAF8FC] text-[11px] uppercase tracking-[0.16em] py-2.5 px-4 text-center relative z-50 border-b border-[#C7B1DF]/20">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2.5">
-            <Sparkles className="w-3 h-3 text-[#C7B1DF] shrink-0 hidden sm:inline" />
-            <span className="font-normal text-[#FAF8FC]/95">{currentAnnouncement.text}</span>
+        <div className="bg-[#4A1F63] text-[#FFFDF8] text-[11px] tracking-[0.12em] py-2 px-4 text-center relative z-50">
+          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
+            <Sparkles className="w-3 h-3 text-[#D8B8EB] shrink-0 hidden sm:inline" />
+            <span>{currentAnnouncement.text}</span>
             {currentAnnouncement.linkUrl && (
               <Link
                 href={currentAnnouncement.linkUrl}
-                className="underline underline-offset-4 text-[#C7B1DF] hover:text-white font-medium ml-1 transition-colors"
+                className="underline underline-offset-4 text-[#E7CFF2] hover:text-white font-medium ml-1"
               >
                 {currentAnnouncement.linkText || "Explore"}
               </Link>
@@ -144,275 +140,331 @@ export function Header({
         </div>
       )}
 
-      {/* Floating Spherical Pill Navigation Bar */}
+      {/* Single-Row Sticky Editorial Storefront Header (Subcategories reveal on hover) */}
       <header
-        className="sticky top-0 z-40 pointer-events-none px-3 sm:px-6 lg:px-8 pt-3 pb-2"
+        className="sticky top-0 z-40 bg-white border-b border-[#F3E8FA] shadow-[0_2px_14px_-6px_rgba(94,43,122,0.12)]"
         onMouseLeave={() => setActiveMega(null)}
       >
-        <div className="max-w-7xl mx-auto relative">
-          <div
-            className={`pointer-events-auto rounded-full px-4 sm:px-6 lg:px-7 h-16 sm:h-[70px] flex items-center justify-between gap-3 border transition-all duration-300 ${
-              scrolled
-                ? "bg-[#FAF8FC]/95 backdrop-blur-xl border-[#C7B1DF]/80 shadow-[0_14px_36px_-10px_rgba(46,26,71,0.22)]"
-                : "bg-[#FAF8FC]/90 backdrop-blur-lg border-[#C7B1DF]/60 shadow-[0_10px_30px_-14px_rgba(46,26,71,0.16)]"
-            }`}
-          >
-            {/* Mobile Hamburger */}
-            <div className="flex items-center lg:hidden">
+        {/* Main Bar: Logo + Primary Category Links + Inline Search + Boutique/Custom Pill + Account/Wishlist/Cart */}
+        <div>
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[76px] flex items-center">
+            {/* Left: Mobile Menu + Logo + Primary Nav */}
+            <div className="flex items-center gap-4 lg:gap-6 shrink-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="p-2 text-[#2E1A47] hover:bg-[#EAE2F3]/70 rounded-full transition-colors"
+                className="lg:hidden p-2 -ml-1 text-[#5E2B7A] hover:bg-[#F3E8FA] rounded-full"
                 aria-label="Open menu"
               >
-                <Menu className="w-5 h-5" strokeWidth={1.5} />
+                <Menu className="w-5 h-5" />
               </button>
-            </div>
 
-            {/* Bespoke Brand Logo (returns Home) */}
-            <Link
-              href="/"
-              className="shrink-0 focus:outline-none"
-              aria-label="CuratedByPoosha Home"
-            >
-              <BrandLogo compact />
-            </Link>
-
-            {/* Desktop Spherical Pill Navigation */}
-            <nav
-              aria-label="Primary Navigation"
-              className="hidden lg:flex items-center gap-1 xl:gap-1.5 text-[11px] uppercase tracking-[0.14em] font-medium"
-            >
-              <Link
-                href="/shop"
-                className={`px-3.5 py-2 rounded-full whitespace-nowrap transition-all ${
-                  pathname === "/shop"
-                    ? "bg-[#2E1A47] text-[#FAF8FC]"
-                    : "text-[#2E1A47] hover:bg-[#EAE2F3]/80"
-                }`}
-              >
-                Shop All
+              <Link href="/" className="shrink-0" aria-label="CuratedByPoosha Home">
+                <BrandLogo compact headerCompact />
               </Link>
 
-              <span className="h-3.5 w-px bg-[#C7B1DF]/70 mx-1" aria-hidden="true" />
-
-              {categories.map((cat) => {
-                const isActive = pathname === `/category/${cat.slug}`;
-                const isHovered = activeMega === cat.slug;
-                return (
-                  <div
-                    key={cat.id}
-                    className="relative"
-                    onMouseEnter={() => setActiveMega(cat.slug)}
-                  >
-                    <Link
-                      href={`/category/${cat.slug}`}
-                      onClick={() => setActiveMega(null)}
-                      className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-full whitespace-nowrap transition-all ${
-                        isActive
-                          ? "bg-[#2E1A47] text-[#FAF8FC]"
-                          : isHovered
-                          ? "bg-[#EAE2F3] text-[#2E1A47]"
-                          : "text-[#4D3A66] hover:bg-[#EAE2F3]/70 hover:text-[#2E1A47]"
-                      }`}
+              <nav
+                aria-label="Primary Navigation"
+                className="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-medium text-[#5E2B7A]"
+              >
+                <Link
+                  href="/shop"
+                  className={`py-5 whitespace-nowrap border-b-2 transition-colors ${
+                    pathname === "/shop"
+                      ? "border-[#9E58B8] text-[#4A1F63] font-semibold"
+                      : "border-transparent hover:border-[#D8B8EB] hover:text-[#4A1F63]"
+                  }`}
+                >
+                  Shop All
+                </Link>
+                {categories.map((cat) => {
+                  const isActive =
+                    pathname === `/category/${cat.slug}` || activeMega === cat.slug;
+                  return (
+                    <div
+                      key={cat.id}
+                      onMouseEnter={() => setActiveMega(cat.slug)}
+                      className="relative"
                     >
-                      <span>{cat.name}</span>
-                      {cat.subcategories.length > 0 && (
-                        <ChevronDown
-                          className={`w-3 h-3 transition-transform duration-200 ${
-                            isHovered ? "rotate-180 opacity-100" : "opacity-60"
-                          }`}
-                          strokeWidth={1.6}
-                        />
-                      )}
-                    </Link>
-                  </div>
-                );
-              })}
-            </nav>
+                      <Link
+                        href={`/category/${cat.slug}`}
+                        onClick={() => setActiveMega(null)}
+                        className={`py-5 whitespace-nowrap inline-block border-b-2 transition-colors ${
+                          isActive
+                            ? "border-[#9E58B8] text-[#4A1F63] font-semibold"
+                            : "border-transparent hover:border-[#D8B8EB] hover:text-[#4A1F63]"
+                        }`}
+                      >
+                        {cat.name}
+                      </Link>
+                    </div>
+                  );
+                })}
+              </nav>
+            </div>
 
-            {/* Right Spherical Action Controls */}
-            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            {/* Guaranteed breathing space before the Search bar */}
+            <div className="flex-1 min-w-[24px] lg:min-w-[80px] xl:min-w-[120px]" aria-hidden="true" />
+
+            {/* Right: Inline Search Bar + Pill Toggle + Stacked Icon Controls */}
+            <div className="flex items-center gap-3 sm:gap-5 shrink-0">
+              {/* Desktop Inline Search Bar */}
+              <div className="hidden md:block relative w-48 lg:w-56 xl:w-64">
+                <form
+                  onSubmit={handleSearchSubmit}
+                  className="flex items-center gap-2 px-3 py-2 rounded-md bg-[#F9F4FC] border border-[#E7D8F2] focus-within:border-[#9E58B8] transition-colors"
+                >
+                  <Search className="w-4 h-4 text-[#8A65A3] shrink-0" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onFocus={() => setSearchFocused(true)}
+                    onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search crochet, jewellery, decor..."
+                    className="w-full bg-transparent text-xs text-[#5E2B7A] placeholder-[#8A65A3] focus:outline-none"
+                  />
+                </form>
+
+                {/* Live Search Dropdown */}
+                {searchFocused && searchQuery.trim().length > 0 && (
+                  <div className="absolute left-0 right-0 top-full mt-1.5 bg-white rounded-xl border border-[#D8B8EB] shadow-xl z-50 overflow-hidden">
+                    {searching ? (
+                      <p className="p-4 text-xs text-[#8A65A3]">Searching...</p>
+                    ) : suggestions.length === 0 ? (
+                      <p className="p-4 text-xs text-[#6F4B86]">
+                        No matches for &ldquo;{searchQuery}&rdquo;.
+                      </p>
+                    ) : (
+                      <div className="divide-y divide-[#F3E8FA]">
+                        {suggestions.map((hit) => (
+                          <Link
+                            key={hit.id}
+                            href={`/product/${hit.slug}`}
+                            onClick={() => setSearchFocused(false)}
+                            className="flex items-center gap-3 p-2.5 hover:bg-[#FAF5FD] transition-colors"
+                          >
+                            <img
+                              src={hit.images[0]?.url || "/images/categories/crochet-jewelry.jpg"}
+                              alt={hit.title}
+                              className="w-10 h-12 object-cover rounded bg-[#F3E8FA]"
+                            />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-medium text-[#5E2B7A] truncate">
+                                {hit.title}
+                              </p>
+                              <p className="text-[11px] text-[#8A65A3]">
+                                {hit.category.name}
+                              </p>
+                            </div>
+                            <span className="text-xs font-semibold text-[#5E2B7A]">
+                              {formatINR(hit.price)}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Search Trigger */}
+              <button
+                type="button"
+                onClick={() => setMobileSearchOpen(true)}
+                className="md:hidden p-2 text-[#5E2B7A] hover:bg-[#F3E8FA] rounded-full"
+                aria-label="Search products"
+              >
+                <Search className="w-5 h-5" />
+              </button>
+
+              {/* Segmented Pill Mode Switch (Shop | Custom) */}
+              <div className="hidden 2xl:flex items-center rounded-full bg-[#F3E8FA] p-1 border border-[#D8B8EB]/80 text-[11px] font-medium">
+                <Link
+                  href="/shop"
+                  className={`px-3 py-1 rounded-full transition-all ${
+                    !isCustomMode
+                      ? "bg-white text-[#5E2B7A] shadow-xs font-semibold"
+                      : "text-[#6F4B86] hover:text-[#5E2B7A]"
+                  }`}
+                >
+                  Boutique
+                </Link>
+                <Link
+                  href="/customize-crochet"
+                  className={`px-3 py-1 rounded-full transition-all ${
+                    isCustomMode
+                      ? "bg-[#9E58B8] text-white shadow-xs font-semibold"
+                      : "text-[#6F4B86] hover:text-[#5E2B7A]"
+                  }`}
+                >
+                  Custom
+                </Link>
+              </div>
+
               {user?.role === "ADMIN" && (
                 <Link
                   href="/admin"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#EAE2F3] border border-[#C7B1DF]/70 text-[#2E1A47] text-[10.5px] uppercase tracking-[0.12em] font-semibold hover:bg-[#C7B1DF] transition-colors mr-0.5"
+                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#F3E8FA] border border-[#D8B8EB] text-[#5E2B7A] text-[11px] font-semibold hover:bg-[#E7CFF2]"
                 >
-                  <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.6} />
+                  <ShieldCheck className="w-3.5 h-3.5" />
                   Admin
                 </Link>
               )}
 
-              <button
-                type="button"
-                onClick={() => setSearchOpen(true)}
-                className="w-9 h-9 rounded-full flex items-center justify-center text-[#2E1A47] hover:bg-[#EAE2F3]/80 transition-colors"
-                aria-label="Search products"
-                title="Search"
-              >
-                <Search className="w-[17px] h-[17px]" strokeWidth={1.6} />
-              </button>
-
+              {/* Account (Icon above label) */}
               <Link
                 href={user ? "/account" : "/login"}
-                className="h-9 px-2.5 rounded-full flex items-center justify-center gap-1.5 text-[#2E1A47] hover:bg-[#EAE2F3]/80 transition-colors"
-                aria-label={user ? "My Account" : "Sign in"}
-                title={user ? "My Account" : "Sign In"}
+                className="flex flex-col items-center justify-center px-1.5 py-1 text-[#5E2B7A] hover:text-[#9E58B8] transition-colors"
+                aria-label={user ? "My Account" : "Account"}
               >
-                <User className="w-[17px] h-[17px]" strokeWidth={1.6} />
-                {user && (
-                  <span className="hidden xl:inline text-[11px] uppercase tracking-[0.1em] font-medium max-w-[68px] truncate">
-                    {user.name.split(" ")[0]}
-                  </span>
-                )}
+                <User className="w-[19px] h-[19px]" strokeWidth={1.6} />
+                <span className="hidden sm:block text-[11px] font-medium mt-0.5 max-w-[64px] truncate">
+                  {user ? user.name.split(" ")[0] : "Account"}
+                </span>
               </Link>
 
+              {/* Wishlist (Icon above label) */}
               <Link
                 href="/wishlist"
-                className="relative w-9 h-9 rounded-full flex items-center justify-center text-[#2E1A47] hover:bg-[#EAE2F3]/80 transition-colors"
+                className="relative flex flex-col items-center justify-center px-1.5 py-1 text-[#5E2B7A] hover:text-[#9E58B8] transition-colors"
                 aria-label="Wishlist"
-                title="Wishlist"
               >
-                <Heart className="w-[17px] h-[17px]" strokeWidth={1.6} />
+                <Heart className="w-[19px] h-[19px]" strokeWidth={1.6} />
+                <span className="hidden sm:block text-[11px] font-medium mt-0.5">
+                  Wishlist
+                </span>
                 {wishlistIds.length > 0 && (
-                  <span className="absolute top-0.5 right-0.5 min-w-[15px] h-[15px] px-1 rounded-full bg-[#DFC4E6] text-[#2E1A47] text-[9px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-0.5 right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-[#9E58B8] text-white text-[10px] font-bold flex items-center justify-center">
                     {wishlistIds.length}
                   </span>
                 )}
               </Link>
 
+              {/* Cart / Bag (Icon above label + orchid-purple count badge) */}
               <button
                 type="button"
                 onClick={() => setCartDrawerOpen(true)}
-                className="relative h-9 px-3 sm:px-3.5 rounded-full bg-[#2E1A47] text-[#FAF8FC] hover:bg-[#3F2561] transition-colors inline-flex items-center gap-1.5 ml-0.5"
-                aria-label="Shopping bag"
+                className="relative flex flex-col items-center justify-center px-1.5 py-1 text-[#5E2B7A] hover:text-[#9E58B8] transition-colors"
+                aria-label="Shopping Cart"
               >
-                <ShoppingBag className="w-[16px] h-[16px]" strokeWidth={1.6} />
-                <span className="hidden sm:inline text-[10.5px] uppercase tracking-[0.15em] font-medium">
-                  Bag
+                <ShoppingBag className="w-[19px] h-[19px]" strokeWidth={1.6} />
+                <span className="hidden sm:block text-[11px] font-medium mt-0.5">
+                  Cart
                 </span>
-                {cart.itemCount > 0 && (
-                  <span className="min-w-[17px] h-[17px] px-1 rounded-full bg-[#C7B1DF] text-[#2E1A47] text-[10px] font-bold flex items-center justify-center">
-                    {cart.itemCount}
-                  </span>
-                )}
+                <span className="absolute -top-0.5 right-0 min-w-[17px] h-[17px] px-1 rounded-full bg-[#9E58B8] text-white text-[10px] font-bold flex items-center justify-center">
+                  {cart.itemCount}
+                </span>
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Floating Spherical Mega Menu Dropdown */}
-          {activeMega && (
-            <div className="hidden lg:block pointer-events-auto absolute left-0 right-0 top-full pt-2.5">
-              <div className="rounded-3xl bg-[#FAF8FC]/98 backdrop-blur-xl border border-[#C7B1DF]/70 shadow-[0_28px_56px_-16px_rgba(46,26,71,0.22)] overflow-hidden">
-                {categories
-                  .filter((c) => c.slug === activeMega)
-                  .map((cat) => (
-                    <div
-                      key={cat.id}
-                      className="px-8 py-8 grid grid-cols-12 gap-8 items-center"
+        {/* Desktop Mega Menu Dropdown (with Shop All at top) */}
+        {activeMega && (
+          <div className="hidden lg:block absolute left-0 right-0 bg-[#FFFDF8] border-b border-[#D8B8EB] shadow-xl z-50">
+            {categories
+              .filter((c) => c.slug === activeMega)
+              .map((cat) => (
+                <div
+                  key={cat.id}
+                  className="max-w-7xl mx-auto px-8 py-8 grid grid-cols-12 gap-8 items-center"
+                >
+                  <div className="col-span-4 space-y-3">
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-[#8A65A3]">
+                      Curated Collection
+                    </p>
+                    <h3 className="font-serif text-3xl text-[#5E2B7A]">
+                      {cat.name}
+                    </h3>
+                    <p className="text-sm text-[#6F4B86] leading-relaxed">
+                      {cat.description}
+                    </p>
+                    <Link
+                      href={`/category/${cat.slug}`}
+                      onClick={() => setActiveMega(null)}
+                      className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#9E58B8] pb-1 pt-2 hover:text-[#9E58B8] transition-colors"
                     >
-                      <div className="col-span-4 space-y-3">
-                        <p className="text-[10px] uppercase tracking-[0.26em] text-[#735F8C]">
-                          Curated Collection
-                        </p>
-                        <h3 className="font-serif text-3xl text-[#2E1A47]">
-                          {cat.name}
-                        </h3>
-                        <p className="text-sm text-[#4D3A66] leading-relaxed">
-                          {cat.description}
-                        </p>
+                      Explore {cat.name}
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+
+                  <div className="col-span-4 border-l border-[#F3E8FA] pl-8">
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-[#8A65A3] mb-4">
+                      Browse {cat.name}
+                    </p>
+                    <ul className="space-y-2.5">
+                      <li>
                         <Link
                           href={`/category/${cat.slug}`}
                           onClick={() => setActiveMega(null)}
-                          className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#2E1A47] pb-1 pt-2 hover:text-[#735F8C] transition-colors"
+                          className="text-sm font-semibold text-[#5E2B7A] hover:text-[#9E58B8] inline-flex items-center gap-2 transition-colors pb-1 border-b border-[#F3E8FA]"
                         >
-                          Explore {cat.name}
+                          <span>Shop All</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </Link>
-                      </div>
-
-                      <div className="col-span-4 border-l border-[#EAE2F3] pl-8">
-                        <p className="text-[10px] uppercase tracking-[0.26em] text-[#735F8C] mb-4">
-                          Browse {cat.name}
-                        </p>
-                        <ul className="space-y-2.5">
-                          <li>
+                      </li>
+                      {cat.subcategories.map((sub) => {
+                        const subHref =
+                          sub.slug === "customize-crochet"
+                            ? "/customize-crochet"
+                            : `/category/${cat.slug}?subcategory=${sub.slug}`;
+                        return (
+                          <li key={sub.id}>
                             <Link
-                              href={`/category/${cat.slug}`}
+                              href={subHref}
                               onClick={() => setActiveMega(null)}
-                              className="group/sub text-sm font-semibold text-[#2E1A47] hover:text-[#735F8C] inline-flex items-center gap-2 transition-colors pb-1 border-b border-[#EAE2F3]"
+                              className="group/sub text-sm text-[#5E2B7A] hover:text-[#9E58B8] inline-flex items-center gap-2 transition-colors"
                             >
-                              <span>Shop All</span>
-                              <ChevronRight className="w-3.5 h-3.5" />
+                              <span className="w-0 group-hover/sub:w-3 h-px bg-[#9E58B8] transition-all duration-200" />
+                              <span>{sub.name}</span>
+                              {sub.slug === "customize-crochet" && (
+                                <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#E7CFF2] text-[#5E2B7A] font-semibold">
+                                  Upload Photo
+                                </span>
+                              )}
                             </Link>
                           </li>
-                          {cat.subcategories.map((sub) => {
-                            const subHref =
-                              sub.slug === "customize-crochet"
-                                ? "/customize-crochet"
-                                : `/category/${cat.slug}?subcategory=${sub.slug}`;
-                            return (
-                              <li key={sub.id}>
-                                <Link
-                                  href={subHref}
-                                  onClick={() => setActiveMega(null)}
-                                  className="group/sub text-sm text-[#2E1A47] hover:text-[#735F8C] inline-flex items-center gap-2 transition-colors"
-                                >
-                                  <span className="w-0 group-hover/sub:w-3 h-px bg-[#C7B1DF] transition-all duration-200" />
-                                  <span>{sub.name}</span>
-                                  {sub.slug === "customize-crochet" && (
-                                    <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#DFC4E6]/60 text-[#2E1A47] font-semibold">
-                                      Upload Photo
-                                    </span>
-                                  )}
-                                </Link>
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </div>
+                        );
+                      })}
+                    </ul>
+                  </div>
 
-                      <div className="col-span-4">
-                        <Link
-                          href={`/category/${cat.slug}`}
-                          onClick={() => setActiveMega(null)}
-                          className="block relative overflow-hidden rounded-2xl aspect-[4/3] bg-[#EAE2F3] border border-[#C7B1DF]/40 group"
-                        >
-                          <img
-                            src={cat.cardImage}
-                            alt={cat.name}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                          />
-                          <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#2E1A47]/70 to-transparent text-[#FAF8FC]">
-                            <span className="text-[10px] uppercase tracking-[0.2em]">
-                              View {cat.name} →
-                            </span>
-                          </div>
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-              </div>
-            </div>
-          )}
-        </div>
+                  <div className="col-span-4">
+                    <Link
+                      href={`/category/${cat.slug}`}
+                      onClick={() => setActiveMega(null)}
+                      className="block relative overflow-hidden rounded-xl aspect-[4/3] bg-[#F3E8FA] border border-[#D8B8EB]/60 group"
+                    >
+                      <img
+                        src={cat.cardImage}
+                        alt={cat.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              ))}
+          </div>
+        )}
       </header>
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-[#2E1A47]/40 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#5E2B7A]/40 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative w-full max-w-xs bg-[#FAF8FC] h-full overflow-y-auto shadow-2xl flex flex-col border-r border-[#C7B1DF]/40">
-            <div className="flex items-center justify-between px-5 py-5 border-b border-[#EAE2F3]">
+          <div className="relative w-full max-w-xs bg-[#FFFDF8] h-full overflow-y-auto shadow-2xl flex flex-col border-r border-[#D8B8EB]">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#F3E8FA]">
               <Link href="/" onClick={() => setMobileMenuOpen(false)}>
                 <BrandLogo compact />
               </Link>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#2E1A47]"
+                className="p-2 text-[#5E2B7A]"
                 aria-label="Close menu"
               >
                 <X className="w-5 h-5" />
@@ -423,7 +475,7 @@ export function Header({
               <Link
                 href="/shop"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block py-3.5 text-xs uppercase tracking-[0.18em] font-semibold text-[#2E1A47] border-b border-[#EAE2F3]"
+                className="block py-3.5 text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#F3E8FA]"
               >
                 Shop All
               </Link>
@@ -431,12 +483,12 @@ export function Header({
               {categories.map((cat) => {
                 const isExpanded = expandedMobileCat === cat.id;
                 return (
-                  <div key={cat.id} className="border-b border-[#EAE2F3]">
+                  <div key={cat.id} className="border-b border-[#F3E8FA]">
                     <div className="flex items-center justify-between py-3">
                       <Link
                         href={`/category/${cat.slug}`}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="text-xs uppercase tracking-[0.16em] font-medium flex-1 text-[#2E1A47]"
+                        className="text-xs uppercase tracking-[0.16em] font-medium flex-1 text-[#5E2B7A]"
                       >
                         {cat.name}
                       </Link>
@@ -445,7 +497,7 @@ export function Header({
                           onClick={() =>
                             setExpandedMobileCat(isExpanded ? null : cat.id)
                           }
-                          className="p-1 text-[#735F8C]"
+                          className="p-1 text-[#8A65A3]"
                           aria-label={`Toggle ${cat.name} subcategories`}
                         >
                           <ChevronDown
@@ -461,7 +513,7 @@ export function Header({
                         <Link
                           href={`/category/${cat.slug}`}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="block text-sm font-semibold text-[#2E1A47] py-1"
+                          className="block text-sm font-semibold text-[#5E2B7A] py-1"
                         >
                           Shop All
                         </Link>
@@ -474,7 +526,7 @@ export function Header({
                                 : `/category/${cat.slug}?subcategory=${sub.slug}`
                             }
                             onClick={() => setMobileMenuOpen(false)}
-                            className="block text-sm text-[#4D3A66] py-1"
+                            className="block text-sm text-[#6F4B86] py-1"
                           >
                             {sub.name}
                           </Link>
@@ -485,7 +537,14 @@ export function Header({
                 );
               })}
 
-              <div className="pt-4 space-y-2 text-sm text-[#4D3A66]">
+              <div className="pt-4 space-y-2 text-sm text-[#6F4B86]">
+                <Link
+                  href="/customize-crochet"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-2 font-semibold text-[#9E58B8]"
+                >
+                  Customize Crochet
+                </Link>
                 <Link
                   href="/about"
                   onClick={() => setMobileMenuOpen(false)}
@@ -524,7 +583,7 @@ export function Header({
                 <Link
                   href={user ? "/account" : "/login"}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 font-medium text-[#2E1A47]"
+                  className="block py-2 font-medium text-[#5E2B7A]"
                 >
                   {user ? "My Account" : "Sign In / Register"}
                 </Link>
@@ -532,7 +591,7 @@ export function Header({
                   <Link
                     href="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-full bg-[#2E1A47] text-[#FAF8FC] text-xs font-medium"
+                    className="inline-flex items-center gap-1.5 mt-2 px-4 py-2 rounded-full bg-[#5E2B7A] text-[#FFFDF8] text-xs font-medium"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Admin Studio
@@ -544,107 +603,56 @@ export function Header({
         </div>
       )}
 
-      {/* Search Overlay Modal */}
-      {searchOpen && (
-        <div className="fixed inset-0 z-50 bg-[#2E1A47]/40 backdrop-blur-xs flex items-start justify-center pt-16 sm:pt-24 px-4">
-          <div className="bg-[#FAF8FC] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#C7B1DF] overflow-hidden">
+      {/* Mobile Search Modal */}
+      {mobileSearchOpen && (
+        <div className="fixed inset-0 z-50 md:hidden bg-[#5E2B7A]/40 backdrop-blur-xs flex items-start justify-center pt-14 px-4">
+          <div className="bg-[#FFFDF8] w-full max-w-lg rounded-2xl shadow-2xl border border-[#D8B8EB] overflow-hidden">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center gap-3 px-5 py-4 border-b border-[#EAE2F3]"
+              className="flex items-center gap-3 px-4 py-3.5 border-b border-[#F3E8FA]"
             >
-              <Search className="w-5 h-5 text-[#735F8C]" />
+              <Search className="w-5 h-5 text-[#8A65A3]" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search crochet items, jewellery, travertine, soy candles..."
-                className="flex-1 bg-transparent text-[#2E1A47] placeholder-[#735F8C] text-sm sm:text-base focus:outline-none"
+                placeholder="Search crochet, jewellery, decor..."
+                className="flex-1 bg-transparent text-[#5E2B7A] placeholder-[#8A65A3] text-sm focus:outline-none"
               />
               <button
                 type="button"
-                onClick={() => setSearchOpen(false)}
-                className="p-1.5 text-[#735F8C] hover:text-[#2E1A47]"
+                onClick={() => setMobileSearchOpen(false)}
+                className="p-1 text-[#8A65A3]"
                 aria-label="Close search"
               >
                 <X className="w-5 h-5" />
               </button>
             </form>
-
-            <div className="p-5 max-h-96 overflow-y-auto">
-              {!searchQuery.trim() ? (
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#735F8C] mb-3">
-                    Popular Curations
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {[
-                      "Crochet Earrings",
-                      "Kundan",
-                      "Ceramic Vase",
-                      "Rose & Oud Candle",
-                      "Travertine",
-                    ].map((term) => (
-                      <button
-                        key={term}
-                        type="button"
-                        onClick={() => setSearchQuery(term)}
-                        className="px-3.5 py-1.5 rounded-full bg-[#EAE2F3]/70 hover:bg-[#C7B1DF]/60 text-xs text-[#2E1A47] transition-colors"
-                      >
-                        {term}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : searching ? (
-                <p className="text-sm text-[#735F8C] py-4">Searching the boutique...</p>
-              ) : suggestions.length === 0 ? (
-                <div className="py-6 text-center space-y-2">
-                  <p className="text-sm text-[#2E1A47]">
-                    No finds matched &ldquo;{searchQuery}&rdquo;.
-                  </p>
-                  <p className="text-xs text-[#735F8C]">
-                    Try searching for crochet, pearl, ceramic, travertine, or candle.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#735F8C]">
-                    Suggestions
-                  </p>
-                  {suggestions.map((hit) => (
-                    <Link
-                      key={hit.id}
-                      href={`/product/${hit.slug}`}
-                      onClick={() => setSearchOpen(false)}
-                      className="flex items-center gap-4 p-2 rounded-lg hover:bg-[#EAE2F3]/50 transition-colors"
-                    >
-                      <img
-                        src={hit.images[0]?.url || "/images/categories/crochet-jewelry.jpg"}
-                        alt={hit.title}
-                        className="w-12 h-14 object-cover rounded bg-[#EAE2F3]"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-[#2E1A47] truncate">
-                          {hit.title}
-                        </p>
-                        <p className="text-xs text-[#735F8C]">{hit.category.name}</p>
-                      </div>
-                      <span className="text-sm font-medium text-[#2E1A47]">
-                        {formatINR(hit.price)}
-                      </span>
-                    </Link>
-                  ))}
-                  <button
-                    type="button"
-                    onClick={handleSearchSubmit}
-                    className="w-full mt-2 py-2.5 text-xs uppercase tracking-[0.15em] font-medium bg-[#2E1A47] text-[#FAF8FC] rounded-full hover:bg-[#3F2561]"
+            {suggestions.length > 0 && (
+              <div className="p-3 space-y-2 max-h-80 overflow-y-auto">
+                {suggestions.map((hit) => (
+                  <Link
+                    key={hit.id}
+                    href={`/product/${hit.slug}`}
+                    onClick={() => setMobileSearchOpen(false)}
+                    className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#F3E8FA]"
                   >
-                    View all results for &ldquo;{searchQuery}&rdquo;
-                  </button>
-                </div>
-              )}
-            </div>
+                    <img
+                      src={hit.images[0]?.url || "/images/categories/crochet-jewelry.jpg"}
+                      alt={hit.title}
+                      className="w-10 h-12 object-cover rounded"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs font-medium text-[#5E2B7A] truncate">
+                        {hit.title}
+                      </p>
+                      <p className="text-[11px] text-[#8A65A3]">{formatINR(hit.price)}</p>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

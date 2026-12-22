@@ -78,81 +78,81 @@ export function AdminCouponsTab({
     <div className="space-y-6">
       <form
         onSubmit={handleCreate}
-        className="bg-white rounded-xl border border-[#EAE2F3] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
+        className="bg-white rounded-xl border border-[#F3E8FA] p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
       >
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Coupon Code *</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Coupon Code *</label>
           <input
             type="text"
             required
             value={form.code}
             onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })}
             placeholder="POOSHA15"
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm uppercase"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm uppercase"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Type</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Type</label>
           <select
             value={form.discountType}
             onChange={(e) => setForm({ ...form, discountType: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           >
             <option value="PERCENTAGE">Percentage (%)</option>
             <option value="FIXED">Fixed Amount (₹)</option>
           </select>
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Value *</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Value *</label>
           <input
             type="number"
             required
             min={1}
             value={form.discountValue}
             onChange={(e) => setForm({ ...form, discountValue: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Min Order (₹)</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Min Order (₹)</label>
           <input
             type="number"
             value={form.minOrderValue}
             onChange={(e) => setForm({ ...form, minOrderValue: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div className="sm:col-span-2">
-          <label className="block text-xs text-[#4D3A66] mb-1">Description</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Description</label>
           <input
             type="text"
             value={form.description}
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             placeholder="15% off festive collection"
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Expiry Date</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Expiry Date</label>
           <input
             type="date"
             value={form.expiresAt}
             onChange={(e) => setForm({ ...form, expiresAt: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <button
           type="submit"
-          className="py-2.5 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-1"
+          className="py-2.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold inline-flex items-center justify-center gap-1"
         >
           <Plus className="w-3.5 h-3.5" />
           Create Coupon
         </button>
       </form>
 
-      <div className="bg-white rounded-xl border border-[#EAE2F3] overflow-x-auto">
+      <div className="bg-white rounded-xl border border-[#F3E8FA] overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="bg-[#FAF8FC] border-b border-[#EAE2F3] text-xs uppercase text-[#735F8C]">
+          <thead className="bg-[#FFFDF8] border-b border-[#F3E8FA] text-xs uppercase text-[#8A65A3]">
             <tr>
               <th className="px-4 py-3">Code</th>
               <th className="px-4 py-3">Discount</th>
@@ -162,13 +162,13 @@ export function AdminCouponsTab({
               <th className="px-4 py-3 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EAE2F3]">
+          <tbody className="divide-y divide-[#F3E8FA]">
             {coupons.map((c) => (
               <tr key={c.id}>
-                <td className="px-4 py-3 font-semibold text-[#2E1A47]">
+                <td className="px-4 py-3 font-semibold text-[#5E2B7A]">
                   {c.code}
                   {c.description && (
-                    <span className="block text-xs font-normal text-[#735F8C]">
+                    <span className="block text-xs font-normal text-[#8A65A3]">
                       {c.description}
                     </span>
                   )}
@@ -298,8 +298,8 @@ export function AdminHomepageTab({
   return (
     <div className="space-y-8">
       {/* Announcement Bar Manager */}
-      <div className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-4">
-        <h3 className="font-serif text-2xl text-[#2E1A47]">Announcement Bar</h3>
+      <div className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4">
+        <h3 className="font-serif text-2xl text-[#5E2B7A]">Announcement Bar</h3>
         <form onSubmit={handleSaveAnnouncement} className="grid grid-cols-1 sm:grid-cols-12 gap-3">
           <input
             type="text"
@@ -307,25 +307,25 @@ export function AdminHomepageTab({
             value={newAnn.text}
             onChange={(e) => setNewAnn({ ...newAnn, text: e.target.value })}
             placeholder="Promotional banner text..."
-            className="sm:col-span-6 px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="sm:col-span-6 px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
           <input
             type="text"
             value={newAnn.linkUrl}
             onChange={(e) => setNewAnn({ ...newAnn, linkUrl: e.target.value })}
             placeholder="/shop"
-            className="sm:col-span-2 px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="sm:col-span-2 px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
           <input
             type="text"
             value={newAnn.linkText}
             onChange={(e) => setNewAnn({ ...newAnn, linkText: e.target.value })}
             placeholder="Explore"
-            className="sm:col-span-2 px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="sm:col-span-2 px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
           <button
             type="submit"
-            className="sm:col-span-2 py-2 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase font-semibold"
+            className="sm:col-span-2 py-2 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase font-semibold"
           >
             Add
           </button>
@@ -335,7 +335,7 @@ export function AdminHomepageTab({
           {announcements.map((a) => (
             <div
               key={a.id}
-              className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-[#FAF8FC] border border-[#EAE2F3] text-sm"
+              className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] text-sm"
             >
               <span>{a.text}</span>
               <button
@@ -358,13 +358,13 @@ export function AdminHomepageTab({
           return (
             <div
               key={key}
-              className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-3"
+              className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-3"
             >
               <div className="flex items-center justify-between">
-                <h4 className="font-serif text-2xl text-[#2E1A47] capitalize">
+                <h4 className="font-serif text-2xl text-[#5E2B7A] capitalize">
                   {key.replace("_", " ")}
                 </h4>
-                <label className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#EAE2F3] text-xs cursor-pointer">
+                <label className="inline-flex items-center gap-1 px-3 py-1 rounded bg-[#F3E8FA] text-xs cursor-pointer">
                   <Upload className="w-3.5 h-3.5" />
                   Image
                   <input
@@ -382,7 +382,7 @@ export function AdminHomepageTab({
                 <img
                   src={sec.imageUrl}
                   alt={sec.title}
-                  className="w-full h-36 object-cover rounded-lg border border-[#EAE2F3]"
+                  className="w-full h-36 object-cover rounded-lg border border-[#F3E8FA]"
                 />
               )}
               <input
@@ -395,7 +395,7 @@ export function AdminHomepageTab({
                   }))
                 }
                 placeholder="Headline"
-                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
               <textarea
                 rows={2}
@@ -407,12 +407,12 @@ export function AdminHomepageTab({
                   }))
                 }
                 placeholder="Description"
-                className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+                className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
               />
               <button
                 type="button"
                 onClick={() => handleSaveSection(key)}
-                className="px-5 py-2 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold"
+                className="px-5 py-2 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold"
               >
                 Save Section
               </button>
@@ -467,88 +467,88 @@ export function AdminSettingsTab({
   return (
     <form
       onSubmit={handleSave}
-      className="bg-white rounded-xl border border-[#EAE2F3] p-6 space-y-5"
+      className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-5"
     >
-      <h3 className="font-serif text-2xl text-[#2E1A47]">
+      <h3 className="font-serif text-2xl text-[#5E2B7A]">
         Business, Shipping & Legal Configuration
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Business Name</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Business Name</label>
           <input
             type="text"
             value={form.businessName}
             onChange={(e) => setForm({ ...form, businessName: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Business Email</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Business Email</label>
           <input
             type="email"
             value={form.businessEmail}
             onChange={(e) => setForm({ ...form, businessEmail: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Support Phone</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Support Phone</label>
           <input
             type="text"
             value={form.supportPhone}
             onChange={(e) => setForm({ ...form, supportPhone: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">GSTIN</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">GSTIN</label>
           <input
             type="text"
             value={form.gstNumber}
             onChange={(e) => setForm({ ...form, gstNumber: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
       </div>
 
       <div>
-        <label className="block text-xs text-[#4D3A66] mb-1">Business Address</label>
+        <label className="block text-xs text-[#6F4B86] mb-1">Business Address</label>
         <input
           type="text"
           value={form.businessAddress}
           onChange={(e) => setForm({ ...form, businessAddress: e.target.value })}
-          className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+          className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
         />
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Flat Shipping (₹)</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Flat Shipping (₹)</label>
           <input
             type="number"
             value={form.shippingFlatRate}
             onChange={(e) => setForm({ ...form, shippingFlatRate: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Free Shipping Threshold (₹)</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Free Shipping Threshold (₹)</label>
           <input
             type="number"
             value={form.freeShippingThreshold}
             onChange={(e) =>
               setForm({ ...form, freeShippingThreshold: Number(e.target.value) })
             }
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">COD Fee (₹)</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">COD Fee (₹)</label>
           <input
             type="number"
             value={form.codFee}
             onChange={(e) => setForm({ ...form, codFee: Number(e.target.value) })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-sm"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-sm"
           />
         </div>
         <label className="flex items-center gap-2 text-sm pt-4">
@@ -556,7 +556,7 @@ export function AdminSettingsTab({
             type="checkbox"
             checked={form.codEnabled}
             onChange={(e) => setForm({ ...form, codEnabled: e.target.checked })}
-            className="accent-[#2E1A47]"
+            className="accent-[#5E2B7A]"
           />
           Enable COD
         </label>
@@ -564,46 +564,46 @@ export function AdminSettingsTab({
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Privacy Policy</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Privacy Policy</label>
           <textarea
             rows={4}
             value={form.privacyPolicy}
             onChange={(e) => setForm({ ...form, privacyPolicy: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-xs"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Terms & Conditions</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Terms & Conditions</label>
           <textarea
             rows={4}
             value={form.termsConditions}
             onChange={(e) => setForm({ ...form, termsConditions: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-xs"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Shipping Policy</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Shipping Policy</label>
           <textarea
             rows={4}
             value={form.shippingPolicy}
             onChange={(e) => setForm({ ...form, shippingPolicy: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-xs"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
           />
         </div>
         <div>
-          <label className="block text-xs text-[#4D3A66] mb-1">Return & Refund Policy</label>
+          <label className="block text-xs text-[#6F4B86] mb-1">Return & Refund Policy</label>
           <textarea
             rows={4}
             value={form.returnPolicy}
             onChange={(e) => setForm({ ...form, returnPolicy: e.target.value })}
-            className="w-full px-3 py-2 rounded-md border border-[#C7B1DF] bg-[#FAF8FC] text-xs"
+            className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
           />
         </div>
       </div>
 
       <button
         type="submit"
-        className="px-6 py-3 rounded-md bg-[#2E1A47] text-[#FAF8FC] text-xs uppercase tracking-wider font-semibold"
+        className="px-6 py-3 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold"
       >
         Save All Settings
       </button>
