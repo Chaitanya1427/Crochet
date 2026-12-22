@@ -34,25 +34,30 @@ export default async function HomePage() {
       image: "/images/categories/crochet-jewelry.jpg",
     },
     {
-      label: "Crochet Jewellery",
-      href: "/category/crochet-items?subcategory=crochet-jewellery",
-      image: "/images/products/crochet-daisy-earrings.jpg",
-    },
-    {
-      label: "Crochet Accessories",
-      href: "/category/crochet-items?subcategory=crochet-fashion-accessories",
-      image: "/images/products/crochet-rose-necklace.jpg",
-    },
-    {
       label: "Customize Crochet",
       href: "/customize-crochet",
       image: "/images/products/crochet-pearl-set.jpg",
       badge: "Custom",
     },
     {
-      label: "Artificial Jewellery",
-      href: "/category/artificial-jewellery",
-      image: "/images/categories/artificial-jewelry.jpg",
+      label: "Earrings",
+      href: "/category/artificial-jewellery?subcategory=earrings",
+      image: "/images/products/poosha-lavender-studs.jpeg",
+    },
+    {
+      label: "Necklaces",
+      href: "/category/artificial-jewellery?subcategory=necklaces",
+      image: "/images/products/poosha-heart-necklace.jpeg",
+    },
+    {
+      label: "Bracelets & Watches",
+      href: "/category/artificial-jewellery?subcategory=fashion-accessories",
+      image: "/images/products/poosha-clover-bracelets.jpeg",
+    },
+    {
+      label: "Pendant Sets",
+      href: "/category/artificial-jewellery?subcategory=pendant-sets",
+      image: "/images/products/poosha-rose-cameo-necklace.jpeg",
     },
     {
       label: "Home Decor",
@@ -64,89 +69,99 @@ export default async function HomePage() {
       href: "/category/candles",
       image: "/images/categories/candles.jpg",
     },
-    {
-      label: "Scented Jars",
-      href: "/category/candles?subcategory=scented-candles",
-      image: "/images/products/rose-oud-jar-candle.jpg",
-    },
-    {
-      label: "Table Decor",
-      href: "/category/home-decor?subcategory=table-decor",
-      image: "/images/products/fluted-ceramic-vase.jpg",
-    },
   ];
 
   return (
     <div className="bg-[#FFFDF8]">
-      {/* C. Full-Width Editorial Hero Banner + Visual Quick-Category Strip */}
+      {/* C. Full-Width Starlit Editorial Hero Banner + In-Frame Category Strip */}
       <section className="border-b border-[#F3E8FA] bg-[#FFFDF8]">
-        <div className="relative overflow-hidden bg-[#5E2B7A] text-[#FFFDF8]">
-          {/* Right-aligned editorial photograph blended seamlessly into deep espresso */}
-          <div className="absolute inset-0">
+        <div
+          className="relative overflow-hidden text-[#FFFDF8] min-h-[290px] sm:min-h-[320px] lg:min-h-[340px] flex items-center"
+          style={{
+            background: "linear-gradient(180deg, #8F4FA6 0%, #6D3781 52%, #3E214D 100%)",
+          }}
+        >
+          {/* Left-side glowing starlight accents continuing the photo's stars */}
+          <svg
+            className="pointer-events-none absolute inset-0 w-full h-full opacity-70"
+            viewBox="0 0 1200 340"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <circle cx="90" cy="70" r="1.5" fill="#F6E6FF" opacity="0.8" />
+            <circle cx="210" cy="240" r="2" fill="#FFE8C2" opacity="0.6" />
+            <circle cx="340" cy="55" r="1.5" fill="#F6E6FF" opacity="0.7" />
+            <circle cx="480" cy="275" r="1.8" fill="#FFE8C2" opacity="0.65" />
+            <path d="M140 125 L143 135 L153 138 L143 141 L140 151 L137 141 L127 138 L137 135 Z" fill="#FFE9C8" opacity="0.85" />
+            <path d="M410 85 L412 92 L419 94 L412 96 L410 103 L408 96 L401 94 L408 92 Z" fill="#F8E7FF" opacity="0.8" />
+            <path d="M270 285 L272 291 L278 293 L272 295 L270 301 L268 295 L262 293 L268 291 Z" fill="#FFE9C8" opacity="0.75" />
+          </svg>
+
+          {/* Right-aligned uncropped 16:9 visual panel — keeps full face, earrings, candle, vase & crochet intact */}
+          <div
+            className="hidden sm:block absolute inset-y-0 right-0 h-full aspect-[16/9] pointer-events-none"
+            style={{
+              WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 24%, black 100%)",
+              maskImage: "linear-gradient(to right, transparent 0%, black 24%, black 100%)",
+            }}
+          >
             <img
-              src={hero?.imageUrl || "/images/hero-editorial.jpg"}
-              alt="CuratedByPoosha editorial collection"
-              className="w-full h-full object-cover object-center lg:object-right opacity-85"
+              src={hero?.imageUrl || "/images/hero-curated-stars.jpg"}
+              alt="CuratedByPoosha jewellery, handmade crochet, home decor and scented candle"
+              className="w-full h-full object-contain object-right-bottom"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#5E2B7A] via-[#5E2B7A]/88 to-[#5E2B7A]/20" />
           </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-12 sm:py-16 lg:py-20">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-5">
-                <div className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.24em] text-[#D8B8EB]">
-                  <Sparkles className="w-3.5 h-3.5" />
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div className="sm:max-w-[54%] lg:col-span-6 lg:max-w-none space-y-3">
+                <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E7CFF2]">
+                  <Sparkles className="w-3.5 h-3.5 text-[#D8B8EB]" />
                   <span>{hero?.subtitle || "CROCHET ITEMS · ARTIFICIAL JEWELLERY · HOME DECOR · CANDLES"}</span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-5xl lg:text-[56px] text-[#FFFDF8] leading-[1.06] tracking-tight max-w-2xl">
+                <h1 className="font-serif text-3xl sm:text-4xl lg:text-[44px] text-[#FFFDF8] leading-[1.06] tracking-tight max-w-xl drop-shadow-xs">
                   {hero?.title || "Beautiful Finds. Thoughtfully Curated."}
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#F3E8FA]/90 leading-relaxed max-w-xl">
+                <p className="text-xs sm:text-sm text-[#F3E8FA] leading-relaxed max-w-md">
                   {hero?.description ||
                     "Discover handcrafted crochet details, timeless jewellery, tactile home decor and little things that make everyday living beautiful."}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <div className="flex flex-wrap items-center gap-3 pt-1">
                   <Link
                     href={hero?.ctaLink || "/shop"}
-                    className="px-6 py-3.5 rounded-full bg-[#D8B8EB] text-[#5E2B7A] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8] transition-colors inline-flex items-center gap-2"
+                    className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full bg-[#FFFDF8] text-[#4A1F63] text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-[#E7CFF2] transition-colors inline-flex items-center gap-2 shadow-sm"
                   >
                     <span>{hero?.ctaText || "Explore Collections"}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                   <Link
                     href={hero?.secondaryCtaLink || "/customize-crochet"}
-                    className="px-6 py-3.5 rounded-full border border-[#D8B8EB]/70 text-[#FFFDF8] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#FFFDF8]/10 transition-colors"
+                    className="px-5 py-2.5 sm:px-6 sm:py-3 rounded-full border border-[#E7CFF2]/80 bg-[#4A1F63]/40 text-[#FFFDF8] text-[11px] uppercase tracking-[0.16em] font-semibold hover:bg-[#FFFDF8]/15 transition-colors"
                   >
                     {hero?.secondaryCtaText || "Customize Crochet"}
                   </Link>
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9E58B8]/80 border border-[#E7CFF2]/50 text-[10px] uppercase tracking-[0.14em] text-white font-semibold">
+                    10% OFF · WELCOME10
+                  </span>
                 </div>
-              </div>
 
-              {/* Boutique Offer Seal */}
-              <div className="lg:col-span-5 hidden lg:flex justify-end items-center pr-6">
-                <Link
-                  href="/shop"
-                  className="w-36 h-36 rounded-full border border-[#D8B8EB]/70 bg-[#5E2B7A]/75 backdrop-blur-md flex flex-col items-center justify-center text-center p-4 shadow-2xl hover:scale-105 transition-transform"
-                >
-                  <span className="text-[9px] uppercase tracking-[0.22em] text-[#D8B8EB]">
-                    First Order
-                  </span>
-                  <span className="font-serif text-3xl text-[#FFFDF8] leading-tight mt-0.5">
-                    10% Off
-                  </span>
-                  <span className="text-[10px] tracking-[0.16em] text-[#F3E8FA] mt-1">
-                    WELCOME10
-                  </span>
-                </Link>
+                {/* Mobile-only clean uncropped preview */}
+                <div className="sm:hidden mt-3 rounded-xl overflow-hidden border border-[#E7CFF2]/40 aspect-[16/9]">
+                  <img
+                    src={hero?.imageUrl || "/images/hero-curated-stars.jpg"}
+                    alt="CuratedByPoosha collection"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Horizontal Scrollable Collection Strip (below hero banner) */}
+        {/* In-Frame 8-Card Category Strip (fits cleanly inside viewport) */}
         <HeroCategoryStrip cards={quickStripCards} />
       </section>
 

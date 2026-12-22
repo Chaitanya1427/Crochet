@@ -1,8 +1,5 @@
-"use client";
-
-import React, { useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface QuickStripCard {
   label: string;
@@ -12,36 +9,14 @@ export interface QuickStripCard {
 }
 
 export function HeroCategoryStrip({ cards }: { cards: QuickStripCard[] }) {
-  const scrollRef = useRef<HTMLDivElement | null>(null);
-
-  const scrollByAmount = (direction: "left" | "right") => {
-    if (!scrollRef.current) return;
-    const delta = direction === "right" ? 320 : -320;
-    scrollRef.current.scrollBy({ left: delta, behavior: "smooth" });
-  };
-
   return (
-    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      {/* Scroll Controls */}
-      <button
-        type="button"
-        onClick={() => scrollByAmount("left")}
-        className="hidden md:flex absolute left-1 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 border border-[#D8B8EB] text-[#5E2B7A] shadow-md items-center justify-center hover:bg-[#5E2B7A] hover:text-[#FFFDF8] transition-colors"
-        aria-label="Scroll collections left"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-
-      <div
-        ref={scrollRef}
-        className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-smooth pb-1 no-scrollbar"
-        style={{ scrollbarWidth: "none" }}
-      >
-        {cards.map((card) => (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div className="grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3">
+        {cards.slice(0, 8).map((card) => (
           <Link
             key={card.label}
             href={card.href}
-            className="group relative w-[132px] sm:w-[152px] lg:w-[162px] aspect-[4/5] rounded-2xl overflow-hidden shrink-0 border border-[#F3E8FA] bg-[#F3E8FA]/50 hover:border-[#D8B8EB] transition-all shadow-xs"
+            className="group relative aspect-[4/5] rounded-xl overflow-hidden border border-[#EAE2F3] bg-[#F3E8FA]/50 hover:border-[#9E58B8] transition-all shadow-xs"
           >
             <img
               src={card.image}
@@ -49,27 +24,18 @@ export function HeroCategoryStrip({ cards }: { cards: QuickStripCard[] }) {
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
             {card.badge && (
-              <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-[#FFFDF8]/90 text-[#5E2B7A] text-[9px] uppercase tracking-wider font-semibold">
+              <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-full bg-[#FFFDF8]/95 text-[#5E2B7A] text-[8px] sm:text-[9px] uppercase tracking-wider font-semibold shadow-xs">
                 {card.badge}
               </span>
             )}
-            <div className="absolute inset-x-0 bottom-0 pt-8 pb-2.5 px-2.5 bg-gradient-to-t from-[#5E2B7A] via-[#5E2B7A]/80 to-transparent text-center">
-              <span className="block text-[12px] sm:text-[13px] font-medium text-[#FFFDF8] tracking-wide truncate">
+            <div className="absolute inset-x-0 bottom-0 pt-6 pb-2 px-1.5 bg-gradient-to-t from-[#4A1F63] via-[#5E2B7A]/80 to-transparent text-center">
+              <span className="block text-[10.5px] sm:text-[11.5px] font-medium text-[#FFFDF8] tracking-wide truncate">
                 {card.label}
               </span>
             </div>
           </Link>
         ))}
       </div>
-
-      <button
-        type="button"
-        onClick={() => scrollByAmount("right")}
-        className="hidden md:flex absolute right-1 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-white/95 border border-[#D8B8EB] text-[#5E2B7A] shadow-md items-center justify-center hover:bg-[#5E2B7A] hover:text-[#FFFDF8] transition-colors"
-        aria-label="Scroll collections right"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
     </div>
   );
 }

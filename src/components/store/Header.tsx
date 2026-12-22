@@ -124,7 +124,7 @@ export function Header({
     <>
       {/* Top Announcement Bar */}
       {announcements.length > 0 && currentAnnouncement && (
-        <div className="bg-[#4A1F63] text-[#FFFDF8] text-[11px] tracking-[0.12em] py-2 px-4 text-center relative z-50">
+        <div className="bg-[#4A1F63] text-[#FFFDF8] text-[10.5px] tracking-[0.12em] py-1.5 px-4 text-center relative z-50">
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
             <Sparkles className="w-3 h-3 text-[#D8B8EB] shrink-0 hidden sm:inline" />
             <span>{currentAnnouncement.text}</span>
@@ -147,7 +147,7 @@ export function Header({
       >
         {/* Main Bar: Logo + Primary Category Links + Inline Search + Boutique/Custom Pill + Account/Wishlist/Cart */}
         <div>
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-[76px] flex items-center">
+          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 h-14 sm:h-[64px] flex items-center">
             {/* Left: Mobile Menu + Logo + Primary Nav */}
             <div className="flex items-center gap-4 lg:gap-6 shrink-0">
               <button
