@@ -49,13 +49,24 @@ export async function getNavigationData() {
 }
 
 export async function getHomepageData() {
-  const [sections, categories, newArrivals, bestSellers, featuredProducts, reviews] = await Promise.all([
+  const [sections, categories, allProducts, newArrivals, bestSellers, featuredProducts, reviews] = await Promise.all([
     prisma.homepageSection.findMany(),
     prisma.category.findMany({
       where: { isActive: true },
       orderBy: { sortOrder: "asc" },
       include: {
         _count: { select: { products: { where: { isActive: true } } } },
+      },
+    }),
+    prisma.product.findMany({
+      where: { isActive: true },
+      orderBy: [{ isDemo: "asc" }, { isFeatured: "desc" }, { createdAt: "desc" }],
+      include: {
+        category: true,
+        subcategory: true,
+        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }] },
+        variants: { where: { isActive: true } },
+        reviews: { where: { isPublished: true }, select: { rating: true } },
       },
     }),
     prisma.product.findMany({
@@ -116,6 +127,7 @@ export async function getHomepageData() {
   return {
     sectionMap,
     categories,
+    allProducts,
     newArrivals,
     bestSellers,
     featuredProducts,

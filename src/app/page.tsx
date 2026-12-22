@@ -13,11 +13,12 @@ import { getHomepageData } from "@/lib/store-data";
 import { ProductCard } from "@/components/store/ProductCard";
 import { NewsletterSection } from "@/components/store/NewsletterSection";
 import { HeroCategoryStrip, type QuickStripCard } from "@/components/store/HeroCategoryStrip";
+import { SpotlightSection } from "@/components/store/SpotlightSection";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const { sectionMap, categories, newArrivals, bestSellers, reviews } =
+  const { sectionMap, allProducts, newArrivals, bestSellers, reviews } =
     await getHomepageData();
 
   const hero = sectionMap.hero;
@@ -76,7 +77,7 @@ export default async function HomePage() {
       {/* C. Full-Width Starlit Editorial Hero Banner + In-Frame Category Strip */}
       <section className="border-b border-[#F3E8FA] bg-[#FFFDF8]">
         <div
-          className="relative overflow-hidden text-[#FFFDF8] min-h-[290px] sm:min-h-[320px] lg:min-h-[340px] flex items-center"
+          className="relative overflow-hidden text-[#FFFDF8] min-h-[270px] sm:min-h-[295px] lg:h-[305px] flex items-center"
           style={{
             background: "linear-gradient(180deg, #8F4FA6 0%, #6D3781 52%, #3E214D 100%)",
           }}
@@ -112,7 +113,7 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <div className="sm:max-w-[54%] lg:col-span-6 lg:max-w-none space-y-3">
                 <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E7CFF2]">
@@ -165,58 +166,8 @@ export default async function HomePage() {
         <HeroCategoryStrip cards={quickStripCards} />
       </section>
 
-      {/* D. Shop by Category (4 Separate Curated Worlds) */}
-      <section className="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div className="space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
-              Curated Worlds
-            </p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#5E2B7A]">
-              Shop by Category
-            </h2>
-          </div>
-          <Link
-            href="/shop"
-            className="text-xs uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] border-b border-[#5E2B7A] pb-1 self-start sm:self-auto hover:text-[#8A65A3]"
-          >
-            View All Pieces
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((cat) => (
-            <Link
-              key={cat.id}
-              href={`/category/${cat.slug}`}
-              className="group bg-white rounded-xl overflow-hidden border border-[#F3E8FA] hover:border-[#D8B8EB] transition-all flex flex-col"
-            >
-              <div className="aspect-[4/3] overflow-hidden bg-[#F3E8FA]">
-                <img
-                  src={cat.cardImage}
-                  alt={cat.name}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-              </div>
-              <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div className="space-y-1.5">
-                  <h3 className="font-serif text-2xl text-[#5E2B7A]">
-                    {cat.name}
-                  </h3>
-                  <p className="text-xs text-[#6F4B86] leading-relaxed line-clamp-2">
-                    {cat.description}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#5E2B7A] group-hover:gap-2.5 transition-all">
-                  Explore Collection
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      {/* D. In the Spotlight (Every Curated Product Option) */}
+      <SpotlightSection products={allProducts} />
 
       {/* E. New Arrivals */}
       <section className="py-16 bg-white/70 border-y border-[#F3E8FA]">
