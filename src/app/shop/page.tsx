@@ -2,14 +2,16 @@ import React from "react";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { CatalogBrowser } from "@/components/store/CatalogBrowser";
+import { buildPublicMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
   title: "Shop All Collections",
   description:
     "Explore the complete CuratedByPoosha catalog across handcrafted crochet items, artificial jewellery, home decor, and hand-poured candles.",
-};
+  path: "/shop",
+});
 
 export default async function ShopAllPage({
   searchParams,

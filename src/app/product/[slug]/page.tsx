@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { ProductDetailClient } from "@/components/store/ProductDetailClient";
+import { buildPublicMetadata, getSiteUrl, safeJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -18,15 +19,12 @@ export async function generateMetadata({
   });
   if (!product) return { title: "Product Not Found" };
 
-  return {
+  return buildPublicMetadata({
     title: product.title,
     description: product.shortDescription,
-    openGraph: {
-      title: `${product.title} | CuratedByPoosha`,
-      description: product.shortDescription,
-      images: product.images[0]?.url ? [{ url: product.images[0].url }] : [],
-    },
-  };
+    path: `/product/${product.slug}`,
+    image: product.images[0]?.url,
+  });
 }
 
 export default async function ProductPage({
@@ -69,13 +67,24 @@ export default async function ProductPage({
     },
   });
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const siteUrl = getSiteUrl();
+  const reviewCount = product.reviews.length;
+  const ratingAverage =
+    reviewCount > 0
+      ? Number(
+          (
+            product.reviews.reduce((sum, r) => sum + r.rating, 0) / reviewCount
+          ).toFixed(1)
+        )
+      : null;
+
   const productLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
     description: product.description,
     sku: product.sku,
+    category: product.category.name,
     image: product.images.map((i) => `${siteUrl}${i.url}`),
     brand: { "@type": "Brand", name: "CuratedByPoosha" },
     offers: {
@@ -86,15 +95,60 @@ export default async function ProductPage({
         product.stock > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
+      itemCondition: "https://schema.org/NewCondition",
       url: `${siteUrl}/product/${product.slug}`,
     },
+    ...(ratingAverage !== null
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: ratingAverage,
+            reviewCount,
+          },
+          review: product.reviews.slice(0, 5).map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.authorName },
+            datePublished: r.createdAt.toISOString(),
+            reviewBody: r.comment,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: r.rating,
+              bestRating: 5,
+            },
+          })),
+        }
+      : {}),
+  };
+
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: product.category.name,
+        item: `${siteUrl}/category/${product.category.slug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: product.title,
+        item: `${siteUrl}/product/${product.slug}`,
+      },
+    ],
   };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(productLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
       />
       <ProductDetailClient product={product} related={related} />
     </>

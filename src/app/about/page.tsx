@@ -3,14 +3,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getNavigationData } from "@/lib/store-data";
+import { buildPublicMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
   title: "About Us",
   description:
     "Discover the story, philosophy, and artisanal craft behind CuratedByPoosha — an Indian luxury lifestyle boutique.",
-};
+  path: "/about",
+});
 
 export default async function AboutPage() {
   const { settings } = await getNavigationData();

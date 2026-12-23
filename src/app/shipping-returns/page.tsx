@@ -2,13 +2,15 @@ import React from "react";
 import type { Metadata } from "next";
 import { getNavigationData } from "@/lib/store-data";
 import { formatINR } from "@/lib/format";
+import { buildPublicMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
   title: "Shipping & Returns Policy",
   description: "Pan-India shipping timelines, rates, and 7-day return & exchange policy at CuratedByPoosha.",
-};
+  path: "/shipping-returns",
+});
 
 export default async function ShippingReturnsPage() {
   const { settings } = await getNavigationData();

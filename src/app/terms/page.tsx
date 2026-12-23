@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getNavigationData } from "@/lib/store-data";
+import { buildPublicMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
   title: "Terms and Conditions",
   description: "Terms of service and order policies for CuratedByPoosha.",
-};
+  path: "/terms",
+});
 
 export default async function TermsPage() {
   const { settings } = await getNavigationData();

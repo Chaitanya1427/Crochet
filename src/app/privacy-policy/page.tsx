@@ -1,13 +1,15 @@
 import React from "react";
 import type { Metadata } from "next";
 import { getNavigationData } from "@/lib/store-data";
+import { buildPublicMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPublicMetadata({
   title: "Privacy Policy",
   description: "How CuratedByPoosha protects and handles your personal and order information.",
-};
+  path: "/privacy-policy",
+});
 
 export default async function PrivacyPolicyPage() {
   const { settings } = await getNavigationData();

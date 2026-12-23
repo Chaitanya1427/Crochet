@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
+import { getSiteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const baseUrl = getSiteUrl();
 
   const staticRoutes = [
     "",
@@ -20,13 +21,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
-    changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : 0.7,
+    changeFrequency: route === "" || route === "/shop" ? ("daily" as const) : ("weekly" as const),
+    priority: route === "" ? 1 : route === "/shop" ? 0.95 : 0.7,
   }));
 
   const [categories, products] = await Promise.all([
     prisma.category.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
-    prisma.product.findMany({ where: { isActive: true }, select: { slug: true, updatedAt: true } }),
+    prisma.product.findMany({
+      where: { isActive: true },
+      select: {
+        slug: true,
+        updatedAt: true,
+        images: { orderBy: [{ isPrimary: "desc" }, { sortOrder: "asc" }], take: 1, select: { url: true } },
+      },
+    }),
   ]);
 
   const categoryRoutes = categories.map((c) => ({
@@ -41,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: p.updatedAt,
     changeFrequency: "daily" as const,
     priority: 0.9,
+    images: p.images[0]?.url ? [`${baseUrl}${p.images[0].url}`] : undefined,
   }));
 
   return [...staticRoutes, ...categoryRoutes, ...productRoutes];

@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Sparkles,
@@ -10,12 +11,37 @@ import {
   Instagram,
 } from "lucide-react";
 import { getHomepageData } from "@/lib/store-data";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { ProductCard } from "@/components/store/ProductCard";
 import { NewsletterSection } from "@/components/store/NewsletterSection";
 import { HeroCategoryStrip, type QuickStripCard } from "@/components/store/HeroCategoryStrip";
 import { SpotlightSection } from "@/components/store/SpotlightSection";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "CuratedByPoosha | Handmade Crochet Jewellery, Artificial Jewellery, Home Decor & Candles",
+  description:
+    "Discover handcrafted crochet jewellery & decor, artificial jewellery, aesthetic home decor, and hand-poured scented candles thoughtfully curated in India.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "CuratedByPoosha",
+    url: "/",
+    title: "CuratedByPoosha — Beautiful Finds. Thoughtfully Curated.",
+    description:
+      "Handcrafted crochet jewellery & decor, artificial jewellery, home decor, and hand-poured candles curated in India.",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 675 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "CuratedByPoosha — Beautiful Finds. Thoughtfully Curated.",
+    description:
+      "Handcrafted crochet jewellery & decor, artificial jewellery, home decor, and hand-poured candles curated in India.",
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
 
 export default async function HomePage() {
   const { sectionMap, allProducts, newArrivals, bestSellers, reviews } =
@@ -43,17 +69,17 @@ export default async function HomePage() {
     {
       label: "Earrings",
       href: "/category/artificial-jewellery?subcategory=earrings",
-      image: "/images/products/poosha-lavender-studs.jpeg",
+      image: "/images/products/poosha-floral-pearl-hoops.jpeg",
     },
     {
       label: "Necklaces",
       href: "/category/artificial-jewellery?subcategory=necklaces",
-      image: "/images/products/poosha-heart-necklace.jpeg",
+      image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
     },
     {
       label: "Bracelets & Watches",
       href: "/category/artificial-jewellery?subcategory=fashion-accessories",
-      image: "/images/products/poosha-clover-bracelets.jpeg",
+      image: "/images/products/poosha-pearl-toggle-bracelet.jpeg",
     },
     {
       label: "Pendant Sets",

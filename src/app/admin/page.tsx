@@ -1,10 +1,17 @@
 import React from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ShieldAlert } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
+import { buildNoIndexMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildNoIndexMetadata(
+  "Admin Studio",
+  "CuratedByPoosha administration dashboard."
+);
 
 export default async function AdminPage() {
   const user = await getCurrentUser();

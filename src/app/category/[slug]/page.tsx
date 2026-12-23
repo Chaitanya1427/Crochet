@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Sparkles } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { CatalogBrowser } from "@/components/store/CatalogBrowser";
+import { buildPublicMetadata, getSiteUrl, safeJsonLd } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
@@ -16,15 +17,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const category = await prisma.category.findUnique({ where: { slug } });
   if (!category) return { title: "Collection Not Found" };
-  return {
+  return buildPublicMetadata({
     title: category.name,
     description: category.description,
-    openGraph: {
-      title: `${category.name} | CuratedByPoosha`,
-      description: category.description,
-      images: [{ url: category.bannerImage }],
-    },
-  };
+    path: `/category/${category.slug}`,
+    image: category.bannerImage,
+  });
 }
 
 export default async function CategoryPage({
@@ -89,8 +87,45 @@ export default async function CategoryPage({
     },
   });
 
+  const siteUrl = getSiteUrl();
+  const breadcrumbLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: category.name,
+        item: `${siteUrl}/category/${category.slug}`,
+      },
+    ],
+  };
+
+  const collectionLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: category.name,
+    description: category.description,
+    url: `${siteUrl}/category/${category.slug}`,
+    numberOfItems: products.length,
+  };
+
   return (
     <div className="bg-[#FFFDF8]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(collectionLd) }}
+      />
       {/* Category Editorial Banner */}
       <section className="relative border-b border-[#F3E8FA] bg-white/60">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">

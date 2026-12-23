@@ -77,6 +77,8 @@ async function run() {
     "/order-tracking",
     "/sitemap.xml",
     "/robots.txt",
+    "/llms.txt",
+    "/llms-full.txt",
   ];
 
   const discoveredLinks = new Set<string>(seedPages);
@@ -100,6 +102,32 @@ async function run() {
     assert.equal(res.status, 200, `Broken internal link ${link} -> HTTP ${res.status}`);
   }
   console.log(`✓ All ${discoveredLinks.size} discovered pages & links return HTTP 200`);
+
+  // 1b. Verify SEO, robots.txt, sitemap.xml, llms.txt, canonicals, noindex & JSON-LD
+  const [robotsTxt, sitemapXml, llmsTxt, llmsFullTxt, homeHtml, faqHtml, cartHtml, adminHtml] =
+    await Promise.all([
+      fetch(`${BASE_URL}/robots.txt`).then((r) => r.text()),
+      fetch(`${BASE_URL}/sitemap.xml`).then((r) => r.text()),
+      fetch(`${BASE_URL}/llms.txt`).then((r) => r.text()),
+      fetch(`${BASE_URL}/llms-full.txt`).then((r) => r.text()),
+      fetch(`${BASE_URL}/`).then((r) => r.text()),
+      fetch(`${BASE_URL}/faq`).then((r) => r.text()),
+      fetch(`${BASE_URL}/cart`).then((r) => r.text()),
+      fetch(`${BASE_URL}/admin`).then((r) => r.text()),
+    ]);
+
+  assert.ok(robotsTxt.includes("Disallow: /admin"), "robots.txt missing /admin disallow");
+  assert.ok(robotsTxt.includes("GPTBot"), "robots.txt missing GPTBot directives");
+  assert.ok(robotsTxt.includes("sitemap.xml"), "robots.txt missing sitemap reference");
+  assert.ok(sitemapXml.includes("<urlset") && sitemapXml.includes("/product/"), "sitemap.xml missing product URLs");
+  assert.ok(llmsTxt.includes("# CuratedByPoosha") && llmsTxt.includes("/llms-full.txt"), "llms.txt missing brand/full link");
+  assert.ok(llmsFullTxt.includes("## Full Product Catalog") && llmsFullTxt.includes("SKU:"), "llms-full.txt missing catalog entries");
+  assert.ok(homeHtml.includes('rel="canonical"'), "Home missing canonical link");
+  assert.ok(homeHtml.includes('"@type":"Organization"') && homeHtml.includes('"@type":"WebSite"'), "Home missing Organization/WebSite JSON-LD");
+  assert.ok(faqHtml.includes('"@type":"FAQPage"'), "FAQ page missing FAQPage JSON-LD");
+  assert.ok(cartHtml.includes("noindex"), "Cart page missing noindex robots meta");
+  assert.ok(adminHtml.includes("noindex"), "Admin page missing noindex robots meta");
+  console.log("✓ SEO & Crawl checks passed (robots.txt, sitemap.xml, llms.txt, llms-full.txt, canonicals, noindex, JSON-LD)");
 
   // 2. Verify category strict separation & search API
   const guestJar = new CookieJar();
