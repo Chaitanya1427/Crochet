@@ -196,17 +196,17 @@ async function run() {
 
   const addCart = await api(customerJar, "/api/cart", {
     method: "POST",
-    body: JSON.stringify({ productId: targetProduct.id, quantity: 1 }),
+    body: JSON.stringify({ productId: targetProduct.id, quantity: 2 }),
   });
   assert.equal(addCart.status, 200);
-  assert.equal(addCart.data.itemCount, 1);
+  assert.equal(addCart.data.itemCount, 2);
 
   const couponRes = await api(customerJar, "/api/cart/coupon", {
     method: "POST",
-    body: JSON.stringify({ code: "WELCOME10" }),
+    body: JSON.stringify({ code: "FESTIVE200" }),
   });
   assert.equal(couponRes.status, 200);
-  assert.ok(couponRes.data.discountAmount > 0, "Expected WELCOME10 discount");
+  assert.ok(couponRes.data.discountAmount > 0, "Expected FESTIVE200 discount");
 
   const checkoutRes = await api(customerJar, "/api/checkout", {
     method: "POST",

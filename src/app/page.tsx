@@ -187,9 +187,6 @@ export default async function HomePage() {
                   >
                     {hero?.secondaryCtaText || "Customize Crochet"}
                   </Link>
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#9E58B8]/80 border border-[#E7CFF2]/50 text-[10px] uppercase tracking-[0.14em] text-white font-semibold">
-                    10% OFF · WELCOME10
-                  </span>
                 </div>
 
                 {/* Mobile-only clean uncropped preview */}

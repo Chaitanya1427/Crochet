@@ -181,7 +181,7 @@ export default function CartPage() {
                         type="text"
                         value={couponInput}
                         onChange={(e) => setCouponInput(e.target.value)}
-                        placeholder="Coupon code (e.g. WELCOME10)"
+                        placeholder="Enter coupon code"
                         className="flex-1 px-3 py-2 rounded-md border border-[#D8B8EB] text-xs uppercase bg-[#FFFDF8]"
                       />
                       <button

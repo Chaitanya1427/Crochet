@@ -1139,13 +1139,6 @@ async function main() {
         sortOrder: 2,
         isActive: true,
       },
-      {
-        text: "Use code WELCOME10 for 10% off your first CuratedByPoosha order (min ₹799)",
-        linkUrl: "/shop",
-        linkText: "Claim Offer",
-        sortOrder: 3,
-        isActive: true,
-      },
     ],
   });
 
@@ -1230,17 +1223,9 @@ async function main() {
   }
 
   // 6. Coupons
+  await prisma.coupon.deleteMany({ where: { code: "WELCOME10" } });
+
   const coupons = [
-    {
-      code: "WELCOME10",
-      description: "10% off on orders above ₹799 (up to ₹350)",
-      discountType: "PERCENTAGE",
-      discountValue: 10,
-      minOrderValue: 799,
-      maxDiscount: 350,
-      usageLimit: 500,
-      isActive: true,
-    },
     {
       code: "FESTIVE200",
       description: "Flat ₹200 off on orders above ₹1,599",
