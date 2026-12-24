@@ -147,7 +147,7 @@ export function Header({
       >
         {/* Main Bar: Logo + Primary Category Links + Inline Search + Boutique/Custom Pill + Account/Wishlist/Cart */}
         <div>
-          <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-10 h-14 sm:h-[58px] flex items-center">
+          <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 h-14 sm:h-[58px] flex items-center">
             {/* Left: Mobile Menu + Logo + Primary Nav */}
             <div className="flex items-center gap-4 lg:gap-6 shrink-0">
               <button
@@ -368,7 +368,7 @@ export function Header({
               .map((cat) => (
                 <div
                   key={cat.id}
-                  className="max-w-7xl mx-auto px-8 py-8 grid grid-cols-12 gap-8 items-center"
+                  className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-8 grid grid-cols-12 gap-8 items-center"
                 >
                   <div className="col-span-4 space-y-3">
                     <p className="text-[10px] uppercase tracking-[0.26em] text-[#8A65A3]">

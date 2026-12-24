@@ -128,7 +128,7 @@ export default async function CategoryPage({
       />
       {/* Category Editorial Banner */}
       <section className="relative border-b border-[#F3E8FA] bg-white/60">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-10 sm:py-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <p className="text-[11px] uppercase tracking-[0.25em] text-[#8A65A3]">

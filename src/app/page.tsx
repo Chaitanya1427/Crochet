@@ -16,6 +16,12 @@ import { ProductCard } from "@/components/store/ProductCard";
 import { NewsletterSection } from "@/components/store/NewsletterSection";
 import { HeroCategoryStrip, type QuickStripCard } from "@/components/store/HeroCategoryStrip";
 import { SpotlightSection } from "@/components/store/SpotlightSection";
+import {
+  CelebrateInSection,
+  CuratorsPicksSection,
+  LuxeEditSection,
+  ExploreMoreBubblesSection,
+} from "@/components/store/CuratedDiscoverySections";
 
 export const dynamic = "force-dynamic";
 
@@ -53,6 +59,17 @@ export default async function HomePage() {
   const instaSection = sectionMap.instagram_gallery;
   const instaImages =
     (instaSection?.parsedMeta?.images as Array<{ src: string; caption: string }>) || [];
+
+  // Curated 10-card Spotlight highlight balanced across all 4 categories (2 rows × 5 cols)
+  const takeFromCat = (slug: string, limit: number) =>
+    allProducts.filter((p) => p.category.slug === slug).slice(0, limit);
+
+  const spotlightProducts = [
+    ...takeFromCat("crochet-items", 4),
+    ...takeFromCat("artificial-jewellery", 3),
+    ...takeFromCat("candles", 2),
+    ...takeFromCat("home-decor", 1),
+  ].slice(0, 10);
 
   const quickStripCards: QuickStripCard[] = [
     {
@@ -139,7 +156,7 @@ export default async function HomePage() {
             />
           </div>
 
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+          <div className="relative z-10 w-full max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
               <div className="sm:max-w-[54%] lg:col-span-6 lg:max-w-none space-y-3">
                 <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#E7CFF2]">
@@ -192,12 +209,27 @@ export default async function HomePage() {
         <HeroCategoryStrip cards={quickStripCards} />
       </section>
 
-      {/* D. In the Spotlight (Every Curated Product Option) */}
-      <SpotlightSection products={allProducts} />
+      {/* D. In the Spotlight (Curated 10-Piece Highlight Grid Across All Categories) */}
+      <SpotlightSection
+        products={spotlightProducts}
+        totalCount={allProducts.length}
+      />
+
+      {/* D2. Collections To Celebrate In (Circular Ring Cards) */}
+      <CelebrateInSection />
+
+      {/* D3. Curator's Picks (Editorial Trend Portrait Cards) */}
+      <CuratorsPicksSection />
+
+      {/* D4. The Luxe Edit (Royal Plum Split Feature + 2x2 Curated Mosaic) */}
+      <LuxeEditSection />
+
+      {/* D5. Explore More Category Bubbles */}
+      <ExploreMoreBubblesSection />
 
       {/* E. New Arrivals */}
       <section className="py-16 bg-white/70 border-y border-[#F3E8FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
@@ -224,7 +256,7 @@ export default async function HomePage() {
       </section>
 
       {/* G. Brand Story Section */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6">
             <div className="aspect-[4/3] rounded-xl overflow-hidden border border-[#D8B8EB]/50 bg-[#F3E8FA]">
@@ -262,7 +294,7 @@ export default async function HomePage() {
 
       {/* F. Best Sellers */}
       <section className="py-16 bg-white/70 border-y border-[#F3E8FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
@@ -289,7 +321,7 @@ export default async function HomePage() {
       </section>
 
       {/* H. Featured Collection Editorial Banner */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="rounded-2xl overflow-hidden bg-[#5E2B7A] text-[#FFFDF8] grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-center space-y-5">
             <p className="text-[11px] uppercase tracking-[0.24em] text-[#D8B8EB]">
@@ -333,7 +365,7 @@ export default async function HomePage() {
 
       {/* I. Why Shop With Us */}
       <section className="py-16 bg-[#F3E8FA]/40 border-y border-[#F3E8FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
           <div className="text-center max-w-2xl mx-auto mb-12 space-y-2">
             <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
               The Boutique Promise
@@ -382,7 +414,7 @@ export default async function HomePage() {
       </section>
 
       {/* J. Genuine Customer Reviews (Database-backed, no fake testimonials) */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-16 max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
           <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">
             Community Notes
@@ -451,7 +483,7 @@ export default async function HomePage() {
 
       {/* K. Instagram / Social Media Gallery */}
       <section className="py-16 bg-white/70 border-t border-[#F3E8FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div className="space-y-2">
               <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">

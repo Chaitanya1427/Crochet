@@ -199,7 +199,7 @@ export function ProductDetailClient({
   return (
     <div className="bg-[#FFFDF8] pb-24 sm:pb-16">
       {/* Breadcrumb */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 text-xs text-[#8A65A3] flex items-center gap-2 flex-wrap">
+      <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 pt-6 pb-4 text-xs text-[#8A65A3] flex items-center gap-2 flex-wrap">
         <Link href="/" className="hover:text-[#5E2B7A]">
           Home
         </Link>
@@ -223,7 +223,7 @@ export function ProductDetailClient({
       </div>
 
       {/* Main Product Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
+      <section className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
           {/* Image & Video Gallery */}
           <div className="lg:col-span-6 space-y-4">
@@ -555,7 +555,7 @@ export function ProductDetailClient({
       </section>
 
       {/* Customer Reviews Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#F3E8FA]">
+      <section className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-12 border-t border-[#F3E8FA]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="lg:col-span-7 space-y-5">
             <h2 className="font-serif text-3xl text-[#5E2B7A]">
@@ -691,7 +691,7 @@ export function ProductDetailClient({
 
       {/* Related Products */}
       {related.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#F3E8FA]">
+        <section className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-12 border-t border-[#F3E8FA]">
           <h2 className="font-serif text-3xl text-[#5E2B7A] mb-8">
             You May Also Love
           </h2>
@@ -705,7 +705,7 @@ export function ProductDetailClient({
 
       {/* Recently Viewed Products */}
       {recentlyViewed.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 border-t border-[#F3E8FA]">
+        <section className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-12 border-t border-[#F3E8FA]">
           <h2 className="font-serif text-3xl text-[#5E2B7A] mb-8">
             Recently Viewed
           </h2>

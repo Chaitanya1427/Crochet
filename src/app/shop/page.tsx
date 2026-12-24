@@ -51,7 +51,7 @@ export default async function ShopAllPage({
   return (
     <div className="bg-[#FFFDF8]">
       <section className="border-b border-[#F3E8FA] bg-white/60 py-12 sm:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+        <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 text-center space-y-3">
           <p className="text-[11px] uppercase tracking-[0.26em] text-[#8A65A3]">
             CuratedByPoosha Boutique
           </p>

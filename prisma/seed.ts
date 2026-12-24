@@ -1,5 +1,6 @@
 import { PrismaClient } from "../src/generated/prisma";
 import bcrypt from "bcryptjs";
+import { batch3Products, type SeedProductInput } from "./seed-batch3";
 
 const prisma = new PrismaClient();
 
@@ -1053,11 +1054,22 @@ async function main() {
       isDemo: false,
       variants: [{ name: "Slate & Gold", colorName: "Smoky Slate", colorHex: "#8A65A3", sku: "CBP-ARJ-123-SL", priceDelta: 0, stock: 12 }],
     },
-  ];
+    ...batch3Products,
+  ] as SeedProductInput[];
 
   for (const p of productsData) {
     const categoryId = categoryMap.get(p.categorySlug)!;
     const subcategoryId = subcategoryMap.get(p.subcategorySlug) ?? null;
+
+    const imageRows = [
+      { url: p.image, alt: p.title, sortOrder: 0, isPrimary: true },
+      ...(p.extraImages || []).map((url, idx) => ({
+        url,
+        alt: `${p.title} view ${idx + 2}`,
+        sortOrder: idx + 1,
+        isPrimary: false,
+      })),
+    ];
 
     const existing = await prisma.product.findUnique({ where: { slug: p.slug } });
     if (!existing) {
@@ -1082,18 +1094,12 @@ async function main() {
           isBestSeller: p.isBestSeller,
           isNewArrival: p.isNewArrival,
           isActive: true,
-          isDemo: (p as { isDemo?: boolean }).isDemo ?? true,
+          isDemo: p.isDemo ?? true,
+          videoUrl: p.videoUrl ?? null,
           categoryId,
           subcategoryId,
           images: {
-            create: [
-              {
-                url: p.image,
-                alt: p.title,
-                sortOrder: 0,
-                isPrimary: true,
-              },
-            ],
+            create: imageRows,
           },
           variants: {
             create: p.variants,
@@ -1108,7 +1114,8 @@ async function main() {
           subcategoryId,
           shortDescription: p.shortDescription,
           description: p.description,
-          isDemo: (p as { isDemo?: boolean }).isDemo ?? true,
+          isDemo: p.isDemo ?? true,
+          videoUrl: p.videoUrl ?? null,
         },
       });
     }

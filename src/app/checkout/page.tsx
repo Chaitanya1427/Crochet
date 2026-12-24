@@ -352,7 +352,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="bg-[#FFFDF8] py-12 sm:py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6">
         <div className="border-b border-[#F3E8FA] pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-[11px] uppercase tracking-[0.24em] text-[#8A65A3]">

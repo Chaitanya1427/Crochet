@@ -366,7 +366,7 @@ export function CatalogBrowser({
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-10 sm:py-14">
       {/* Toolbar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#F3E8FA]">
         <div className="flex items-center gap-3 flex-wrap">
