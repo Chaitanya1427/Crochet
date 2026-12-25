@@ -58,6 +58,7 @@ export async function GET() {
     `- [Contact Us](${siteUrl}/contact): Boutique support inquiry form`,
     `- [Privacy Policy](${siteUrl}/privacy-policy)`,
     `- [Terms and Conditions](${siteUrl}/terms)`,
+    `- [Disclaimer](${siteUrl}/disclaimer)`,
     "",
     "## Featured & Popular Products"
   );

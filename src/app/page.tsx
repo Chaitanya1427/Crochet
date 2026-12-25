@@ -60,27 +60,32 @@ export default async function HomePage() {
   const instaImages =
     (instaSection?.parsedMeta?.images as Array<{ src: string; caption: string }>) || [];
 
-  // Curated 10-card Spotlight highlight balanced across all 4 categories (2 rows × 5 cols)
+  // Curated 10-card Spotlight highlight balanced across active categories (2 rows × 5 cols)
   const takeFromCat = (slug: string, limit: number) =>
     allProducts.filter((p) => p.category.slug === slug).slice(0, limit);
 
-  const spotlightProducts = [
+  const picked = [
     ...takeFromCat("crochet-items", 4),
     ...takeFromCat("artificial-jewellery", 3),
-    ...takeFromCat("candles", 2),
+    ...takeFromCat("candles", 3),
     ...takeFromCat("home-decor", 1),
+  ];
+  const spotlightIds = new Set(picked.map((p) => p.id));
+  const spotlightProducts = [
+    ...picked,
+    ...allProducts.filter((p) => !spotlightIds.has(p.id)),
   ].slice(0, 10);
 
   const quickStripCards: QuickStripCard[] = [
     {
       label: "Crochet Items",
       href: "/category/crochet-items",
-      image: "/images/categories/crochet-jewelry.jpg",
+      image: "/images/products/poosha-crochet-olive-mirror-cowrie-set.jpeg",
     },
     {
       label: "Customize Crochet",
       href: "/customize-crochet",
-      image: "/images/products/crochet-pearl-set.jpg",
+      image: "/images/products/poosha-crochet-sunflower-vase.jpeg",
       badge: "Custom",
     },
     {
@@ -106,12 +111,12 @@ export default async function HomePage() {
     {
       label: "Home Decor",
       href: "/category/home-decor",
-      image: "/images/categories/home-decor.jpg",
+      image: "/images/products/poosha-crochet-sunflower-vase.jpeg",
     },
     {
       label: "Candles",
       href: "/category/candles",
-      image: "/images/categories/candles.jpg",
+      image: "/images/products/poosha-candle-spiced-orange-jar.jpeg",
     },
   ];
 

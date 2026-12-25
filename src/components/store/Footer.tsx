@@ -161,6 +161,9 @@ export function Footer({
                 <Link href="/shipping-returns" className="hover:text-[#FFFDF8] underline-offset-4 hover:underline">
                   Shipping & Returns
                 </Link>
+                <Link href="/disclaimer" className="hover:text-[#FFFDF8] underline-offset-4 hover:underline">
+                  Disclaimer
+                </Link>
               </div>
             </div>
 
@@ -210,9 +213,24 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-[#D8B8EB]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F3E8FA]/60">
-          <p>© {new Date().getFullYear()} {settings.businessName}. All rights reserved.</p>
-          <p>Thoughtfully crafted for discerning homes & wardrobes across India.</p>
+        <div className="mt-12 pt-6 border-t border-[#D8B8EB]/20 space-y-3 text-xs text-[#F3E8FA]/65">
+          <p className="leading-relaxed text-[11px] text-[#F3E8FA]/70">
+            <span className="font-semibold text-[#E7CFF2]">Disclaimer:</span> All crochet items,
+            artificial jewellery, and candles are handcrafted or curated in small batches—subtle
+            variations in stitch, shade, and wax finish are natural, and festive food-shaped
+            candles are non-edible decor.{" "}
+            <Link
+              href="/disclaimer"
+              className="underline underline-offset-4 text-[#E7CFF2] hover:text-[#FFFDF8]"
+            >
+              Read full Disclaimer
+            </Link>
+            .
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[#F3E8FA]/60">
+            <p>© {new Date().getFullYear()} {settings.businessName}. All rights reserved.</p>
+            <p>Thoughtfully crafted for discerning homes &amp; wardrobes across India.</p>
+          </div>
         </div>
       </div>
     </footer>

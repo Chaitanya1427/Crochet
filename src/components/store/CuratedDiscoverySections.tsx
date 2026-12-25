@@ -73,7 +73,7 @@ interface CelebrateItem {
 const CELEBRATE_ITEMS: CelebrateItem[] = [
   {
     title: "Forever Bouquets",
-    offer: "Up to 20% off",
+    offer: "Everlasting Blooms",
     ringLabel: "Forever Crochet Bouquets",
     image: "/images/products/poosha-crochet-white-lily-bouquet.jpeg",
     href: "/category/crochet-items?subcategory=crochet-home-decor",
@@ -87,7 +87,7 @@ const CELEBRATE_ITEMS: CelebrateItem[] = [
   },
   {
     title: "Festive Urli Candles",
-    offer: "Up to 25% off",
+    offer: "Festive Brass Art",
     ringLabel: "Brass Urli Candles",
     image: "/images/products/poosha-candle-diwali-flower-urli-pair.jpeg",
     href: "/category/candles?subcategory=special-occasion-candles",
@@ -101,14 +101,14 @@ const CELEBRATE_ITEMS: CelebrateItem[] = [
   },
   {
     title: "Clover & Heart Chains",
-    offer: "Min 20% off",
+    offer: "Anti-Tarnish Finish",
     ringLabel: "Anti-Tarnish Necklaces",
     image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
     href: "/category/artificial-jewellery?subcategory=necklaces",
   },
   {
     title: "Shubh Labh & Torans",
-    offer: "Festive Craft",
+    offer: "Temple & Door Decor",
     ringLabel: "Mandir & Door Decor",
     image: "/images/products/poosha-crochet-marigold-shubh-labh.jpeg",
     href: "/shop?q=Shubh",
@@ -318,9 +318,9 @@ const LUXE_EDIT_TILES = [
     href: "/category/candles?subcategory=decorative-candles",
   },
   {
-    title: "Sculpted Home Decor",
-    image: "/images/products/fluted-ceramic-vase.jpg",
-    href: "/category/home-decor",
+    title: "Crochet Home Decor",
+    image: "/images/products/poosha-crochet-white-lily-bouquet.jpeg",
+    href: "/category/crochet-items?subcategory=crochet-home-decor",
   },
 ];
 
@@ -439,6 +439,16 @@ const EXPLORE_BUBBLES = [
     href: "/category/artificial-jewellery?subcategory=earrings",
   },
   {
+    label: "Bridal & Festive Sets",
+    image: "/images/products/poosha-maharani-emerald-bridal-set-1.jpg",
+    href: "/category/artificial-jewellery?subcategory=jewellery-sets",
+  },
+  {
+    label: "Pendant Sets",
+    image: "/images/products/poosha-emerald-baguette-collar-set.jpg",
+    href: "/category/artificial-jewellery?subcategory=pendant-sets",
+  },
+  {
     label: "Scented Candles",
     image: "/images/products/poosha-candle-spiced-orange-jar.jpeg",
     href: "/category/candles?subcategory=scented-candles",
@@ -454,9 +464,9 @@ const EXPLORE_BUBBLES = [
     href: "/shop?q=Shubh",
   },
   {
-    label: "Home Decor",
-    image: "/images/products/travertine-trinket-tray.jpg",
-    href: "/category/home-decor",
+    label: "Wall & Charging Pockets",
+    image: "/images/products/poosha-crochet-lavender-wall-pouch.jpeg",
+    href: "/category/crochet-items?subcategory=crochet-home-decor",
   },
   {
     label: "Custom Crochet",

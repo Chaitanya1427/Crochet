@@ -13,7 +13,6 @@ import {
   ChevronDown,
   ChevronRight,
   ShieldCheck,
-  Sparkles,
 } from "lucide-react";
 import { useStore } from "@/components/Providers";
 import { formatINR } from "@/lib/format";
@@ -50,15 +49,13 @@ interface SearchProductHit {
 
 export function Header({
   categories,
-  announcements,
 }: {
   categories: NavCategory[];
-  announcements: NavAnnouncement[];
+  announcements?: NavAnnouncement[];
 }) {
   const router = useRouter();
   const pathname = usePathname();
   const { user, cart, wishlistIds, setCartDrawerOpen } = useStore();
-  const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [activeMega, setActiveMega] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [expandedMobileCat, setExpandedMobileCat] = useState<string | null>(null);
@@ -73,14 +70,6 @@ export function Header({
     setMobileMenuOpen(false);
     setSearchFocused(false);
   }, [pathname]);
-
-  useEffect(() => {
-    if (announcements.length <= 1) return;
-    const timer = setInterval(() => {
-      setAnnouncementIdx((prev) => (prev + 1) % announcements.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [announcements.length]);
 
   useEffect(() => {
     const q = searchQuery.trim();
@@ -117,29 +106,10 @@ export function Header({
     }
   };
 
-  const currentAnnouncement = announcements[announcementIdx];
   const isCustomMode = pathname === "/customize-crochet";
 
   return (
     <>
-      {/* Top Announcement Bar */}
-      {announcements.length > 0 && currentAnnouncement && (
-        <div className="bg-[#4A1F63] text-[#FFFDF8] text-[10px] tracking-[0.12em] py-1 px-4 text-center relative z-50">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-            <Sparkles className="w-3 h-3 text-[#D8B8EB] shrink-0 hidden sm:inline" />
-            <span>{currentAnnouncement.text}</span>
-            {currentAnnouncement.linkUrl && (
-              <Link
-                href={currentAnnouncement.linkUrl}
-                className="underline underline-offset-4 text-[#E7CFF2] hover:text-white font-medium ml-1"
-              >
-                {currentAnnouncement.linkText || "Explore"}
-              </Link>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Single-Row Sticky Editorial Storefront Header (Subcategories reveal on hover) */}
       <header
         className="sticky top-0 z-40 bg-white border-b border-[#F3E8FA] shadow-[0_2px_14px_-6px_rgba(94,43,122,0.12)]"

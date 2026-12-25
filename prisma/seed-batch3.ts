@@ -33,7 +33,7 @@ export interface SeedProductInput {
   }>;
 }
 
-interface CompactSpec {
+export interface CompactSpec {
   title: string;
   slug: string;
   shortDescription: string;
@@ -41,6 +41,7 @@ interface CompactSpec {
   price: number;
   originalPrice?: number;
   sku: string;
+  cat?: string;
   sub: string;
   image: string;
   extraImages?: string[];
@@ -55,7 +56,7 @@ interface CompactSpec {
   hex?: string;
 }
 
-function buildItem(
+export function buildItem(
   s: CompactSpec,
   defaults: {
     categorySlug: string;
@@ -73,7 +74,7 @@ function buildItem(
     shortDescription: s.shortDescription,
     description: s.description || `${s.shortDescription} Thoughtfully crafted for CuratedByPoosha.`,
     price: s.price,
-    originalPrice: s.originalPrice ?? Math.round((s.price * 1.25) / 10) * 10 - 1,
+    originalPrice: s.originalPrice ?? null,
     sku: s.sku,
     material: s.material || defaults.material,
     color: s.color,
@@ -90,7 +91,7 @@ function buildItem(
     isFeatured: s.featured ?? false,
     isBestSeller: s.bestSeller ?? false,
     isNewArrival: true,
-    categorySlug: defaults.categorySlug,
+    categorySlug: s.cat || defaults.categorySlug,
     subcategorySlug: s.sub,
     image: `/images/products/${s.image}`,
     extraImages: s.extraImages?.map((f) => `/images/products/${f}`),
@@ -468,7 +469,8 @@ const candleSpecs: CompactSpec[] = [
 const crochetHomeSpecs: CompactSpec[] = [
   {
     sku: "CBP-CRO-101",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "handmade-decor",
     title: "Black & Gold Zari Border Crochet Laddu Gopal Poshak & Mukut",
     slug: "black-gold-zari-crochet-laddu-gopal-poshak",
     shortDescription: "Hand-crocheted winter-warm Laddu Gopal dress and stone-studded mukut edged with shimmering gold pearl lace.",
@@ -486,7 +488,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-102",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "decorative-accessories",
     title: "Handcrafted Crochet Marigold & Pearl Car / Idol Garland (Genda Mala)",
     slug: "crochet-marigold-pearl-car-idol-garland",
     shortDescription: "Everlasting golden-yellow crochet marigold blooms strung with green foliage cups and lustrous pearls — with product reel.",
@@ -504,7 +507,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-103",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "wall-decor",
     title: "3D Crochet Guru Nanak Dev Ji Diya Relief Wall Tapestry",
     slug: "crochet-guru-nanak-dev-ji-diya-wall-tapestry",
     shortDescription: "Heirloom saffron and cream 3D textured crochet wall hanging depicting Guru Nanak Dev Ji holding a glowing earthen diya.",
@@ -518,7 +522,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-104",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "table-decor",
     title: "Sunshine Crochet Sunflower & Rose Ribbon-Vase Arrangement",
     slug: "sunshine-crochet-sunflower-rose-vase-arrangement",
     shortDescription: "Woven white keepsake pot filled with three hand-crocheted golden sunflowers, a yellow tulip, and crimson rose.",
@@ -533,7 +538,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-105",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "table-decor",
     title: "Lilac & Blush Crochet Tulip-Rose Pastel Pot Arrangement",
     slug: "lilac-blush-crochet-tulip-rose-pot-arrangement",
     shortDescription: "Lavender ribbon-tied tabletop vase blooming with everlasting pink crochet roses and purple & lilac tulips.",
@@ -547,7 +553,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-106",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "wall-decor",
     title: "Lavender Daisy Crochet Wall Charger & Phone Pocket",
     slug: "lavender-daisy-crochet-wall-charger-pocket",
     shortDescription: "Clever bedside wall-plug organizer crocheted in soft lilac yarn with twin daisy blossoms to cradle your charging phone.",
@@ -571,7 +578,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-108",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "table-decor",
     title: "Handcrafted Nazar Battu Evil-Eye Crochet Coaster Set (Set of 4)",
     slug: "evil-eye-crochet-coaster-set-of-4",
     shortDescription: "Thick braided cobalt, sky-blue, crisp white, and obsidian cotton coasters — protective styling for tea cups and planters.",
@@ -587,7 +595,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-109",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "table-decor",
     title: "Fold-Into-Bouquet Crimson Rose Crochet Coaster Set",
     slug: "fold-into-bouquet-crimson-rose-coaster-set",
     shortDescription: "Clever convertible ivory-and-crimson crochet coaster that lays flat for teacups or folds upright into a mini rose pot.",
@@ -603,7 +612,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-110",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "aesthetic-home-accessories",
     title: "Lavender & Deep Plum Crochet Lily Twin-Stem Bouquet",
     slug: "lavender-deep-plum-crochet-lily-bouquet",
     shortDescription: "Two dramatic open-petal crocheted lilies in lilac and regal plum wrapped in gold-trimmed vellum paper.",
@@ -615,7 +625,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-111",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "aesthetic-home-accessories",
     title: "Golden Sunflower & Velvet-Red Rose Kraft Gift Bouquet",
     slug: "sunflower-velvet-red-rose-kraft-bouquet",
     shortDescription: "Hand-crocheted sunflower and crimson rose paired with three veined green stems in crisp kraft wrapping and ivory ribbon.",
@@ -689,7 +700,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-117",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "aesthetic-home-accessories",
     title: "Botanical Ivory Easter Lily Full Stems & Buds Bouquet",
     slug: "botanical-ivory-easter-lily-crochet-bouquet",
     shortDescription: "Gallery-worthy five-stem ivory crochet lily arrangement complete with hand-worked stamens and closed green flower buds.",
@@ -704,7 +716,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-118",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "wall-decor",
     title: "Saffron & White Pearl Crochet Shubh Labh Mandir Hangings (Pair)",
     slug: "saffron-pearl-crochet-shubh-labh-hangings",
     shortDescription: "Sunburst saffron and turmeric-yellow crocheted medallions embroidered with Shubh & Labh, pearl strings, and yarn tassels.",
@@ -717,7 +730,8 @@ const crochetHomeSpecs: CompactSpec[] = [
   },
   {
     sku: "CBP-CRO-119",
-    sub: "crochet-home-decor",
+    cat: "home-decor",
+    sub: "wall-decor",
     title: "Crimson Marigold & Gota Patti Crochet Shubh Labh Door Toran (Pair)",
     slug: "crimson-marigold-gota-patti-shubh-labh-pair",
     shortDescription: "Grand festive doorway hangings featuring ruffled crimson & marigold crochet medallions, triple pearl drops, and gota latkans.",

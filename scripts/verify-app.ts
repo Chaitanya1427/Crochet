@@ -67,6 +67,7 @@ async function run() {
     "/privacy-policy",
     "/terms",
     "/shipping-returns",
+    "/disclaimer",
     "/wishlist",
     "/cart",
     "/checkout",
@@ -149,17 +150,17 @@ async function run() {
       preferredColor: "Ivory & Sage",
       preferredSize: "30 cm table runner",
       quantity: 2,
-      referenceImage: "/images/categories/crochet-jewelry.jpg",
+      referenceImage: "/images/products/poosha-crochet-sunflower-vase.jpeg",
       referenceNotes: "Verification custom crochet request",
     }),
   });
   assert.equal(customReqRes.status, 201, "Custom crochet request failed");
   console.log("✓ Customize Crochet request submission verified");
 
-  const searchRes = await api(guestJar, "/api/products?q=travertine");
+  const searchRes = await api(guestJar, "/api/products?q=Sapphire");
   assert.equal(searchRes.status, 200);
   assert.ok(
-    searchRes.data.products.some((p: any) => p.slug === "hand-carved-travertine-trinket-tray")
+    searchRes.data.products.some((p: any) => p.slug === "sapphire-clover-crystal-halo-necklace")
   );
   console.log("✓ Category isolation & search API verified");
 
@@ -196,10 +197,10 @@ async function run() {
 
   const addCart = await api(customerJar, "/api/cart", {
     method: "POST",
-    body: JSON.stringify({ productId: targetProduct.id, quantity: 2 }),
+    body: JSON.stringify({ productId: targetProduct.id, quantity: 3 }),
   });
   assert.equal(addCart.status, 200);
-  assert.equal(addCart.data.itemCount, 2);
+  assert.equal(addCart.data.itemCount, 3);
 
   const couponRes = await api(customerJar, "/api/cart/coupon", {
     method: "POST",
@@ -268,7 +269,7 @@ async function run() {
       price: 599,
       stock: 8,
       categoryId: firstCat.id,
-      images: [{ url: "/images/categories/crochet-jewelry.jpg", alt: "Temp" }],
+      images: [{ url: "/images/products/poosha-crochet-sunflower-vase.jpeg", alt: "Temp" }],
     }),
   });
   assert.equal(createdProd.status, 201);

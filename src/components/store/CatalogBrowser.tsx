@@ -237,7 +237,9 @@ export function CatalogBrowser({
             >
               All {activeCategoryObj.name}
             </button>
-            {activeCategoryObj.subcategories.map((sub) => (
+            {activeCategoryObj.subcategories
+              .filter((sub) => sub.slug !== "customize-crochet")
+              .map((sub) => (
               <button
                 key={sub.id}
                 type="button"

@@ -1,6 +1,7 @@
 import { PrismaClient } from "../src/generated/prisma";
 import bcrypt from "bcryptjs";
 import { batch3Products, type SeedProductInput } from "./seed-batch3";
+import { batch4Products } from "./seed-batch4";
 
 const prisma = new PrismaClient();
 
@@ -189,230 +190,22 @@ async function main() {
     });
   }
 
-  // 3. Curated Sample Products (each with its own unique bespoke studio photograph, marked isDemo: true)
+  // Remove any previously seeded stock/demo products cleanly (including test OrderItems)
+  const demoProducts = await prisma.product.findMany({
+    where: { isDemo: true },
+    select: { id: true },
+  });
+  if (demoProducts.length > 0) {
+    const demoIds = demoProducts.map((d) => d.id);
+    await prisma.orderItem.deleteMany({ where: { productId: { in: demoIds } } });
+    await prisma.cartItem.deleteMany({ where: { productId: { in: demoIds } } });
+    await prisma.wishlistItem.deleteMany({ where: { productId: { in: demoIds } } });
+    await prisma.review.deleteMany({ where: { productId: { in: demoIds } } });
+    await prisma.product.deleteMany({ where: { id: { in: demoIds } } });
+  }
+
+  // 3. Curated Real CuratedByPoosha Products (100% authentic catalog media)
   const productsData = [
-    {
-      title: "Daisy Pearl Drop Crochet Earrings",
-      slug: "daisy-pearl-drop-crochet-earrings",
-      shortDescription: "Hand-crocheted ivory floral drops finished with freshwater pearl centers.",
-      description:
-        "Delicately micro-crocheted by hand using combed ivory mercerized cotton thread and accented with warm champagne-gold wire and luminous freshwater pearl centers. Featherlight for all-day festive and daytime wear.",
-      price: 799,
-      originalPrice: 999,
-      sku: "CBP-CRJ-001",
-      material: "Mercerized Cotton & Freshwater Pearl",
-      color: "Ivory & Champagne",
-      dimensions: "4.8 cm drop × 2.6 cm width",
-      weight: "6 g (pair)",
-      careInstructions: "Store flat in the provided linen pouch. Keep away from water and perfume.",
-      specifications: JSON.stringify({
-        Craft: "100% Hand Micro-Crochet",
-        Hooks: "Hypoallergenic Brass Gold-Plated",
-        Finish: "Matte Cotton with Natural Pearl",
-        Origin: "Handcrafted in India",
-      }),
-      stock: 18,
-      lowStockThreshold: 5,
-      isFeatured: true,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "crochet-items",
-      subcategorySlug: "crochet-jewellery",
-      image: "/images/products/crochet-daisy-earrings.jpg",
-      variants: [
-        { name: "Ivory & Champagne", colorName: "Ivory", colorHex: "#FFFDF8", sku: "CBP-CRJ-001-IV", priceDelta: 0, stock: 12 },
-        { name: "Muted Rose Edition", colorName: "Muted Rose", colorHex: "#E7CFF2", sku: "CBP-CRJ-001-RS", priceDelta: 50, stock: 6 },
-      ],
-    },
-    {
-      title: "Blush Rose Micro-Crochet Choker",
-      slug: "blush-rose-micro-crochet-choker",
-      shortDescription: "Romantic dusty-rose floral crochet collar with antique brass extender.",
-      description:
-        "A botanical statement crafted stitch by stitch in muted rose and cream cotton yarn. Designed to sit gracefully at the collarbone with an adjustable antique brass clasp.",
-      price: 1299,
-      originalPrice: 1599,
-      sku: "CBP-CRJ-002",
-      material: "Combed Cotton & Antique Brass",
-      color: "Muted Rose & Cream",
-      dimensions: "34 cm + 6 cm extender",
-      weight: "14 g",
-      careInstructions: "Spot clean gently with a dry soft cloth. Avoid tugging delicate petals.",
-      specifications: JSON.stringify({
-        Craft: "Hand-Stitched Micro-Crochet",
-        Clasp: "Antique Brass Lobster Clasp",
-        Fit: "Adjustable Choker Length",
-        Origin: "Handcrafted in India",
-      }),
-      stock: 10,
-      lowStockThreshold: 4,
-      isFeatured: true,
-      isBestSeller: false,
-      isNewArrival: true,
-      categorySlug: "crochet-items",
-      subcategorySlug: "crochet-fashion-accessories",
-      image: "/images/products/crochet-rose-necklace.jpg",
-      variants: [
-        { name: "Muted Rose & Cream", colorName: "Muted Rose", colorHex: "#E7CFF2", sku: "CBP-CRJ-002-RS", priceDelta: 0, stock: 10 },
-      ],
-    },
-    {
-      title: "Ivory Heirloom Crochet Pendant Set",
-      slug: "ivory-heirloom-crochet-pendant-set",
-      shortDescription: "Matching hand-crocheted medallion pendant necklace and pearl-center studs.",
-      description:
-        "Thoughtfully paired for intimate celebrations and understated gifting, this two-piece set pairs a lacy ivory crochet pendant with dainty matching pearl-center stud earrings.",
-      price: 1699,
-      originalPrice: 1999,
-      sku: "CBP-CRJ-003",
-      material: "Mercerized Cotton, Faux Pearl & Brass",
-      color: "Warm Ivory",
-      dimensions: "Chain 42 cm | Pendant 3.2 cm",
-      weight: "18 g",
-      careInstructions: "Store in airtight keepsake box away from humidity.",
-      specifications: JSON.stringify({
-        "Set Includes": "1 Pendant Necklace + 1 Pair Studs",
-        Craft: "Artisanal Crochet Lacework",
-        Packaging: "Signature Gift Box Included",
-      }),
-      stock: 4,
-      lowStockThreshold: 5,
-      isFeatured: false,
-      isBestSeller: true,
-      isNewArrival: false,
-      categorySlug: "crochet-items",
-      subcategorySlug: "crochet-jewellery",
-      image: "/images/products/crochet-pearl-set.jpg",
-      variants: [
-        { name: "Warm Ivory", colorName: "Warm Ivory", colorHex: "#FFFDF8", sku: "CBP-CRJ-003-IV", priceDelta: 0, stock: 4 },
-      ],
-    },
-    {
-      title: "Champagne Kundan Chandbali Earrings",
-      slug: "champagne-kundan-chandbali-earrings",
-      shortDescription: "Sculptural crescent chandbalis with champagne kundan stones and pearl drops.",
-      description:
-        "Inspired by heritage Indian silhouettes and refined for contemporary wardrobes, these champagne-gold plated crescent chandbalis shimmer with uncut-look stones, soft blush accents, and cascading pearls.",
-      price: 1499,
-      originalPrice: 1899,
-      sku: "CBP-ARJ-001",
-      material: "18k Champagne-Gold Plated Brass & Faux Pearls",
-      color: "Champagne Gold & Blush",
-      dimensions: "5.5 cm length × 3.4 cm width",
-      weight: "22 g (pair)",
-      careInstructions: "Wipe with a soft microfiber cloth after use. Keep away from moisture and sprays.",
-      specifications: JSON.stringify({
-        Plating: "Anti-Tarnish Champagne Gold Tone",
-        Stones: "Hand-Set Glass Kundan & Shell Pearls",
-        Closure: "Push-Back Post with Support",
-      }),
-      stock: 15,
-      lowStockThreshold: 5,
-      isFeatured: true,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "artificial-jewellery",
-      subcategorySlug: "earrings",
-      image: "/images/products/kundan-crescent-earrings.jpg",
-      variants: [
-        { name: "Champagne & Blush Pearl", colorName: "Champagne Gold", colorHex: "#D8B8EB", sku: "CBP-ARJ-001-CG", priceDelta: 0, stock: 15 },
-      ],
-    },
-    {
-      title: "Fluted Ivory Ceramic Vase",
-      slug: "fluted-ivory-ceramic-vase",
-      shortDescription: "Architectural matte-glazed stoneware vase for dried botanicals and fresh stems.",
-      description:
-        "Wheel-formed and finished in a velvety warm-ivory matte glaze, our Fluted Ceramic Vase adds sculptural rhythm to coffee tables, bookshelves, and bedside consoles.",
-      price: 1599,
-      originalPrice: 1899,
-      sku: "CBP-DEC-001",
-      material: "High-Fired Matte Stoneware Ceramic",
-      color: "Warm Ivory",
-      dimensions: "22 cm height × 11.5 cm diameter",
-      weight: "680 g",
-      careInstructions: "Watertight interior. Hand wash gently with mild soap and soft sponge.",
-      specifications: JSON.stringify({
-        Finish: "Satin-Matte Glaze",
-        Usage: "Fresh & Dried Floral Arrangements",
-        Protection: "Felt-Padded Base",
-      }),
-      stock: 11,
-      lowStockThreshold: 4,
-      isFeatured: true,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "home-decor",
-      subcategorySlug: "table-decor",
-      image: "/images/products/fluted-ceramic-vase.jpg",
-      variants: [
-        { name: "Matte Warm Ivory", colorName: "Warm Ivory", colorHex: "#FFFDF8", sku: "CBP-DEC-001-IV", priceDelta: 0, stock: 11 },
-      ],
-    },
-    {
-      title: "Hand-Carved Travertine Trinket Tray",
-      slug: "hand-carved-travertine-trinket-tray",
-      shortDescription: "Natural porous beige travertine oval vanity dish for jewellery and keepsakes.",
-      description:
-        "Cut from genuine natural travertine stone with organic veining and tactile matte finish. Ideal for resting everyday rings, earrings, watches, or sculptural candles on your dresser.",
-      price: 1199,
-      originalPrice: 1450,
-      sku: "CBP-DEC-002",
-      material: "100% Natural Travertine Marble",
-      color: "Soft Beige",
-      dimensions: "20 cm × 11 cm × 2 cm",
-      weight: "520 g",
-      careInstructions: "Wipe with a damp cloth. Avoid acidic cleaners to preserve natural stone pores.",
-      specifications: JSON.stringify({
-        Stone: "Natural Unsealed Honed Travertine",
-        Note: "Each piece carries unique natural veining",
-        Protection: "Non-slip cork dots underneath",
-      }),
-      stock: 9,
-      lowStockThreshold: 4,
-      isFeatured: false,
-      isBestSeller: true,
-      isNewArrival: false,
-      categorySlug: "home-decor",
-      subcategorySlug: "decorative-accessories",
-      image: "/images/products/travertine-trinket-tray.jpg",
-      variants: [
-        { name: "Natural Beige Stone", colorName: "Soft Beige", colorHex: "#F3E8FA", sku: "CBP-DEC-002-BG", priceDelta: 0, stock: 9 },
-      ],
-    },
-    {
-      title: "Rose & Oud Frosted Jar Soy Candle",
-      slug: "rose-oud-frosted-jar-soy-candle",
-      shortDescription: "Hand-poured 100% natural soy wax candle with Damascus rose, sandalwood & warm oud.",
-      description:
-        "Poured in small batches into a reusable frosted blush-beige glass vessel with a brushed brass lid. Clean-burning cotton wick delivers up to 42 hours of soft floral-woody ambiance.",
-      price: 899,
-      originalPrice: 1099,
-      sku: "CBP-CND-001",
-      material: "100% Natural Soy Wax & Essential Oil Blend",
-      color: "Muted Blush Frosted Glass",
-      dimensions: "180 g net wax | 8.5 cm height",
-      weight: "420 g gross",
-      careInstructions: "Trim wick to 5 mm before each lighting. Allow full melt pool on first burn.",
-      specifications: JSON.stringify({
-        "Burn Time": "Approx. 40–42 hours",
-        Notes: "Damascus Rose, Mysore Sandalwood, Warm Oud",
-        Wick: "Lead-Free Braided Cotton",
-      }),
-      stock: 22,
-      lowStockThreshold: 5,
-      isFeatured: true,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "candles",
-      subcategorySlug: "scented-candles",
-      image: "/images/products/rose-oud-jar-candle.jpg",
-      isDemo: true,
-      variants: [
-        { name: "180g Single Wick", colorName: "Blush Glass", colorHex: "#E7CFF2", sku: "CBP-CND-001-180", priceDelta: 0, stock: 16 },
-        { name: "Gift Wrapped Edition", colorName: "Blush + Ribbon Box", colorHex: "#D8B8EB", sku: "CBP-CND-001-GFT", priceDelta: 150, stock: 6 },
-      ],
-    },
     // Real Curated by Poosha Product Photography
     {
       title: "Lavender Enamel Floral Pearl Studs",
@@ -1055,6 +848,7 @@ async function main() {
       variants: [{ name: "Slate & Gold", colorName: "Smoky Slate", colorHex: "#8A65A3", sku: "CBP-ARJ-123-SL", priceDelta: 0, stock: 12 }],
     },
     ...batch3Products,
+    ...batch4Products,
   ] as SeedProductInput[];
 
   for (const p of productsData) {
@@ -1080,7 +874,7 @@ async function main() {
           shortDescription: p.shortDescription,
           description: p.description,
           price: p.price,
-          originalPrice: p.originalPrice,
+          originalPrice: null,
           sku: p.sku,
           material: p.material,
           color: p.color,
@@ -1114,7 +908,8 @@ async function main() {
           subcategoryId,
           shortDescription: p.shortDescription,
           description: p.description,
-          isDemo: p.isDemo ?? true,
+          originalPrice: null,
+          isDemo: p.isDemo ?? false,
           videoUrl: p.videoUrl ?? null,
         },
       });
