@@ -13,12 +13,21 @@ import {
   Settings,
   AlertTriangle,
   ImagePlus,
+  Database,
+  RefreshCw,
+  TrendingUp,
 } from "lucide-react";
 import { useStore } from "@/components/Providers";
 import { formatINR } from "@/lib/format";
 import { AdminProductsTab, type AdminProduct, type AdminCategory } from "./AdminProductsTab";
 import { AdminCategoriesTab } from "./AdminCategoriesTab";
 import { AdminOrdersTab, type AdminOrder } from "./AdminOrdersTab";
+import {
+  AdminCustomersTab,
+  type AdminCustomerRecord,
+  type AdminContactMessage,
+  type AdminSubscriber,
+} from "./AdminCustomersTab";
 import {
   AdminCouponsTab,
   AdminHomepageTab,
@@ -41,9 +50,17 @@ export function AdminDashboardClient() {
   const { showToast } = useStore();
   const [tab, setTab] = useState<TabId>("overview");
   const [loading, setLoading] = useState(true);
+  const [reviewFilter, setReviewFilter] = useState<"ALL" | "PENDING" | "PUBLISHED">("ALL");
 
   const [overview, setOverview] = useState<{
+    dbStatus?: {
+      engine: string;
+      provider: string;
+      latencyMs: number;
+      connected: boolean;
+    };
     kpis: Record<string, number>;
+    dailyTrends?: Array<{ date: string; label: string; orders: number; revenue: number }>;
     lowStockProducts: Array<{ id: string; title: string; sku: string; stock: number }>;
     bestSellingAnalytics: Array<{ productId: string; title: string; units: number; revenue: number }>;
     categoryPerformance: Array<{ id: string; name: string; productCount: number; revenue: number }>;
@@ -58,22 +75,9 @@ export function AdminDashboardClient() {
     _count?: { products: number };
   })[]>([]);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
-  const [customers, setCustomers] = useState<Array<{
-    id: string;
-    name: string;
-    email: string;
-    phone: string | null;
-    createdAt: string;
-    orders: Array<{ id: string; orderNumber: string; totalAmount: number; status: string }>;
-  }>>([]);
-  const [messages, setMessages] = useState<Array<{
-    id: string;
-    name: string;
-    email: string;
-    subject: string;
-    message: string;
-    createdAt: string;
-  }>>([]);
+  const [customers, setCustomers] = useState<AdminCustomerRecord[]>([]);
+  const [messages, setMessages] = useState<AdminContactMessage[]>([]);
+  const [subscribers, setSubscribers] = useState<AdminSubscriber[]>([]);
   const [coupons, setCoupons] = useState([]);
   const [reviews, setReviews] = useState<Array<{
     id: string;
@@ -129,6 +133,7 @@ export function AdminDashboardClient() {
       setOrders(or.orders || []);
       setCustomers(cu.customers || []);
       setMessages(cu.messages || []);
+      setSubscribers(cu.subscribers || []);
       setCoupons(cp.coupons || []);
       setReviews(rv.reviews || []);
       setHomepage({ sections: hp.sections || [], announcements: hp.announcements || [] });
@@ -161,22 +166,49 @@ export function AdminDashboardClient() {
     await loadAll();
   };
 
+  const quickRestockLow = async (id: string, currentStock: number, title: string) => {
+    const res = await fetch(`/api/products/${id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stock: currentStock + 10 }),
+    });
+    if (res.ok) {
+      showToast(`Restocked ${title} (+10 units)`);
+      await loadAll();
+    }
+  };
+
+  const filteredReviews = reviews.filter((r) => {
+    if (reviewFilter === "PENDING") return !r.isPublished;
+    if (reviewFilter === "PUBLISHED") return r.isPublished;
+    return true;
+  });
+
+  const maxTrendRevenue = Math.max(
+    1,
+    ...(overview?.dailyTrends || []).map((d) => d.revenue)
+  );
+  const maxCategoryRevenue = Math.max(
+    1,
+    ...(overview?.categoryPerformance || []).map((c) => c.revenue)
+  );
+
   const tabs: Array<{ id: TabId; label: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "overview", label: "Overview & Analytics", icon: LayoutDashboard },
-    { id: "products", label: "Products", icon: Package },
-    { id: "categories", label: "Categories", icon: FolderTree },
-    { id: "orders", label: "Orders", icon: ShoppingCart },
+    { id: "products", label: `Products (${products.length})`, icon: Package },
+    { id: "categories", label: `Categories (${categories.length})`, icon: FolderTree },
+    { id: "orders", label: `Orders (${orders.length})`, icon: ShoppingCart },
     { id: "customRequests", label: `Custom Crochet (${customRequests.length})`, icon: ImagePlus },
-    { id: "customers", label: "Customers", icon: Users },
-    { id: "coupons", label: "Coupons", icon: Ticket },
-    { id: "homepage", label: "Homepage", icon: Sparkles },
-    { id: "reviews", label: "Reviews", icon: MessageSquareQuote },
-    { id: "settings", label: "Settings & Legal", icon: Settings },
+    { id: "customers", label: `Customers & Inbox`, icon: Users },
+    { id: "coupons", label: `Coupons (${coupons.length})`, icon: Ticket },
+    { id: "homepage", label: "Homepage Banners", icon: Sparkles },
+    { id: "reviews", label: `Reviews (${reviews.length})`, icon: MessageSquareQuote },
+    { id: "settings", label: "Settings, Shipping & Legal", icon: Settings },
   ];
 
   return (
     <div className="bg-[#FFFDF8] min-h-screen py-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#F3E8FA] pb-6">
           <div>
             <p className="text-[11px] uppercase tracking-[0.26em] text-[#8A65A3]">
@@ -184,13 +216,29 @@ export function AdminDashboardClient() {
             </p>
             <h1 className="font-serif text-4xl text-[#5E2B7A]">Admin Studio</h1>
           </div>
-          <p className="text-xs text-[#6F4B86]">
-            Connected to live storefront database — all changes reflect immediately.
-          </p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {overview?.dbStatus && (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E7CFF2] text-xs text-[#5E2B7A]">
+                <Database className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="font-semibold">{overview.dbStatus.engine}</span>
+                <span className="text-[#8A65A3]">({overview.dbStatus.latencyMs} ms)</span>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={loadAll}
+              disabled={loading}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D8B8EB] bg-white text-xs font-medium text-[#5E2B7A] hover:bg-[#F3E8FA]"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />
+              Refresh
+            </button>
+          </div>
         </div>
 
         {/* Admin Tab Bar */}
-        <div className="flex gap-2 overflow-x-auto pb-2">
+        <div className="flex gap-2 overflow-x-auto pb-2 no-scrollbar">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -214,14 +262,64 @@ export function AdminDashboardClient() {
           <>
             {tab === "overview" && overview && (
               <div className="space-y-8">
+                {/* Actionable Attention Strip */}
+                {(overview.kpis.pendingOrders > 0 ||
+                  overview.kpis.pendingCustomRequests > 0 ||
+                  overview.kpis.unreadMessages > 0 ||
+                  overview.kpis.pendingReviews > 0 ||
+                  overview.kpis.outOfStockCount > 0) && (
+                  <div className="flex flex-wrap gap-2.5">
+                    {overview.kpis.pendingOrders > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setTab("orders")}
+                        className="px-3.5 py-2 rounded-lg bg-[#F3E8FA] text-[#5E2B7A] text-xs font-medium hover:bg-[#E7CFF2]"
+                      >
+                        {overview.kpis.pendingOrders} Pending Order(s) to Process →
+                      </button>
+                    )}
+                    {overview.kpis.pendingCustomRequests > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setTab("customRequests")}
+                        className="px-3.5 py-2 rounded-lg bg-[#F3E8FA] text-[#5E2B7A] text-xs font-medium hover:bg-[#E7CFF2]"
+                      >
+                        {overview.kpis.pendingCustomRequests} Custom Crochet Request(s) →
+                      </button>
+                    )}
+                    {overview.kpis.unreadMessages > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setTab("customers")}
+                        className="px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 text-xs font-medium"
+                      >
+                        {overview.kpis.unreadMessages} Unread Contact Inquiry →
+                      </button>
+                    )}
+                    {overview.kpis.pendingReviews > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReviewFilter("PENDING");
+                          setTab("reviews");
+                        }}
+                        className="px-3.5 py-2 rounded-lg bg-[#F3E8FA] text-[#5E2B7A] text-xs font-medium"
+                      >
+                        {overview.kpis.pendingReviews} Review(s) Awaiting Approval →
+                      </button>
+                    )}
+                  </div>
+                )}
+
+                {/* Primary Business KPIs */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                   {[
                     { label: "Total Sales", value: formatINR(overview.kpis.totalSales || 0) },
                     { label: "Realized Revenue", value: formatINR(overview.kpis.realizedRevenue || 0) },
-                    { label: "Total Orders", value: overview.kpis.totalOrders || 0 },
-                    { label: "Pending Orders", value: overview.kpis.pendingOrders || 0 },
-                    { label: "Completed Orders", value: overview.kpis.completedOrders || 0 },
+                    { label: "Avg. Order Value", value: formatINR(overview.kpis.aov || 0) },
+                    { label: "Total / Pending Orders", value: `${overview.kpis.totalOrders || 0} / ${overview.kpis.pendingOrders || 0}` },
                     { label: "Active Products", value: overview.kpis.totalProducts || 0 },
+                    { label: "Out / Low Stock", value: `${overview.kpis.outOfStockCount || 0} / ${overview.kpis.lowStockCount || 0}` },
                     { label: "Registered Customers", value: overview.kpis.totalCustomers || 0 },
                     { label: "Newsletter Subscribers", value: overview.kpis.newsletterCount || 0 },
                   ].map((kpi) => (
@@ -235,8 +333,48 @@ export function AdminDashboardClient() {
                   ))}
                 </div>
 
+                {/* 14-Day Order & Revenue Trend Chart */}
+                {overview.dailyTrends && (
+                  <div className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-[#5E2B7A]">
+                        <TrendingUp className="w-4 h-4 text-[#9E58B8]" />
+                        <h2 className="font-serif text-2xl">14-Day Sales &amp; Order Trend</h2>
+                      </div>
+                      <span className="text-xs text-[#8A65A3]">Daily Gross Revenue (INR)</span>
+                    </div>
+                    <div
+                      className="grid gap-1.5 sm:gap-2 items-end h-36 pt-4"
+                      style={{ gridTemplateColumns: "repeat(14, minmax(0, 1fr))" }}
+                    >
+                      {overview.dailyTrends.map((day) => {
+                        const pct = Math.max(6, Math.round((day.revenue / maxTrendRevenue) * 100));
+                        return (
+                          <div
+                            key={day.date}
+                            className="flex flex-col items-center justify-end h-full group"
+                            title={`${day.label}: ${day.orders} order(s), ${formatINR(day.revenue)}`}
+                          >
+                            <div
+                              style={{ height: `${day.revenue === 0 ? 6 : pct}%` }}
+                              className={`w-full rounded-t transition-colors ${
+                                day.revenue > 0
+                                  ? "bg-[#5E2B7A] group-hover:bg-[#9E58B8]"
+                                  : "bg-[#F3E8FA]"
+                              }`}
+                            />
+                            <span className="text-[9px] text-[#8A65A3] mt-1.5 truncate max-w-full">
+                              {day.label.split(" ")[0]}
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  {/* Low Stock Alert */}
+                  {/* Low Stock Alert with Quick Restock */}
                   <div className="lg:col-span-5 bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4">
                     <div className="flex items-center gap-2 text-[#5E2B7A]">
                       <AlertTriangle className="w-4 h-4 text-amber-700" />
@@ -249,15 +387,24 @@ export function AdminDashboardClient() {
                         {overview.lowStockProducts.map((p) => (
                           <div
                             key={p.id}
-                            className="flex items-center justify-between py-2 border-b border-[#F3E8FA] last:border-b-0"
+                            className="flex items-center justify-between gap-2 py-2 border-b border-[#F3E8FA] last:border-b-0"
                           >
-                            <div>
-                              <p className="font-medium text-[#5E2B7A]">{p.title}</p>
+                            <div className="min-w-0">
+                              <p className="font-medium text-[#5E2B7A] truncate">{p.title}</p>
                               <p className="text-xs text-[#8A65A3]">{p.sku}</p>
                             </div>
-                            <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
-                              {p.stock} left
-                            </span>
+                            <div className="flex items-center gap-2 shrink-0">
+                              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">
+                                {p.stock} left
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => quickRestockLow(p.id, p.stock, p.title)}
+                                className="px-2 py-0.5 rounded border border-[#D8B8EB] text-[11px] font-medium text-[#5E2B7A] hover:bg-[#F3E8FA]"
+                              >
+                                +10
+                              </button>
+                            </div>
                           </div>
                         ))}
                       </div>
@@ -267,23 +414,32 @@ export function AdminDashboardClient() {
                   {/* Category Performance & Best Sellers Analytics */}
                   <div className="lg:col-span-7 bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-5">
                     <h2 className="font-serif text-2xl text-[#5E2B7A]">
-                      Category & Sales Analytics
+                      Category &amp; Sales Analytics
                     </h2>
-                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                      {overview.categoryPerformance.map((cat) => (
-                        <div
-                          key={cat.id}
-                          className="p-3.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] space-y-1"
-                        >
-                          <p className="text-xs font-medium text-[#5E2B7A] truncate">{cat.name}</p>
-                          <p className="font-serif text-xl text-[#5E2B7A]">
-                            {formatINR(cat.revenue)}
-                          </p>
-                          <p className="text-[11px] text-[#8A65A3]">
-                            {cat.productCount} products
-                          </p>
-                        </div>
-                      ))}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {overview.categoryPerformance.map((cat) => {
+                        const share = Math.round((cat.revenue / maxCategoryRevenue) * 100);
+                        return (
+                          <div
+                            key={cat.id}
+                            className="p-3.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] space-y-1.5"
+                          >
+                            <div className="flex items-center justify-between">
+                              <p className="text-xs font-medium text-[#5E2B7A] truncate">{cat.name}</p>
+                              <p className="text-[11px] text-[#8A65A3]">{cat.productCount} products</p>
+                            </div>
+                            <p className="font-serif text-xl text-[#5E2B7A]">
+                              {formatINR(cat.revenue)}
+                            </p>
+                            <div className="h-1.5 rounded-full bg-[#F3E8FA] overflow-hidden">
+                              <div
+                                style={{ width: `${cat.revenue > 0 ? Math.max(8, share) : 0}%` }}
+                                className="h-full bg-[#5E2B7A] rounded-full"
+                              />
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
 
                     <div className="pt-2 border-t border-[#F3E8FA]">
@@ -297,10 +453,7 @@ export function AdminDashboardClient() {
                       ) : (
                         <div className="space-y-2 text-sm">
                           {overview.bestSellingAnalytics.map((item) => (
-                            <div
-                              key={item.productId}
-                              className="flex items-center justify-between"
-                            >
+                            <div key={item.productId} className="flex items-center justify-between">
                               <span>{item.title}</span>
                               <span className="font-medium">
                                 {item.units} sold · {formatINR(item.revenue)}
@@ -327,7 +480,14 @@ export function AdminDashboardClient() {
               <AdminCategoriesTab categories={categories} onReload={loadAll} />
             )}
 
-            {tab === "orders" && <AdminOrdersTab orders={orders} onReload={loadAll} />}
+            {tab === "orders" && (
+              <AdminOrdersTab
+                orders={orders}
+                onReload={loadAll}
+                gstNumber={String(settings?.gstNumber || "")}
+                businessAddress={String(settings?.businessAddress || "")}
+              />
+            )}
 
             {tab === "customRequests" && (
               <div className="space-y-4">
@@ -434,60 +594,12 @@ export function AdminDashboardClient() {
             )}
 
             {tab === "customers" && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-7 bg-white rounded-xl border border-[#F3E8FA] overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-[#FFFDF8] border-b border-[#F3E8FA] text-xs uppercase text-[#8A65A3]">
-                      <tr>
-                        <th className="px-4 py-3">Customer</th>
-                        <th className="px-4 py-3">Orders</th>
-                        <th className="px-4 py-3">Total Spent</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-[#F3E8FA]">
-                      {customers.map((c) => {
-                        const total = c.orders.reduce((s, o) => s + o.totalAmount, 0);
-                        return (
-                          <tr key={c.id}>
-                            <td className="px-4 py-3">
-                              <p className="font-medium text-[#5E2B7A]">{c.name}</p>
-                              <p className="text-xs text-[#8A65A3]">
-                                {c.email} {c.phone ? `· ${c.phone}` : ""}
-                              </p>
-                            </td>
-                            <td className="px-4 py-3 text-xs">{c.orders.length} order(s)</td>
-                            <td className="px-4 py-3 font-medium">{formatINR(total)}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div className="lg:col-span-5 bg-white rounded-xl border border-[#F3E8FA] p-5 space-y-4">
-                  <h2 className="font-serif text-2xl text-[#5E2B7A]">
-                    Contact Inquiries ({messages.length})
-                  </h2>
-                  {messages.length === 0 ? (
-                    <p className="text-sm text-[#6F4B86]">No messages yet.</p>
-                  ) : (
-                    <div className="space-y-3 max-h-96 overflow-y-auto">
-                      {messages.map((m) => (
-                        <div
-                          key={m.id}
-                          className="p-3.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] text-xs space-y-1"
-                        >
-                          <p className="font-semibold text-[#5E2B7A]">{m.subject}</p>
-                          <p className="text-[#8A65A3]">
-                            {m.name} ({m.email})
-                          </p>
-                          <p className="text-[#6F4B86] pt-1">{m.message}</p>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
+              <AdminCustomersTab
+                customers={customers}
+                messages={messages}
+                subscribers={subscribers}
+                onReload={loadAll}
+              />
             )}
 
             {tab === "coupons" && <AdminCouponsTab coupons={coupons} onReload={loadAll} />}
@@ -502,16 +614,34 @@ export function AdminDashboardClient() {
 
             {tab === "reviews" && (
               <div className="bg-white rounded-xl border border-[#F3E8FA] p-6 space-y-4">
-                <h2 className="font-serif text-2xl text-[#5E2B7A]">
-                  Customer Review Moderation ({reviews.length})
-                </h2>
-                {reviews.length === 0 ? (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h2 className="font-serif text-2xl text-[#5E2B7A]">
+                    Customer Review Moderation ({filteredReviews.length})
+                  </h2>
+                  <div className="flex gap-2">
+                    {(["ALL", "PENDING", "PUBLISHED"] as const).map((f) => (
+                      <button
+                        key={f}
+                        type="button"
+                        onClick={() => setReviewFilter(f)}
+                        className={`px-3 py-1 rounded-full text-xs font-medium ${
+                          reviewFilter === f
+                            ? "bg-[#5E2B7A] text-white"
+                            : "bg-[#F3E8FA] text-[#5E2B7A]"
+                        }`}
+                      >
+                        {f === "ALL" ? "All" : f === "PENDING" ? "Pending" : "Published"}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {filteredReviews.length === 0 ? (
                   <p className="text-sm text-[#6F4B86]">
-                    No customer reviews submitted yet. Reviews submitted on product pages appear here for approval.
+                    No customer reviews in this filter. Reviews submitted on product pages appear here for approval.
                   </p>
                 ) : (
                   <div className="space-y-3">
-                    {reviews.map((rev) => (
+                    {filteredReviews.map((rev) => (
                       <div
                         key={rev.id}
                         className="p-4 rounded-xl border border-[#F3E8FA] flex flex-col sm:flex-row sm:items-center justify-between gap-4"

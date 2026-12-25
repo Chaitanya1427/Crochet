@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Pencil, Trash2, Upload, X } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, X, Download } from "lucide-react";
 import { useStore } from "@/components/Providers";
 import { formatINR } from "@/lib/format";
+import { downloadCsv } from "@/lib/csv";
 
 export interface AdminCategory {
   id: string;
@@ -98,6 +99,8 @@ export function AdminProductsTab({
   const [uploading, setUploading] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [searchTerm, setSearchTerm] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("ALL");
+  const [stockFilter, setStockFilter] = useState("ALL");
 
   const openNew = () => {
     setForm({
@@ -236,32 +239,106 @@ export function AdminProductsTab({
     }
   };
 
+  const handleQuickRestock = async (p: AdminProduct, delta: number) => {
+    const nextStock = Math.max(0, p.stock + delta);
+    const res = await fetch(`/api/products/${p.id}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ stock: nextStock }),
+    });
+    if (res.ok) {
+      showToast(`Stock updated to ${nextStock} for ${p.title}`);
+      await onReload();
+    } else {
+      showToast("Failed to update stock", "error");
+    }
+  };
+
   const selectedCatObj = categories.find((c) => c.id === form.categoryId);
-  const filtered = products.filter(
-    (p) =>
-      p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.sku.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.category.name.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  const filtered = products.filter((p) => {
+    if (categoryFilter !== "ALL" && p.categoryId !== categoryFilter) return false;
+    if (stockFilter === "OUT" && p.stock > 0) return false;
+    if (stockFilter === "LOW" && p.stock > p.lowStockThreshold) return false;
+    if (stockFilter === "IN" && p.stock <= 0) return false;
+    if (!searchTerm.trim()) return true;
+    const q = searchTerm.toLowerCase();
+    return (
+      p.title.toLowerCase().includes(q) ||
+      p.sku.toLowerCase().includes(q) ||
+      p.category.name.toLowerCase().includes(q)
+    );
+  });
+
+  const exportCatalogCsv = () => {
+    downloadCsv(
+      `curatedbypoosha-products-${new Date().toISOString().slice(0, 10)}.csv`,
+      ["SKU", "Title", "Category", "Subcategory", "Price INR", "Original Price", "Stock", "Active"],
+      filtered.map((p) => [
+        p.sku,
+        p.title,
+        p.category.name,
+        p.subcategory?.name || "",
+        p.price,
+        p.originalPrice || "",
+        p.stock,
+        p.isActive ? "Yes" : "Hidden",
+      ])
+    );
+    showToast("Catalog exported to CSV");
+  };
 
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          placeholder="Search products by name, SKU, or category..."
-          className="w-full sm:w-80 px-4 py-2.5 rounded-md border border-[#D8B8EB] bg-white text-sm"
-        />
-        <button
-          type="button"
-          onClick={openNew}
-          className="px-5 py-2.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2"
-        >
-          <Plus className="w-4 h-4" />
-          Add New Product
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 flex-1">
+          <input
+            type="text"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            placeholder="Search products by name, SKU, or category..."
+            className="w-full sm:w-64 px-3.5 py-2 rounded-md border border-[#D8B8EB] bg-white text-sm"
+          />
+          <select
+            value={categoryFilter}
+            onChange={(e) => setCategoryFilter(e.target.value)}
+            className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-xs text-[#5E2B7A]"
+          >
+            <option value="ALL">All Categories ({products.length})</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+          <select
+            value={stockFilter}
+            onChange={(e) => setStockFilter(e.target.value)}
+            className="px-3 py-2 rounded-md border border-[#D8B8EB] bg-white text-xs text-[#5E2B7A]"
+          >
+            <option value="ALL">All Stock Levels</option>
+            <option value="IN">In Stock</option>
+            <option value="LOW">Low Stock Alert</option>
+            <option value="OUT">Out of Stock</option>
+          </select>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={exportCatalogCsv}
+            className="px-4 py-2.5 rounded-md border border-[#D8B8EB] bg-white text-xs font-medium text-[#5E2B7A] hover:bg-[#F3E8FA] inline-flex items-center gap-1.5"
+          >
+            <Download className="w-3.5 h-3.5" />
+            Export CSV
+          </button>
+          <button
+            type="button"
+            onClick={openNew}
+            className="px-5 py-2.5 rounded-md bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold inline-flex items-center gap-2"
+          >
+            <Plus className="w-4 h-4" />
+            Add New Product
+          </button>
+        </div>
       </div>
 
       <div className="bg-white rounded-xl border border-[#F3E8FA] overflow-x-auto">
@@ -304,16 +381,28 @@ export function AdminProductsTab({
                     </span>
                   )}
                 </td>
-                <td className="px-4 py-3">
-                  <span
-                    className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      p.stock <= p.lowStockThreshold
-                        ? "bg-amber-100 text-amber-900"
-                        : "bg-emerald-50 text-emerald-800"
-                    }`}
-                  >
-                    {p.stock}
-                  </span>
+                <td className="px-4 py-3 whitespace-nowrap">
+                  <div className="inline-flex items-center gap-1.5">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        p.stock <= 0
+                          ? "bg-red-100 text-red-800"
+                          : p.stock <= p.lowStockThreshold
+                          ? "bg-amber-100 text-amber-900"
+                          : "bg-emerald-50 text-emerald-800"
+                      }`}
+                    >
+                      {p.stock}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleQuickRestock(p, 5)}
+                      className="px-1.5 py-0.5 rounded border border-[#E7CFF2] text-[10px] text-[#5E2B7A] hover:bg-[#F3E8FA]"
+                      title="Quick add 5 units"
+                    >
+                      +5
+                    </button>
+                  </div>
                 </td>
                 <td className="px-4 py-3 text-[11px] space-x-1">
                   {!p.isActive && (

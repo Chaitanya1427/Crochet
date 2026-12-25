@@ -11,6 +11,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:use-postgres": "node scripts/switch-db.js postgres",
+    "db:use-neon": "node scripts/switch-db.js neon",
+    "db:neon": "node scripts/setup-neon.mjs",
     "db:use-sqlite": "node scripts/switch-db.js sqlite",
     "test:e2e": "tsx scripts/verify-app.ts"
   },

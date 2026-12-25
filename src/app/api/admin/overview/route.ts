@@ -6,12 +6,20 @@ export async function GET() {
   try {
     await requireAdmin();
 
+    const pingStart = Date.now();
+    await prisma.$queryRawUnsafe("SELECT 1");
+    const latencyMs = Date.now() - pingStart;
+    const dbUrl = process.env.DATABASE_URL || "";
+    const isNeon = dbUrl.includes("neon.tech");
+    const isPostgres = dbUrl.startsWith("postgres://") || dbUrl.startsWith("postgresql://");
+
     const [
       totalOrders,
       pendingOrders,
       completedOrders,
       totalCustomers,
       totalProducts,
+      outOfStockCount,
       lowStockProducts,
       paidOrders,
       recentOrders,
@@ -19,12 +27,15 @@ export async function GET() {
       orderItems,
       newsletterCount,
       contactMessages,
+      pendingCustomRequests,
+      pendingReviews,
     ] = await Promise.all([
       prisma.order.count(),
       prisma.order.count({ where: { status: { in: ["PENDING", "CONFIRMED", "PROCESSING"] } } }),
       prisma.order.count({ where: { status: "DELIVERED" } }),
       prisma.user.count({ where: { role: "CUSTOMER" } }),
       prisma.product.count({ where: { isActive: true } }),
+      prisma.product.count({ where: { isActive: true, stock: { lte: 0 } } }),
       prisma.product.findMany({
         where: { isActive: true, stock: { lte: 5 } },
         orderBy: { stock: "asc" },
@@ -51,12 +62,34 @@ export async function GET() {
       }),
       prisma.newsletterSubscriber.count({ where: { isActive: true } }),
       prisma.contactMessage.count({ where: { status: "NEW" } }),
+      prisma.customCrochetRequest.count({ where: { status: { in: ["NEW", "REVIEWED"] } } }),
+      prisma.review.count({ where: { isPublished: false } }),
     ]);
 
     const totalSales = paidOrders.reduce((sum, o) => sum + o.totalAmount, 0);
     const realizedRevenue = paidOrders
       .filter((o) => o.paymentStatus === "PAID")
       .reduce((sum, o) => sum + o.totalAmount, 0);
+    const aov = paidOrders.length > 0 ? Math.round(totalSales / paidOrders.length) : 0;
+
+    // 14-day daily sales & order trend
+    const dailyMap = new Map<string, { label: string; orders: number; revenue: number }>();
+    const now = new Date();
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now);
+      d.setDate(now.getDate() - i);
+      const key = d.toISOString().slice(0, 10);
+      const label = d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      dailyMap.set(key, { label, orders: 0, revenue: 0 });
+    }
+    for (const o of paidOrders) {
+      const key = new Date(o.createdAt).toISOString().slice(0, 10);
+      const bucket = dailyMap.get(key);
+      if (bucket) {
+        bucket.orders += 1;
+        bucket.revenue += o.totalAmount;
+      }
+    }
 
     // Top-selling products
     const productSalesMap = new Map<string, { title: string; units: number; revenue: number }>();
@@ -89,18 +122,29 @@ export async function GET() {
     }));
 
     return NextResponse.json({
+      dbStatus: {
+        engine: isNeon ? "Neon PostgreSQL" : isPostgres ? "PostgreSQL" : "Local SQLite",
+        provider: isPostgres ? "postgresql" : "sqlite",
+        latencyMs,
+        connected: true,
+      },
       kpis: {
         totalSales,
         realizedRevenue,
+        aov,
         totalOrders,
         totalCustomers,
         totalProducts,
         pendingOrders,
         completedOrders,
         lowStockCount: lowStockProducts.length,
+        outOfStockCount,
         newsletterCount,
         unreadMessages: contactMessages,
+        pendingCustomRequests,
+        pendingReviews,
       },
+      dailyTrends: Array.from(dailyMap.entries()).map(([date, v]) => ({ date, ...v })),
       lowStockProducts,
       recentOrders,
       bestSellingAnalytics,

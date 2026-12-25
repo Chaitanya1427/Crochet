@@ -432,10 +432,21 @@ export function AdminSettingsTab({
   onReload: () => Promise<void>;
 }) {
   const { showToast } = useStore();
+  const parsedFaqs = (() => {
+    try {
+      const list = JSON.parse(String(initialSettings.faqJson || "[]"));
+      return Array.isArray(list) ? (list as Array<{ q: string; a: string }>) : [];
+    } catch {
+      return [];
+    }
+  })();
+
+  const [faqs, setFaqs] = useState<Array<{ q: string; a: string }>>(parsedFaqs);
   const [form, setForm] = useState({
     businessName: String(initialSettings.businessName || "CuratedByPoosha"),
     businessEmail: String(initialSettings.businessEmail || ""),
     supportPhone: String(initialSettings.supportPhone || ""),
+    whatsappNumber: String(initialSettings.whatsappNumber || ""),
     businessAddress: String(initialSettings.businessAddress || ""),
     gstNumber: String(initialSettings.gstNumber || ""),
     shippingFlatRate: Number(initialSettings.shippingFlatRate ?? 99),
@@ -443,6 +454,8 @@ export function AdminSettingsTab({
     codEnabled: Boolean(initialSettings.codEnabled ?? true),
     codFee: Number(initialSettings.codFee ?? 49),
     instagramUrl: String(initialSettings.instagramUrl || ""),
+    pinterestUrl: String(initialSettings.pinterestUrl || ""),
+    facebookUrl: String(initialSettings.facebookUrl || ""),
     privacyPolicy: String(initialSettings.privacyPolicy || ""),
     termsConditions: String(initialSettings.termsConditions || ""),
     shippingPolicy: String(initialSettings.shippingPolicy || ""),
@@ -454,10 +467,10 @@ export function AdminSettingsTab({
     const res = await fetch("/api/admin/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
+      body: JSON.stringify({ ...form, faqJson: faqs }),
     });
     if (res.ok) {
-      showToast("Store settings & policies saved");
+      showToast("Store settings, FAQs & policies saved");
       await onReload();
     } else {
       showToast("Could not save settings", "error");
@@ -598,6 +611,98 @@ export function AdminSettingsTab({
             onChange={(e) => setForm({ ...form, returnPolicy: e.target.value })}
             className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
           />
+        </div>
+      </div>
+
+      {/* Social Media & WhatsApp */}
+      <div className="pt-4 border-t border-[#F3E8FA] space-y-3">
+        <h4 className="font-serif text-xl text-[#5E2B7A]">Social Profiles & WhatsApp Concierge</h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label className="block text-xs text-[#6F4B86] mb-1">WhatsApp Number</label>
+            <input
+              type="text"
+              value={form.whatsappNumber}
+              onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
+              className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#6F4B86] mb-1">Instagram URL</label>
+            <input
+              type="url"
+              value={form.instagramUrl}
+              onChange={(e) => setForm({ ...form, instagramUrl: e.target.value })}
+              className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#6F4B86] mb-1">Pinterest URL</label>
+            <input
+              type="url"
+              value={form.pinterestUrl}
+              onChange={(e) => setForm({ ...form, pinterestUrl: e.target.value })}
+              className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-[#6F4B86] mb-1">Facebook URL</label>
+            <input
+              type="url"
+              value={form.facebookUrl}
+              onChange={(e) => setForm({ ...form, facebookUrl: e.target.value })}
+              className="w-full px-3 py-2 rounded-md border border-[#D8B8EB] bg-[#FFFDF8] text-xs"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Live FAQ Builder */}
+      <div className="pt-4 border-t border-[#F3E8FA] space-y-3">
+        <div className="flex items-center justify-between">
+          <h4 className="font-serif text-xl text-[#5E2B7A]">Storefront FAQ Items ({faqs.length})</h4>
+          <button
+            type="button"
+            onClick={() => setFaqs((prev) => [...prev, { q: "", a: "" }])}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-[#D8B8EB] text-xs font-medium text-[#5E2B7A] hover:bg-[#F3E8FA]"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            Add FAQ
+          </button>
+        </div>
+        <div className="space-y-3">
+          {faqs.map((faq, idx) => (
+            <div key={idx} className="p-3.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA] space-y-2">
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={faq.q}
+                  onChange={(e) =>
+                    setFaqs((prev) => prev.map((it, i) => (i === idx ? { ...it, q: e.target.value } : it)))
+                  }
+                  placeholder="Question"
+                  className="flex-1 px-3 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs font-medium"
+                />
+                <button
+                  type="button"
+                  onClick={() => setFaqs((prev) => prev.filter((_, i) => i !== idx))}
+                  className="p-1.5 text-red-700 hover:bg-red-50 rounded"
+                  aria-label="Delete FAQ"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <textarea
+                rows={2}
+                value={faq.a}
+                onChange={(e) =>
+                  setFaqs((prev) => prev.map((it, i) => (i === idx ? { ...it, a: e.target.value } : it)))
+                }
+                placeholder="Answer"
+                className="w-full px-3 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs"
+              />
+            </div>
+          ))}
         </div>
       </div>
 
