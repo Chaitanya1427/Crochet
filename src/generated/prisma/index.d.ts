@@ -10479,6 +10479,7 @@ export namespace Prisma {
     name: string | null
     colorName: string | null
     colorHex: string | null
+    imageUrl: string | null
     sku: string | null
     priceDelta: number | null
     stock: number | null
@@ -10491,6 +10492,7 @@ export namespace Prisma {
     name: string | null
     colorName: string | null
     colorHex: string | null
+    imageUrl: string | null
     sku: string | null
     priceDelta: number | null
     stock: number | null
@@ -10503,6 +10505,7 @@ export namespace Prisma {
     name: number
     colorName: number
     colorHex: number
+    imageUrl: number
     sku: number
     priceDelta: number
     stock: number
@@ -10527,6 +10530,7 @@ export namespace Prisma {
     name?: true
     colorName?: true
     colorHex?: true
+    imageUrl?: true
     sku?: true
     priceDelta?: true
     stock?: true
@@ -10539,6 +10543,7 @@ export namespace Prisma {
     name?: true
     colorName?: true
     colorHex?: true
+    imageUrl?: true
     sku?: true
     priceDelta?: true
     stock?: true
@@ -10551,6 +10556,7 @@ export namespace Prisma {
     name?: true
     colorName?: true
     colorHex?: true
+    imageUrl?: true
     sku?: true
     priceDelta?: true
     stock?: true
@@ -10650,6 +10656,7 @@ export namespace Prisma {
     name: string
     colorName: string | null
     colorHex: string | null
+    imageUrl: string | null
     sku: string
     priceDelta: number
     stock: number
@@ -10681,6 +10688,7 @@ export namespace Prisma {
     name?: boolean
     colorName?: boolean
     colorHex?: boolean
+    imageUrl?: boolean
     sku?: boolean
     priceDelta?: boolean
     stock?: boolean
@@ -10697,6 +10705,7 @@ export namespace Prisma {
     name?: boolean
     colorName?: boolean
     colorHex?: boolean
+    imageUrl?: boolean
     sku?: boolean
     priceDelta?: boolean
     stock?: boolean
@@ -10710,6 +10719,7 @@ export namespace Prisma {
     name?: boolean
     colorName?: boolean
     colorHex?: boolean
+    imageUrl?: boolean
     sku?: boolean
     priceDelta?: boolean
     stock?: boolean
@@ -10723,13 +10733,14 @@ export namespace Prisma {
     name?: boolean
     colorName?: boolean
     colorHex?: boolean
+    imageUrl?: boolean
     sku?: boolean
     priceDelta?: boolean
     stock?: boolean
     isActive?: boolean
   }
 
-  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "colorName" | "colorHex" | "sku" | "priceDelta" | "stock" | "isActive", ExtArgs["result"]["productVariant"]>
+  export type ProductVariantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "productId" | "name" | "colorName" | "colorHex" | "imageUrl" | "sku" | "priceDelta" | "stock" | "isActive", ExtArgs["result"]["productVariant"]>
   export type ProductVariantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     product?: boolean | ProductDefaultArgs<ExtArgs>
     cartItems?: boolean | ProductVariant$cartItemsArgs<ExtArgs>
@@ -10756,6 +10767,7 @@ export namespace Prisma {
       name: string
       colorName: string | null
       colorHex: string | null
+      imageUrl: string | null
       sku: string
       priceDelta: number
       stock: number
@@ -11191,6 +11203,7 @@ export namespace Prisma {
     readonly name: FieldRef<"ProductVariant", 'String'>
     readonly colorName: FieldRef<"ProductVariant", 'String'>
     readonly colorHex: FieldRef<"ProductVariant", 'String'>
+    readonly imageUrl: FieldRef<"ProductVariant", 'String'>
     readonly sku: FieldRef<"ProductVariant", 'String'>
     readonly priceDelta: FieldRef<"ProductVariant", 'Int'>
     readonly stock: FieldRef<"ProductVariant", 'Int'>
@@ -27855,6 +27868,7 @@ export namespace Prisma {
     name: 'name',
     colorName: 'colorName',
     colorHex: 'colorHex',
+    imageUrl: 'imageUrl',
     sku: 'sku',
     priceDelta: 'priceDelta',
     stock: 'stock',
@@ -28776,6 +28790,7 @@ export namespace Prisma {
     name?: StringFilter<"ProductVariant"> | string
     colorName?: StringNullableFilter<"ProductVariant"> | string | null
     colorHex?: StringNullableFilter<"ProductVariant"> | string | null
+    imageUrl?: StringNullableFilter<"ProductVariant"> | string | null
     sku?: StringFilter<"ProductVariant"> | string
     priceDelta?: IntFilter<"ProductVariant"> | number
     stock?: IntFilter<"ProductVariant"> | number
@@ -28791,6 +28806,7 @@ export namespace Prisma {
     name?: SortOrder
     colorName?: SortOrderInput | SortOrder
     colorHex?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
     sku?: SortOrder
     priceDelta?: SortOrder
     stock?: SortOrder
@@ -28809,6 +28825,7 @@ export namespace Prisma {
     name?: StringFilter<"ProductVariant"> | string
     colorName?: StringNullableFilter<"ProductVariant"> | string | null
     colorHex?: StringNullableFilter<"ProductVariant"> | string | null
+    imageUrl?: StringNullableFilter<"ProductVariant"> | string | null
     sku?: StringFilter<"ProductVariant"> | string
     priceDelta?: IntFilter<"ProductVariant"> | number
     stock?: IntFilter<"ProductVariant"> | number
@@ -28824,6 +28841,7 @@ export namespace Prisma {
     name?: SortOrder
     colorName?: SortOrderInput | SortOrder
     colorHex?: SortOrderInput | SortOrder
+    imageUrl?: SortOrderInput | SortOrder
     sku?: SortOrder
     priceDelta?: SortOrder
     stock?: SortOrder
@@ -28844,6 +28862,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"ProductVariant"> | string
     colorName?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
     colorHex?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
+    imageUrl?: StringNullableWithAggregatesFilter<"ProductVariant"> | string | null
     sku?: StringWithAggregatesFilter<"ProductVariant"> | string
     priceDelta?: IntWithAggregatesFilter<"ProductVariant"> | number
     stock?: IntWithAggregatesFilter<"ProductVariant"> | number
@@ -30792,6 +30811,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -30807,6 +30827,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -30820,6 +30841,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -30835,6 +30857,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -30849,6 +30872,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -30860,6 +30884,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -30872,6 +30897,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -32909,6 +32935,7 @@ export namespace Prisma {
     name?: SortOrder
     colorName?: SortOrder
     colorHex?: SortOrder
+    imageUrl?: SortOrder
     sku?: SortOrder
     priceDelta?: SortOrder
     stock?: SortOrder
@@ -32926,6 +32953,7 @@ export namespace Prisma {
     name?: SortOrder
     colorName?: SortOrder
     colorHex?: SortOrder
+    imageUrl?: SortOrder
     sku?: SortOrder
     priceDelta?: SortOrder
     stock?: SortOrder
@@ -32938,6 +32966,7 @@ export namespace Prisma {
     name?: SortOrder
     colorName?: SortOrder
     colorHex?: SortOrder
+    imageUrl?: SortOrder
     sku?: SortOrder
     priceDelta?: SortOrder
     stock?: SortOrder
@@ -35870,6 +35899,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -35883,6 +35913,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -36144,6 +36175,7 @@ export namespace Prisma {
     name?: StringFilter<"ProductVariant"> | string
     colorName?: StringNullableFilter<"ProductVariant"> | string | null
     colorHex?: StringNullableFilter<"ProductVariant"> | string | null
+    imageUrl?: StringNullableFilter<"ProductVariant"> | string | null
     sku?: StringFilter<"ProductVariant"> | string
     priceDelta?: IntFilter<"ProductVariant"> | number
     stock?: IntFilter<"ProductVariant"> | number
@@ -36867,6 +36899,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -36881,6 +36914,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -37017,6 +37051,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -37031,6 +37066,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -37619,6 +37655,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -37633,6 +37670,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -37809,6 +37847,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -37823,6 +37862,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -38754,6 +38794,7 @@ export namespace Prisma {
     name: string
     colorName?: string | null
     colorHex?: string | null
+    imageUrl?: string | null
     sku: string
     priceDelta?: number
     stock?: number
@@ -38832,6 +38873,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -38845,6 +38887,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number
@@ -38858,6 +38901,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     colorName?: NullableStringFieldUpdateOperationsInput | string | null
     colorHex?: NullableStringFieldUpdateOperationsInput | string | null
+    imageUrl?: NullableStringFieldUpdateOperationsInput | string | null
     sku?: StringFieldUpdateOperationsInput | string
     priceDelta?: IntFieldUpdateOperationsInput | number
     stock?: IntFieldUpdateOperationsInput | number

@@ -27,6 +27,7 @@ export interface SeedProductInput {
     name: string;
     colorName: string | null;
     colorHex: string | null;
+    imageUrl?: string | null;
     sku: string;
     priceDelta: number;
     stock: number;
@@ -54,6 +55,14 @@ export interface CompactSpec {
   bestSeller?: boolean;
   stock?: number;
   hex?: string;
+  variants?: Array<{
+    name: string;
+    colorName: string;
+    colorHex: string;
+    image: string;
+    priceDelta?: number;
+    stock?: number;
+  }>;
 }
 
 export function buildItem(
@@ -68,6 +77,38 @@ export function buildItem(
   }
 ): SeedProductInput {
   const stock = s.stock ?? 14;
+  const primaryPath = `/images/products/${s.image}`;
+  const rawExtras = (s.extraImages || []).map((f) => `/images/products/${f}`);
+  const variantRows =
+    s.variants && s.variants.length > 0
+      ? s.variants.map((v, idx) => ({
+          name: v.name,
+          colorName: v.colorName,
+          colorHex: v.colorHex,
+          imageUrl: `/images/products/${v.image}`,
+          sku: `${s.sku}-V${idx + 1}`,
+          priceDelta: v.priceDelta ?? 0,
+          stock: v.stock ?? stock,
+        }))
+      : [
+          {
+            name: s.color,
+            colorName: s.color,
+            colorHex: s.hex || "#5E2B7A",
+            imageUrl: primaryPath,
+            sku: `${s.sku}-STD`,
+            priceDelta: 0,
+            stock,
+          },
+        ];
+  const extraSet = new Set<string>(rawExtras);
+  for (const v of variantRows) {
+    if (v.imageUrl && v.imageUrl !== primaryPath) {
+      extraSet.add(v.imageUrl);
+    }
+  }
+  const finalExtras = Array.from(extraSet);
+
   return {
     title: s.title,
     slug: s.slug,
@@ -79,7 +120,7 @@ export function buildItem(
     material: s.material || defaults.material,
     color: s.color,
     dimensions: s.dimensions || defaults.dimensions,
-    weight: s.weight || defaults.weight,
+    weight: null,
     careInstructions: defaults.careInstructions,
     specifications: JSON.stringify({
       Craft: defaults.craft,
@@ -93,20 +134,11 @@ export function buildItem(
     isNewArrival: true,
     categorySlug: s.cat || defaults.categorySlug,
     subcategorySlug: s.sub,
-    image: `/images/products/${s.image}`,
-    extraImages: s.extraImages?.map((f) => `/images/products/${f}`),
+    image: primaryPath,
+    extraImages: finalExtras.length > 0 ? finalExtras : undefined,
     videoUrl: s.videoUrl ? `/images/products/${s.videoUrl}` : null,
     isDemo: false,
-    variants: [
-      {
-        name: s.color,
-        colorName: s.color,
-        colorHex: s.hex || "#5E2B7A",
-        sku: `${s.sku}-STD`,
-        priceDelta: 0,
-        stock,
-      },
-    ],
+    variants: variantRows,
   };
 }
 
@@ -479,7 +511,7 @@ const crochetHomeSpecs: CompactSpec[] = [
     price: 899,
     color: "Jet Black & Gold Zari",
     image: "poosha-kanha-poshak-1.jpeg",
-    extraImages: ["poosha-kanha-poshak-2.jpeg"],
+    extraImages: ["poosha-kanha-poshak-2.jpeg", "poosha-kanha-poshak-3.jpeg"],
     dimensions: "No. 4–5 Laddu Gopal fit",
     weight: "140 g",
     hex: "#302620",
@@ -567,14 +599,20 @@ const crochetHomeSpecs: CompactSpec[] = [
   {
     sku: "CBP-CRO-107",
     sub: "crochet-home-decor",
-    title: "Single-Stem Lavender Crochet Rose Satin-Wrap Bouquet",
+    title: "Single-Stem Hand-Crocheted Rose Bouquet",
     slug: "single-stem-lavender-crochet-rose-bouquet",
-    shortDescription: "Forever-blooming lilac crochet rose wrapped in matching matte Korean paper and lavender satin ribbon.",
+    shortDescription: "Forever-blooming hand-crocheted rose stem wrapped in gift-ready matte paper & ribbon — choose Lavender, Baby Pink, or Velvet Crimson.",
     price: 399,
-    color: "Dusty Lavender & Leaf Green",
+    color: "Lavender / Blush Pink / Velvet Crimson",
     image: "poosha-crochet-lavender-single-rose.jpeg",
     dimensions: "30 cm stem bouquet",
     hex: "#9E58B8",
+    featured: true,
+    variants: [
+      { name: "Dusty Lavender", colorName: "Dusty Lavender & Leaf Green", colorHex: "#9E58B8", image: "poosha-crochet-lavender-single-rose.jpeg", priceDelta: 0, stock: 12 },
+      { name: "Baby Pink Blush", colorName: "Baby Pink & Kraft", colorHex: "#F9A8D4", image: "poosha-crochet-blush-rose-bouquet.jpeg", priceDelta: 50, stock: 10 },
+      { name: "Velvet Crimson", colorName: "Velvet Crimson & Forest Green", colorHex: "#991B1B", image: "poosha-crochet-crimson-rose-bouquet.jpeg", priceDelta: 50, stock: 10 },
+    ],
   },
   {
     sku: "CBP-CRO-108",
@@ -638,18 +676,6 @@ const crochetHomeSpecs: CompactSpec[] = [
     bestSeller: true,
   },
   {
-    sku: "CBP-CRO-112",
-    sub: "crochet-home-decor",
-    title: "Bubblegum Pink Sunflower Forever-Tag Crochet Stem",
-    slug: "bubblegum-pink-sunflower-crochet-stem",
-    shortDescription: "Playful neon-pink petal sunflower stem with handwritten 'Your Flower to Forever' kraft tag and organza bow.",
-    price: 429,
-    color: "Bubblegum Pink & Cocoa",
-    image: "poosha-crochet-pink-sunflower-bouquet.jpeg",
-    dimensions: "32 cm wrapped single",
-    hex: "#EC4899",
-  },
-  {
     sku: "CBP-CRO-113",
     sub: "crochet-home-decor",
     title: "Pastel Single-Stem Crochet Tulip Kraft Wraps (Single / Set)",
@@ -662,41 +688,20 @@ const crochetHomeSpecs: CompactSpec[] = [
     hex: "#F472B6",
   },
   {
-    sku: "CBP-CRO-114",
-    sub: "crochet-home-decor",
-    title: "Blush Pink Sculpted Crochet Rose & Tulle Bow Bouquet",
-    slug: "blush-pink-crochet-rose-tulle-bow-bouquet",
-    shortDescription: "Lush layered baby-pink crochet rose stem cradled in minimalist kraft paper tied with sheer pink tulle ribbon.",
-    price: 449,
-    color: "Baby Pink & Kraft",
-    image: "poosha-crochet-blush-rose-bouquet.jpeg",
-    dimensions: "30 cm wrapped bouquet",
-    hex: "#F9A8D4",
-  },
-  {
-    sku: "CBP-CRO-115",
-    sub: "crochet-home-decor",
-    title: "Classic Velvet-Red Crochet Rose Single Kraft Wrap",
-    slug: "classic-velvet-red-crochet-rose-kraft-wrap",
-    shortDescription: "Timeless deep crimson multi-petal crochet rose on a wired foliage stem — an eternal keepsake alternative to cut flowers.",
-    price: 449,
-    color: "Velvet Crimson & Forest Green",
-    image: "poosha-crochet-crimson-rose-bouquet.jpeg",
-    dimensions: "31 cm wrapped bouquet",
-    hex: "#991B1B",
-    featured: true,
-  },
-  {
     sku: "CBP-CRO-116",
     sub: "crochet-home-decor",
-    title: "\"You Are My Sunshine\" Crochet Sunflower Kraft Bouquet",
+    title: "Hand-Crocheted Sunflower Forever Stem Bouquet",
     slug: "you-are-my-sunshine-crochet-sunflower-bouquet",
-    shortDescription: "Bright golden crochet sunflower with dual green leaves and a sweet handwritten twine tag.",
+    shortDescription: "Cheerful eternal crochet sunflower stem wrapped with keepsake twine & organza — pick Classic Sunshine Gold or Bubblegum Pink.",
     price: 429,
-    color: "Sunshine Gold & Leaf Green",
+    color: "Sunshine Gold / Bubblegum Pink",
     image: "poosha-crochet-sunshine-bouquet.jpeg",
-    dimensions: "30 cm single stem wrap",
+    dimensions: "30–32 cm wrapped single stem",
     hex: "#FACC15",
+    variants: [
+      { name: "Sunshine Gold", colorName: "Sunshine Gold & Leaf Green", colorHex: "#FACC15", image: "poosha-crochet-sunshine-bouquet.jpeg", priceDelta: 0, stock: 14 },
+      { name: "Bubblegum Pink", colorName: "Bubblegum Pink & Cocoa", colorHex: "#EC4899", image: "poosha-crochet-pink-sunflower-bouquet.jpeg", priceDelta: 0, stock: 12 },
+    ],
   },
   {
     sku: "CBP-CRO-117",
@@ -1043,14 +1048,19 @@ const crochetAccSpecs: CompactSpec[] = [
   {
     sku: "CBP-CRO-143",
     sub: "crochet-fashion-accessories",
-    title: "Noir & Ivory Monochrome Daisy Crochet Tie Waist Belt",
+    title: "Floral Daisy & Blossom Crochet Tie Waist Belt",
     slug: "noir-ivory-daisy-crochet-waist-belt",
-    shortDescription: "Alternating jet-black and chalk-white stitched daisies along a sleek black waist tie tipped with playful floral ends.",
+    shortDescription: "Hand-stitched floral daisy tie waist belt in an adjustable wrap silhouette — available in Noir & Ivory, Chalk Ivory, or Scarlet Blossom.",
     price: 599,
-    color: "Noir Black & Ivory White",
+    color: "Noir & Ivory / Chalk Ivory / Scarlet Crimson",
     image: "poosha-crochet-noir-daisy-belt.jpeg",
     dimensions: "145 cm adjustable wrap belt",
     hex: "#302620",
+    variants: [
+      { name: "Noir & Ivory", colorName: "Noir Black & Ivory White", colorHex: "#302620", image: "poosha-crochet-noir-daisy-belt.jpeg", priceDelta: 0, stock: 12 },
+      { name: "Chalk Ivory Daisy", colorName: "Chalk Ivory & Buttercup Yellow", colorHex: "#FFFDF8", image: "poosha-crochet-ivory-daisy-belt.jpeg", priceDelta: 0, stock: 12 },
+      { name: "Scarlet Blossom", colorName: "Scarlet Crimson & White", colorHex: "#B91C1C", image: "poosha-crochet-crimson-blossom-belt.jpeg", priceDelta: 0, stock: 12 },
+    ],
   },
   {
     sku: "CBP-CRO-144",
@@ -1076,30 +1086,6 @@ const crochetAccSpecs: CompactSpec[] = [
     dimensions: "145 cm adjustable waist tie",
     hex: "#D97706",
     bestSeller: true,
-  },
-  {
-    sku: "CBP-CRO-146",
-    sub: "crochet-fashion-accessories",
-    title: "Ivory Meadow Daisy Crochet Denim & Dress Waist Belt",
-    slug: "ivory-meadow-daisy-crochet-waist-belt",
-    shortDescription: "Continuous row of sunlit yellow-center ivory daisies tied at the hip with hanging blossom tassels.",
-    price: 599,
-    color: "Chalk Ivory & Buttercup Yellow",
-    image: "poosha-crochet-ivory-daisy-belt.jpeg",
-    dimensions: "145 cm adjustable tie",
-    hex: "#FFFDF8",
-  },
-  {
-    sku: "CBP-CRO-147",
-    sub: "crochet-fashion-accessories",
-    title: "Scarlet Blossom Resort Crochet Tie-Up Waist Belt",
-    slug: "scarlet-blossom-resort-crochet-waist-belt",
-    shortDescription: "Deep crimson six-petal crochet blossoms accented with crisp white centers along a resort-ready adjustable belt.",
-    price: 599,
-    color: "Scarlet Crimson & White",
-    image: "poosha-crochet-crimson-blossom-belt.jpeg",
-    dimensions: "145 cm wrap tie",
-    hex: "#B91C1C",
   },
 ];
 

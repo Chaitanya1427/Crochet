@@ -131,6 +131,7 @@ export async function PATCH(
               name: v.name,
               colorName: v.colorName || null,
               colorHex: v.colorHex || null,
+              imageUrl: v.imageUrl || null,
               sku: v.sku || `${existing.sku}-V${idx + 1}`,
               priceDelta: Number(v.priceDelta || 0),
               stock: Number(v.stock ?? 5),

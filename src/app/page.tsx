@@ -94,9 +94,9 @@ export default async function HomePage() {
       image: "/images/products/poosha-floral-pearl-hoops.jpeg",
     },
     {
-      label: "Necklaces",
-      href: "/category/artificial-jewellery?subcategory=necklaces",
-      image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
+      label: "Bangles",
+      href: "/category/artificial-jewellery?subcategory=bangles",
+      image: "/images/products/poosha-clover-bracelets.jpeg",
     },
     {
       label: "Bracelets & Watches",
@@ -106,7 +106,7 @@ export default async function HomePage() {
     {
       label: "Pendant Sets",
       href: "/category/artificial-jewellery?subcategory=pendant-sets",
-      image: "/images/products/poosha-rose-cameo-necklace.jpeg",
+      image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
     },
     {
       label: "Home Decor",

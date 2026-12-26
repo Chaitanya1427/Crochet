@@ -217,6 +217,7 @@ exports.Prisma.ProductVariantScalarFieldEnum = {
   name: 'name',
   colorName: 'colorName',
   colorHex: 'colorHex',
+  imageUrl: 'imageUrl',
   sku: 'sku',
   priceDelta: 'priceDelta',
   stock: 'stock',

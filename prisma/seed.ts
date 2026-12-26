@@ -95,8 +95,8 @@ async function main() {
       sortOrder: 2,
       subcategories: [
         { name: "Earrings", slug: "earrings", sortOrder: 1 },
-        { name: "Necklaces", slug: "necklaces", sortOrder: 2 },
-        { name: "Pendant Sets", slug: "pendant-sets", sortOrder: 3 },
+        { name: "Pendant Sets", slug: "pendant-sets", sortOrder: 2 },
+        { name: "Bangles", slug: "bangles", sortOrder: 3 },
         { name: "Jewellery Sets", slug: "jewellery-sets", sortOrder: 4 },
         { name: "Fashion Accessories", slug: "fashion-accessories", sortOrder: 5 },
       ],
@@ -240,7 +240,7 @@ async function main() {
       ],
     },
     {
-      title: "Pave Crystal Heart Pendant Necklace",
+      title: "Pave Crystal Heart Locket Pendant Set",
       slug: "pave-crystal-heart-pendant-necklace",
       shortDescription: "Dainty gold-tone chain with sparkling crystal-pavé sculpted heart charm.",
       description:
@@ -264,7 +264,7 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-heart-necklace.jpeg",
       isDemo: false,
       variants: [
@@ -272,7 +272,7 @@ async function main() {
       ],
     },
     {
-      title: "Engraved Rose Cameo Beaded Necklace",
+      title: "Engraved Rose Cameo Locket Pendant Set",
       slug: "engraved-rose-cameo-beaded-necklace",
       shortDescription: "Gold bead-station chain with vintage-inspired framed dark rose medallion.",
       description:
@@ -321,7 +321,7 @@ async function main() {
         Closure: "Comfortable Push-Back Stud",
         Finish: "High-Polish Gold & Rose Gold",
       }),
-      stock: 20,
+      stock: 44,
       lowStockThreshold: 5,
       isFeatured: true,
       isBestSeller: true,
@@ -329,10 +329,15 @@ async function main() {
       categorySlug: "artificial-jewellery",
       subcategorySlug: "earrings",
       image: "/images/products/poosha-mirror-earrings.jpeg",
+      extraImages: [
+        "/images/products/poosha-floral-pearl-hoops.jpeg",
+        "/images/products/poosha-onyx-crystal-clover-studs.jpeg",
+      ],
       isDemo: false,
       variants: [
-        { name: "Botanical Pearl Wreath", colorName: "Gold & Pearl", colorHex: "#FFFDF8", sku: "CBP-ARJ-104-PRL", priceDelta: 0, stock: 10 },
-        { name: "Crystal & Onyx Clover", colorName: "Rose Gold & Black", colorHex: "#4A1F63", sku: "CBP-ARJ-104-ONX", priceDelta: 0, stock: 10 },
+        { name: "Crystal & Pearl Duo", colorName: "Gold & Pearl", colorHex: "#FFFDF8", imageUrl: "/images/products/poosha-mirror-earrings.jpeg", sku: "CBP-ARJ-104-PRL", priceDelta: 0, stock: 10 },
+        { name: "Floral Pearl Wreath Hoops", colorName: "Blush Gold & Pearl", colorHex: "#E7CFF2", imageUrl: "/images/products/poosha-floral-pearl-hoops.jpeg", sku: "CBP-ARJ-104-FLR", priceDelta: 0, stock: 16 },
+        { name: "Crystal & Onyx Clover Studs", colorName: "Rose Gold & Onyx", colorHex: "#4A1F63", imageUrl: "/images/products/poosha-onyx-crystal-clover-studs.jpeg", sku: "CBP-ARJ-104-ONX", priceDelta: -50, stock: 18 },
       ],
     },
     {
@@ -390,7 +395,7 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "fashion-accessories",
+      subcategorySlug: "bangles",
       image: "/images/products/poosha-clover-bracelets.jpeg",
       isDemo: false,
       variants: [
@@ -423,7 +428,7 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "fashion-accessories",
+      subcategorySlug: "bangles",
       image: "/images/products/poosha-clover-watch.jpeg",
       isDemo: false,
       variants: [
@@ -432,7 +437,7 @@ async function main() {
     },
     // Batch 2: 16 Curated by Poosha Purple-Satin Branded Pieces
     {
-      title: "Ruby Crystal Heart L-Pendant Necklace",
+      title: "Ruby & Emerald Crystal Halo Locket Pendant Set",
       slug: "ruby-crystal-heart-l-pendant-necklace",
       shortDescription: "Warm gold fine chain featuring a ruby-toned geometric heart charm bordered in pavé crystals.",
       description:
@@ -441,24 +446,28 @@ async function main() {
       originalPrice: 899,
       sku: "CBP-ARJ-108",
       material: "Anti-Tarnish Gold-Tone Stainless Steel & Zirconia",
-      color: "Ruby Red & Gold",
+      color: "Ruby Red / Emerald Green",
       dimensions: "40 cm + 5 cm extender",
       weight: "7 g",
       careInstructions: "Wipe with soft dry cloth after wear.",
-      specifications: JSON.stringify({ Finish: "Anti-Tarnish 18k Gold Tone", Stones: "Ruby Baguette & Pavé CZ" }),
-      stock: 15,
+      specifications: JSON.stringify({ Finish: "Anti-Tarnish 18k Gold Tone", Stones: "Baguette Cut & Pavé CZ" }),
+      stock: 27,
       lowStockThreshold: 4,
       isFeatured: true,
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-ruby-heart-necklace.jpeg",
+      extraImages: ["/images/products/poosha-emerald-l-necklace.jpeg"],
       isDemo: false,
-      variants: [{ name: "Ruby & Gold", colorName: "Ruby Gold", colorHex: "#9E58B8", sku: "CBP-ARJ-108-RB", priceDelta: 0, stock: 15 }],
+      variants: [
+        { name: "Ruby Red & Gold", colorName: "Ruby Gold", colorHex: "#BE123C", imageUrl: "/images/products/poosha-ruby-heart-necklace.jpeg", sku: "CBP-ARJ-108-RB", priceDelta: 0, stock: 15 },
+        { name: "Emerald Green & Gold", colorName: "Emerald Gold", colorHex: "#047857", imageUrl: "/images/products/poosha-emerald-l-necklace.jpeg", sku: "CBP-ARJ-108-EM", priceDelta: 0, stock: 12 },
+      ],
     },
     {
-      title: "Pavé Serpent Crystal Charm Necklace",
+      title: "Pavé Serpent Crystal Locket Pendant Set",
       slug: "pave-serpent-crystal-charm-necklace",
       shortDescription: "Sculpted sinuous serpent pendant encrusted with micro-pavé crystals and emerald eyes.",
       description:
@@ -478,17 +487,17 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-serpent-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Gold & Crystal", colorName: "Gold", colorHex: "#D8B8EB", sku: "CBP-ARJ-109-GD", priceDelta: 0, stock: 12 }],
     },
     {
-      title: "Dainty Heart & Crystal Station Chain",
+      title: "Dainty Heart & Crystal Locket Pendant Set",
       slug: "dainty-heart-crystal-station-chain",
       shortDescription: "Featherlight gold chain adorned with alternating open-heart charms and bezel crystals.",
       description:
-        "Crafted for effortless layering or delicate solo wear — dainty open hearts, polished discs, and bezel-set solitaire crystals dance along a fine bead-station chain.",
+        "Crafted for effortless layering or delicate solo wear — dainty open hearts, polished discs, and bezel-set solitaire crystals dance along a fine bead-station pendant chain.",
       price: 649,
       originalPrice: 849,
       sku: "CBP-ARJ-110",
@@ -497,20 +506,20 @@ async function main() {
       dimensions: "38 cm + 5 cm extender",
       weight: "6 g",
       careInstructions: "Water-resistant finish; pat dry after contact.",
-      specifications: JSON.stringify({ Style: "Multi-Charm Station Necklace", Plating: "Tarnish-Free Gold" }),
+      specifications: JSON.stringify({ Style: "Multi-Charm Locket Pendant Set", Plating: "Tarnish-Free Gold" }),
       stock: 18,
       lowStockThreshold: 5,
       isFeatured: true,
       isBestSeller: false,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-heart-station-chain.jpeg",
       isDemo: false,
       variants: [{ name: "Warm Gold", colorName: "Gold", colorHex: "#D8B8EB", sku: "CBP-ARJ-110-GD", priceDelta: 0, stock: 18 }],
     },
     {
-      title: "Silver Blush-Heart Padlock Necklace",
+      title: "Silver Blush-Heart Padlock Locket Pendant Set",
       slug: "silver-blush-heart-padlock-necklace",
       shortDescription: "Polished silver-tone chain with a romantic blush-pink crystal padlock charm.",
       description:
@@ -530,13 +539,13 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-silver-padlock-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Silver & Blush Pink", colorName: "Silver Blush", colorHex: "#E7CFF2", sku: "CBP-ARJ-111-SB", priceDelta: 0, stock: 14 }],
     },
     {
-      title: "Herringbone Snake Chain Onyx Pendant",
+      title: "Herringbone Snake Chain Onyx Locket Pendant Set",
       slug: "herringbone-snake-chain-onyx-pendant",
       shortDescription: "Liquid-gold flat herringbone snake chain finished with a sleek black onyx emerald-cut drop.",
       description:
@@ -556,13 +565,13 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-herringbone-onyx-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Gold & Black Onyx", colorName: "Gold Onyx", colorHex: "#4A1F63", sku: "CBP-ARJ-112-ON", priceDelta: 0, stock: 11 }],
     },
     {
-      title: "Enamel Red Cherry Charm Necklace",
+      title: "Enamel Red Cherry Locket Pendant Set",
       slug: "enamel-red-cherry-charm-necklace",
       shortDescription: "Playful dainty gold chain with glossy cherry drops, emerald leaf, and solitaire sparkle.",
       description:
@@ -582,13 +591,13 @@ async function main() {
       isBestSeller: false,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-cherry-charm-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Cherry & Gold", colorName: "Cherry Gold", colorHex: "#9E58B8", sku: "CBP-ARJ-113-CH", priceDelta: 0, stock: 16 }],
     },
     {
-      title: "Sapphire Clover Crystal Halo Necklace",
+      title: "Sapphire Clover Crystal Halo Locket Pendant Set",
       slug: "sapphire-clover-crystal-halo-necklace",
       shortDescription: "Deep sapphire-blue four-leaf heart clover framed in shimmering crystal pavé.",
       description:
@@ -608,7 +617,7 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Sapphire & Gold", colorName: "Sapphire", colorHex: "#5E2B7A", sku: "CBP-ARJ-114-SP", priceDelta: 0, stock: 13 }],
@@ -640,7 +649,7 @@ async function main() {
       variants: [{ name: "Pearl & Gold", colorName: "Ivory Gold", colorHex: "#FFFDF8", sku: "CBP-ARJ-115-PG", priceDelta: 0, stock: 15 }],
     },
     {
-      title: "Sunburst Evil-Eye Heart Necklace",
+      title: "Sunburst Evil-Eye Heart Locket Pendant Set",
       slug: "sunburst-evil-eye-heart-necklace",
       shortDescription: "Radiant sun-ray heart pendant centred with a turquoise & crystal evil-eye motif.",
       description:
@@ -660,13 +669,13 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-evil-eye-heart-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Gold & Turquoise", colorName: "Turquoise Gold", colorHex: "#9E58B8", sku: "CBP-ARJ-116-TQ", priceDelta: 0, stock: 14 }],
     },
     {
-      title: "Cosmic Blue Saturn Halo Necklace",
+      title: "Cosmic Blue Saturn Halo Locket Pendant Set",
       slug: "cosmic-blue-saturn-halo-necklace",
       shortDescription: "Faceted ocean-blue planet crystal encircled by a pavé-studded gold Saturn ring.",
       description:
@@ -686,95 +695,17 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-saturn-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Ocean Blue & Gold", colorName: "Blue Gold", colorHex: "#5E2B7A", sku: "CBP-ARJ-117-BL", priceDelta: 0, stock: 17 }],
     },
     {
-      title: "Emerald Geometry Crystal Pendant",
-      slug: "emerald-geometry-crystal-pendant",
-      shortDescription: "Three vibrant emerald-cut green stones framed in a sculptural crystal L-bar border.",
-      description:
-        "Crisp architectural luxury — vivid emerald-toned square stones framed with dainty white pavé crystals on a sleek golden chain.",
-      price: 699,
-      originalPrice: 899,
-      sku: "CBP-ARJ-118",
-      material: "Anti-Tarnish Gold-Tone Steel & Emerald CZ",
-      color: "Emerald Green & Gold",
-      dimensions: "40 cm + 5 cm extender",
-      weight: "7 g",
-      careInstructions: "Wipe dry after wear.",
-      specifications: JSON.stringify({ Stones: "Emerald Green Baguettes & CZ", Plating: "Anti-Tarnish Gold" }),
-      stock: 12,
-      lowStockThreshold: 4,
-      isFeatured: false,
-      isBestSeller: false,
-      isNewArrival: true,
-      categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
-      image: "/images/products/poosha-emerald-l-necklace.jpeg",
-      isDemo: false,
-      variants: [{ name: "Emerald & Gold", colorName: "Emerald", colorHex: "#4A1F63", sku: "CBP-ARJ-118-EM", priceDelta: 0, stock: 12 }],
-    },
-    {
-      title: "Floral Pearl Wreath Twisted Hoop Studs",
-      slug: "floral-pearl-wreath-twisted-hoop-studs",
-      shortDescription: "Rope-twisted gold oval hoops adorned with pink floral crystals, green enamel leaves & pearl center.",
-      description:
-        "Whimsical garden elegance on our royal purple Curated by Poosha card — twisted gold oval frames holding a luminous central pearl and blush-pink blossom clusters.",
-      price: 649,
-      originalPrice: 849,
-      sku: "CBP-ARJ-119",
-      material: "Gold-Tone Alloy, Enamel, Crystal & Faux Pearl",
-      color: "Blush Pink, Emerald & Pearl",
-      dimensions: "2.6 cm drop",
-      weight: "11 g (pair)",
-      careInstructions: "Store dry away from perfume.",
-      specifications: JSON.stringify({ Closure: "Push-Back Post", Detail: "Hand-Enamelled Leaf & Pearl" }),
-      stock: 16,
-      lowStockThreshold: 4,
-      isFeatured: true,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "artificial-jewellery",
-      subcategorySlug: "earrings",
-      image: "/images/products/poosha-floral-pearl-hoops.jpeg",
-      isDemo: false,
-      variants: [{ name: "Blush Floral & Pearl", colorName: "Blush Gold", colorHex: "#E7CFF2", sku: "CBP-ARJ-119-BF", priceDelta: 0, stock: 16 }],
-    },
-    {
-      title: "Onyx & Crystal Clover Pearl Studs",
-      slug: "onyx-crystal-clover-pearl-studs",
-      shortDescription: "Rose-gold four-leaf clover studs pairing midnight onyx petals, crystal pavé & a pearl center.",
-      description:
-        "Effortless evening chic — contrasting black enamel petals and sparkling crystal-pavé leaves centred with a luminous pearl in a warm rose-gold setting.",
-      price: 599,
-      originalPrice: 799,
-      sku: "CBP-ARJ-120",
-      material: "Rose-Gold Tone Brass, Enamel & Crystal",
-      color: "Rose Gold, Onyx & Crystal",
-      dimensions: "2.2 cm",
-      weight: "9 g (pair)",
-      careInstructions: "Wipe with dry cloth after wear.",
-      specifications: JSON.stringify({ Closure: "Push-Back Stud", Finish: "Rose Gold & Black Enamel" }),
-      stock: 18,
-      lowStockThreshold: 5,
-      isFeatured: false,
-      isBestSeller: true,
-      isNewArrival: true,
-      categorySlug: "artificial-jewellery",
-      subcategorySlug: "earrings",
-      image: "/images/products/poosha-onyx-crystal-clover-studs.jpeg",
-      isDemo: false,
-      variants: [{ name: "Rose Gold & Onyx", colorName: "Rose Onyx", colorHex: "#4A1F63", sku: "CBP-ARJ-120-RO", priceDelta: 0, stock: 18 }],
-    },
-    {
-      title: "Herringbone Mother-of-Pearl Heart Necklace",
+      title: "Herringbone Mother-of-Pearl Heart Locket Pendant Set",
       slug: "herringbone-mother-of-pearl-heart-necklace",
-      shortDescription: "Fluid flat herringbone gold snake chain featuring a luminous mother-of-pearl heart charm.",
+      shortDescription: "Fluid flat herringbone gold snake chain featuring a luminous mother-of-pearl heart locket pendant.",
       description:
-        "Soft iridescent pearl meets sleek liquid-gold herringbone — a romantic everyday choker that layers effortlessly with dainty chains.",
+        "Soft iridescent pearl meets sleek liquid-gold herringbone — a romantic everyday pendant set that layers effortlessly with dainty chains.",
       price: 799,
       originalPrice: 999,
       sku: "CBP-ARJ-121",
@@ -790,13 +721,13 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-herringbone-pearl-heart.jpeg",
       isDemo: false,
       variants: [{ name: "Gold & Pearl Heart", colorName: "Pearl Gold", colorHex: "#FFFDF8", sku: "CBP-ARJ-121-PH", priceDelta: 0, stock: 14 }],
     },
     {
-      title: "Pavé Infinity Bow & Heart Drop Necklace",
+      title: "Pavé Infinity Bow & Heart Locket Pendant Set",
       slug: "pave-infinity-bow-heart-drop-necklace",
       shortDescription: "Sparkling crystal-studded ribbon bow motif with a dangling solitaire heart drop.",
       description:
@@ -816,13 +747,13 @@ async function main() {
       isBestSeller: true,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-bow-heart-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Gold & Crystal", colorName: "Gold", colorHex: "#D8B8EB", sku: "CBP-ARJ-122-BW", priceDelta: 0, stock: 15 }],
     },
     {
-      title: "Smoky Slate Crystal Halo Station Necklace",
+      title: "Smoky Slate Crystal Halo Locket Pendant Set",
       slug: "smoky-slate-crystal-halo-station-necklace",
       shortDescription: "Bead-station gold chain showcasing a rectangular slate-lavender stone framed in crystals.",
       description:
@@ -842,7 +773,7 @@ async function main() {
       isBestSeller: false,
       isNewArrival: true,
       categorySlug: "artificial-jewellery",
-      subcategorySlug: "necklaces",
+      subcategorySlug: "pendant-sets",
       image: "/images/products/poosha-slate-halo-necklace.jpeg",
       isDemo: false,
       variants: [{ name: "Slate & Gold", colorName: "Smoky Slate", colorHex: "#8A65A3", sku: "CBP-ARJ-123-SL", priceDelta: 0, stock: 12 }],
@@ -850,6 +781,33 @@ async function main() {
     ...batch3Products,
     ...batch4Products,
   ] as SeedProductInput[];
+
+  const ABSORBED_SLUGS = [
+    "emerald-geometry-crystal-pendant",
+    "floral-pearl-wreath-twisted-hoop-studs",
+    "onyx-crystal-clover-pearl-studs",
+    "navratna-polki-kundan-choker-set",
+    "coral-rose-emerald-navratna-heritage-set",
+    "peach-coral-seafoam-mint-jadau-set",
+    "ruby-pink-baguette-cz-split-collar-set",
+    "blush-pink-crochet-rose-tulle-bow-bouquet",
+    "classic-velvet-red-crochet-rose-kraft-wrap",
+    "bubblegum-pink-sunflower-crochet-stem",
+    "ivory-meadow-daisy-crochet-waist-belt",
+    "scarlet-blossom-resort-crochet-waist-belt",
+  ];
+  const absorbedProducts = await prisma.product.findMany({
+    where: { slug: { in: ABSORBED_SLUGS } },
+    select: { id: true },
+  });
+  if (absorbedProducts.length > 0) {
+    const absorbedIds = absorbedProducts.map((x) => x.id);
+    await prisma.orderItem.deleteMany({ where: { productId: { in: absorbedIds } } });
+    await prisma.cartItem.deleteMany({ where: { productId: { in: absorbedIds } } });
+    await prisma.wishlistItem.deleteMany({ where: { productId: { in: absorbedIds } } });
+    await prisma.review.deleteMany({ where: { productId: { in: absorbedIds } } });
+    await prisma.product.deleteMany({ where: { id: { in: absorbedIds } } });
+  }
 
   for (const p of productsData) {
     const categoryId = categoryMap.get(p.categorySlug)!;
@@ -879,7 +837,7 @@ async function main() {
           material: p.material,
           color: p.color,
           dimensions: p.dimensions,
-          weight: p.weight,
+          weight: null,
           careInstructions: p.careInstructions,
           specifications: p.specifications,
           stock: p.stock,
@@ -904,15 +862,78 @@ async function main() {
       await prisma.product.update({
         where: { id: existing.id },
         data: {
+          title: p.title,
+          color: p.color,
           categoryId,
           subcategoryId,
           shortDescription: p.shortDescription,
           description: p.description,
+          specifications: p.specifications,
+          weight: null,
           originalPrice: null,
           isDemo: p.isDemo ?? false,
           videoUrl: p.videoUrl ?? null,
         },
       });
+
+      await prisma.productImage.deleteMany({ where: { productId: existing.id } });
+      await prisma.productImage.createMany({
+        data: imageRows.map((row) => ({
+          ...row,
+          productId: existing.id,
+        })),
+      });
+
+      const desiredSkus = new Set(p.variants.map((v) => v.sku));
+      const existingVars = await prisma.productVariant.findMany({
+        where: { productId: existing.id },
+        select: { id: true, sku: true },
+      });
+      for (const v of p.variants) {
+        const found = existingVars.find((ev) => ev.sku === v.sku);
+        if (found) {
+          await prisma.productVariant.update({
+            where: { id: found.id },
+            data: {
+              name: v.name,
+              colorName: v.colorName,
+              colorHex: v.colorHex,
+              imageUrl: v.imageUrl ?? null,
+              priceDelta: v.priceDelta,
+              stock: v.stock,
+              isActive: true,
+            },
+          });
+        } else {
+          await prisma.productVariant.create({
+            data: {
+              productId: existing.id,
+              name: v.name,
+              colorName: v.colorName,
+              colorHex: v.colorHex,
+              imageUrl: v.imageUrl ?? null,
+              sku: v.sku,
+              priceDelta: v.priceDelta,
+              stock: v.stock,
+              isActive: true,
+            },
+          });
+        }
+      }
+      const obsoleteVarIds = existingVars
+        .filter((ev) => !desiredSkus.has(ev.sku))
+        .map((ev) => ev.id);
+      if (obsoleteVarIds.length > 0) {
+        await prisma.cartItem.deleteMany({ where: { variantId: { in: obsoleteVarIds } } });
+        try {
+          await prisma.productVariant.deleteMany({ where: { id: { in: obsoleteVarIds } } });
+        } catch {
+          await prisma.productVariant.updateMany({
+            where: { id: { in: obsoleteVarIds } },
+            data: { isActive: false },
+          });
+        }
+      }
     }
   }
 

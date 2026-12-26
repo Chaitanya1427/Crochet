@@ -100,11 +100,11 @@ const CELEBRATE_ITEMS: CelebrateItem[] = [
     href: "/category/crochet-items?subcategory=crochet-fashion-accessories",
   },
   {
-    title: "Clover & Heart Chains",
+    title: "Clover & Heart Pendants",
     offer: "Anti-Tarnish Finish",
-    ringLabel: "Anti-Tarnish Necklaces",
+    ringLabel: "Anti-Tarnish Pendant Sets",
     image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
-    href: "/category/artificial-jewellery?subcategory=necklaces",
+    href: "/category/artificial-jewellery?subcategory=pendant-sets",
   },
   {
     title: "Shubh Labh & Torans",
@@ -211,10 +211,10 @@ const CURATORS_PICKS = [
   },
   {
     headlineLine1: "JEWELLERY",
-    headlineLine2: "STACKING",
+    headlineLine2: "BANGLES",
     caption: "Anti-tarnish clover bangles, watches & pavé cuffs",
     image: "/images/products/poosha-clover-bracelets.jpeg",
-    href: "/category/artificial-jewellery?subcategory=fashion-accessories",
+    href: "/category/artificial-jewellery?subcategory=bangles",
   },
   {
     headlineLine1: "COQUETTE",
@@ -429,9 +429,9 @@ const EXPLORE_BUBBLES = [
     href: "/category/crochet-items?subcategory=crochet-jewellery",
   },
   {
-    label: "Necklaces",
-    image: "/images/products/poosha-ruby-heart-necklace.jpeg",
-    href: "/category/artificial-jewellery?subcategory=necklaces",
+    label: "Bangles",
+    image: "/images/products/poosha-clover-bracelets.jpeg",
+    href: "/category/artificial-jewellery?subcategory=bangles",
   },
   {
     label: "Earrings",

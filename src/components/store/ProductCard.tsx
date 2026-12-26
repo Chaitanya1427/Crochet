@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Heart, ShoppingBag, Star } from "lucide-react";
 import { useStore } from "@/components/Providers";
-import { formatINR, getDiscountPercent } from "@/lib/format";
+import { formatINR, getDiscountPercent, resolveVariantImageIndex } from "@/lib/format";
 
 export interface ProductCardData {
   id: string;
@@ -19,18 +19,39 @@ export interface ProductCardData {
   category: { name: string; slug: string };
   subcategory?: { name: string; slug: string } | null;
   images: Array<{ url: string; alt: string }>;
-  variants?: Array<{ id: string; name: string; priceDelta: number; stock: number }>;
+  variants?: Array<{
+    id: string;
+    name: string;
+    colorHex?: string | null;
+    imageUrl?: string | null;
+    priceDelta: number;
+    stock: number;
+  }>;
   reviews?: Array<{ rating: number }>;
 }
 
 export function ProductCard({ product }: { product: ProductCardData }) {
   const { addToCart, toggleWishlist, wishlistIds, setCartDrawerOpen } = useStore();
   const [adding, setAdding] = useState(false);
+  const [previewVariantIdx, setPreviewVariantIdx] = useState(0);
 
   const isWishlisted = wishlistIds.includes(product.id);
   const discount = getDiscountPercent(product.price, product.originalPrice);
-  const primaryImage = product.images[0]?.url || "/images/categories/crochet-jewelry.jpg";
-  const defaultVariant = product.variants?.[0] ?? null;
+  const colorVariants =
+    product.variants?.filter((v) => Boolean(v.colorHex)) ?? [];
+  const activePreviewVariant = colorVariants[previewVariantIdx] ?? null;
+  const resolvedPreviewIdx = resolveVariantImageIndex(
+    activePreviewVariant,
+    previewVariantIdx,
+    colorVariants.length,
+    product.images
+  );
+  const primaryImage =
+    activePreviewVariant?.imageUrl ||
+    (resolvedPreviewIdx >= 0 ? product.images[resolvedPreviewIdx]?.url : null) ||
+    product.images[0]?.url ||
+    "/images/categories/crochet-jewelry.jpg";
+  const defaultVariant = activePreviewVariant ?? product.variants?.[0] ?? null;
 
   const avgRating =
     product.reviews && product.reviews.length > 0
@@ -128,6 +149,34 @@ export function ProductCard({ product }: { product: ProductCardData }) {
           >
             {product.title}
           </Link>
+          {colorVariants.length > 1 && (
+            <div className="flex items-center gap-1.5 pt-1.5" aria-label="Available color options">
+              {colorVariants.slice(0, 5).map((v, idx) => (
+                <button
+                  key={v.id}
+                  type="button"
+                  title={v.name}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setPreviewVariantIdx(idx);
+                  }}
+                  className={`w-3.5 h-3.5 rounded-full border transition-transform ${
+                    idx === previewVariantIdx
+                      ? "border-[#5E2B7A] ring-1 ring-[#5E2B7A] ring-offset-1 scale-110"
+                      : "border-black/20 hover:scale-110"
+                  }`}
+                  style={{ backgroundColor: v.colorHex || "#5E2B7A" }}
+                  aria-label={`Preview ${v.name}`}
+                />
+              ))}
+              {colorVariants.length > 5 && (
+                <span className="text-[10px] text-[#8A65A3]">
+                  +{colorVariants.length - 5}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="pt-1 flex items-center justify-between gap-2">

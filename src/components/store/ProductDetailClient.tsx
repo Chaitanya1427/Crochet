@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ChevronLeft,
+  ChevronRight,
   Heart,
   Minus,
   Plus,
@@ -18,7 +20,12 @@ import {
   MapPin,
 } from "lucide-react";
 import { useStore } from "@/components/Providers";
-import { formatINR, getDiscountPercent, safeJsonParse } from "@/lib/format";
+import {
+  formatINR,
+  getDiscountPercent,
+  resolveVariantImageIndex,
+  safeJsonParse,
+} from "@/lib/format";
 import { ProductCard, type ProductCardData } from "./ProductCard";
 
 interface ProductDetailData extends ProductCardData {
@@ -37,6 +44,7 @@ interface ProductDetailData extends ProductCardData {
     name: string;
     colorName: string | null;
     colorHex: string | null;
+    imageUrl?: string | null;
     sku: string;
     priceDelta: number;
     stock: number;
@@ -66,6 +74,7 @@ export function ProductDetailClient({
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [showVideo, setShowVideo] = useState(false);
   const [zoomOpen, setZoomOpen] = useState(false);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
     product.variants[0]?.id ?? null
   );
@@ -130,6 +139,25 @@ export function ProductDetailClient({
     product.images.length > 0
       ? product.images
       : [{ url: "/images/categories/crochet-jewelry.jpg", alt: product.title }];
+
+  const selectImageIndex = (nextIdx: number) => {
+    const normalized = (nextIdx + images.length) % images.length;
+    setShowVideo(false);
+    setActiveImageIdx(normalized);
+    if (product.variants.length > 1) {
+      const matchedVar = product.variants.find(
+        (v, vIdx) =>
+          resolveVariantImageIndex(v, vIdx, product.variants.length, images) ===
+          normalized
+      );
+      if (matchedVar) {
+        setSelectedVariantId(matchedVar.id);
+      }
+    }
+  };
+
+  const goPrevImage = () => selectImageIndex(activeImageIdx - 1);
+  const goNextImage = () => selectImageIndex(activeImageIdx + 1);
 
   const handleAddToCart = async () => {
     setAdding(true);
@@ -225,73 +253,138 @@ export function ProductDetailClient({
       {/* Main Product Section */}
       <section className="max-w-[1460px] mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Image & Video Gallery */}
-          <div className="lg:col-span-6 space-y-4">
-            <div className="relative aspect-[3/4] rounded-xl overflow-hidden bg-[#F3E8FA]/60 border border-[#F3E8FA] group">
-              {showVideo && product.videoUrl ? (
-                <video
-                  src={product.videoUrl}
-                  controls
-                  autoPlay
-                  playsInline
-                  className="w-full h-full object-cover bg-black"
-                />
-              ) : (
-                <>
-                  <img
-                    src={images[activeImageIdx]?.url}
-                    alt={images[activeImageIdx]?.alt || product.title}
-                    className="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
-                    onClick={() => setZoomOpen(true)}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setZoomOpen(true)}
-                    className="absolute bottom-4 right-4 p-2.5 rounded-full bg-[#FFFDF8]/90 text-[#5E2B7A] border border-[#D8B8EB] shadow-xs hover:bg-white"
-                    aria-label="Zoom image"
-                  >
-                    <ZoomIn className="w-4 h-4" />
-                  </button>
-                </>
+          {/* Image & Video Gallery (Amazon-style slider + vertical thumbnail rail) */}
+          <div className="lg:col-span-6">
+            <div className="flex flex-col-reverse sm:flex-row gap-3.5">
+              {(images.length > 1 || product.videoUrl) && (
+                <div className="flex sm:flex-col gap-2.5 overflow-x-auto sm:overflow-y-auto sm:w-20 sm:max-h-[560px] shrink-0 pb-1 sm:pb-0">
+                  {images.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onMouseEnter={() => selectImageIndex(idx)}
+                      onClick={() => selectImageIndex(idx)}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg overflow-hidden border-2 transition-all ${
+                        !showVideo && activeImageIdx === idx
+                          ? "border-[#5E2B7A] ring-2 ring-[#E7CFF2]"
+                          : "border-[#F3E8FA] opacity-75 hover:opacity-100"
+                      }`}
+                      aria-label={`View image ${idx + 1} of ${images.length}`}
+                    >
+                      <img
+                        src={img.url}
+                        alt={img.alt}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                  {product.videoUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setShowVideo(true)}
+                      className={`w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-lg border-2 bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold flex items-center justify-center ${
+                        showVideo ? "border-[#D8B8EB] ring-2 ring-[#E7CFF2]" : "border-transparent opacity-85 hover:opacity-100"
+                      }`}
+                    >
+                      Video
+                    </button>
+                  )}
+                </div>
               )}
-            </div>
 
-            {(images.length > 1 || product.videoUrl) && (
-              <div className="grid grid-cols-4 gap-3">
-                {images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setShowVideo(false);
-                      setActiveImageIdx(idx);
-                    }}
-                    className={`aspect-square rounded-lg overflow-hidden border-2 transition-all ${
-                      !showVideo && activeImageIdx === idx
-                        ? "border-[#5E2B7A]"
-                        : "border-transparent opacity-75 hover:opacity-100"
-                    }`}
-                  >
-                    <img
-                      src={img.url}
-                      alt={img.alt}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-                {product.videoUrl && (
-                  <button
-                    type="button"
-                    onClick={() => setShowVideo(true)}
-                    className={`aspect-square rounded-lg border-2 bg-[#5E2B7A] text-[#FFFDF8] text-xs uppercase tracking-wider font-semibold flex items-center justify-center ${
-                      showVideo ? "border-[#D8B8EB]" : "border-transparent opacity-85 hover:opacity-100"
-                    }`}
-                  >
-                    Video
-                  </button>
+              <div
+                className="relative flex-1 aspect-[3/4] rounded-xl overflow-hidden bg-[#F3E8FA]/60 border border-[#F3E8FA] group select-none"
+                onTouchStart={(e) => setTouchStartX(e.touches[0]?.clientX ?? null)}
+                onTouchEnd={(e) => {
+                  if (touchStartX === null || images.length <= 1 || showVideo) return;
+                  const endX = e.changedTouches[0]?.clientX ?? touchStartX;
+                  const diff = endX - touchStartX;
+                  if (diff > 40) goPrevImage();
+                  else if (diff < -40) goNextImage();
+                  setTouchStartX(null);
+                }}
+              >
+                {showVideo && product.videoUrl ? (
+                  <video
+                    src={product.videoUrl}
+                    controls
+                    autoPlay
+                    playsInline
+                    className="w-full h-full object-cover bg-black"
+                  />
+                ) : (
+                  <>
+                    <div
+                      className="flex w-full h-full transition-transform duration-300 ease-out"
+                      style={{ transform: `translateX(-${activeImageIdx * 100}%)` }}
+                    >
+                      {images.map((img, idx) => (
+                        <div key={idx} className="w-full h-full shrink-0">
+                          <img
+                            src={img.url}
+                            alt={img.alt || product.title}
+                            className="w-full h-full object-cover cursor-zoom-in transition-transform duration-500 group-hover:scale-105"
+                            onClick={() => setZoomOpen(true)}
+                          />
+                        </div>
+                      ))}
+                    </div>
+
+                    {images.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            goPrevImage();
+                          }}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFDF8]/90 hover:bg-white text-[#5E2B7A] border border-[#D8B8EB] shadow-sm flex items-center justify-center transition-all sm:opacity-0 sm:group-hover:opacity-100"
+                          aria-label="Previous image"
+                        >
+                          <ChevronLeft className="w-5 h-5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            goNextImage();
+                          }}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#FFFDF8]/90 hover:bg-white text-[#5E2B7A] border border-[#D8B8EB] shadow-sm flex items-center justify-center transition-all sm:opacity-0 sm:group-hover:opacity-100"
+                          aria-label="Next image"
+                        >
+                          <ChevronRight className="w-5 h-5" />
+                        </button>
+                        <span className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-[#5E2B7A]/80 text-[#FFFDF8] text-[11px] font-medium tracking-wide backdrop-blur-xs">
+                          {activeImageIdx + 1} / {images.length}
+                        </span>
+                        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex sm:hidden items-center gap-1.5 bg-[#FFFDF8]/85 px-2.5 py-1 rounded-full">
+                          {images.map((_, idx) => (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => selectImageIndex(idx)}
+                              className={`h-1.5 rounded-full transition-all ${
+                                idx === activeImageIdx ? "w-4 bg-[#5E2B7A]" : "w-1.5 bg-[#D8B8EB]"
+                              }`}
+                              aria-label={`Slide ${idx + 1}`}
+                            />
+                          ))}
+                        </div>
+                      </>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => setZoomOpen(true)}
+                      className="absolute bottom-4 right-4 p-2.5 rounded-full bg-[#FFFDF8]/90 text-[#5E2B7A] border border-[#D8B8EB] shadow-xs hover:bg-white"
+                      aria-label="Zoom image"
+                    >
+                      <ZoomIn className="w-4 h-4" />
+                    </button>
+                  </>
                 )}
               </div>
-            )}
+            </div>
           </div>
 
           {/* Product Details & Purchase Controls */}
@@ -335,18 +428,26 @@ export function ProductDetailClient({
               </p>
             </div>
 
-            {/* Variants */}
+            {/* Color & Style Options */}
             {product.variants.length > 0 && (
               <div className="space-y-2.5">
                 <p className="text-xs uppercase tracking-[0.18em] text-[#5E2B7A] font-semibold">
-                  Option:{" "}
+                  {product.variants.length > 1 ? "Color / Style:" : "Option:"}{" "}
                   <span className="font-normal text-[#6F4B86]">
-                    {selectedVariant?.name}
+                    {selectedVariant?.colorName || selectedVariant?.name}
                   </span>
                 </p>
                 <div className="flex flex-wrap gap-2.5">
-                  {product.variants.map((v) => {
+                  {product.variants.map((v, vIdx) => {
                     const active = v.id === selectedVariantId;
+                    const resolvedIdx = resolveVariantImageIndex(
+                      v,
+                      vIdx,
+                      product.variants.length,
+                      images
+                    );
+                    const thumbUrl =
+                      v.imageUrl || (resolvedIdx >= 0 ? images[resolvedIdx]?.url : null);
                     return (
                       <button
                         key={v.id}
@@ -354,19 +455,29 @@ export function ProductDetailClient({
                         onClick={() => {
                           setSelectedVariantId(v.id);
                           setQuantity(1);
+                          if (resolvedIdx >= 0) {
+                            setShowVideo(false);
+                            setActiveImageIdx(resolvedIdx);
+                          }
                         }}
-                        className={`px-4 py-2 rounded-md border text-xs font-medium flex items-center gap-2 transition-all ${
+                        className={`px-3.5 py-2 rounded-lg border text-xs font-medium flex items-center gap-2 transition-all ${
                           active
-                            ? "border-[#5E2B7A] bg-[#5E2B7A] text-[#FFFDF8]"
+                            ? "border-[#5E2B7A] bg-[#5E2B7A] text-[#FFFDF8] shadow-xs"
                             : "border-[#D8B8EB] bg-white text-[#5E2B7A] hover:border-[#5E2B7A]"
                         }`}
                       >
-                        {v.colorHex && (
+                        {thumbUrl ? (
+                          <img
+                            src={thumbUrl}
+                            alt={v.name}
+                            className="w-6 h-6 rounded object-cover border border-black/15 shrink-0"
+                          />
+                        ) : v.colorHex ? (
                           <span
-                            className="w-3.5 h-3.5 rounded-full border border-black/15"
+                            className="w-3.5 h-3.5 rounded-full border border-black/15 shrink-0"
                             style={{ backgroundColor: v.colorHex }}
                           />
-                        )}
+                        ) : null}
                         <span>{v.name}</span>
                       </button>
                     );
@@ -512,13 +623,9 @@ export function ProductDetailClient({
                     <span className="font-medium text-[#5E2B7A] text-right">{product.dimensions}</span>
                   </div>
                 )}
-                {product.weight && (
-                  <div className="px-4 py-2.5 flex justify-between gap-4">
-                    <span className="text-[#8A65A3]">Weight</span>
-                    <span className="font-medium text-[#5E2B7A] text-right">{product.weight}</span>
-                  </div>
-                )}
-                {Object.entries(specs).map(([k, v]) => (
+                {Object.entries(specs)
+                  .filter(([k]) => k.toLowerCase() !== "weight")
+                  .map(([k, v]) => (
                   <div key={k} className="px-4 py-2.5 flex justify-between gap-4">
                     <span className="text-[#8A65A3]">{k}</span>
                     <span className="font-medium text-[#5E2B7A] text-right">{v}</span>
@@ -744,11 +851,40 @@ export function ProductDetailClient({
           <button
             type="button"
             onClick={() => setZoomOpen(false)}
-            className="absolute top-5 right-5 p-2 rounded-full bg-white text-[#5E2B7A]"
+            className="absolute top-5 right-5 p-2 rounded-full bg-white text-[#5E2B7A] z-10"
             aria-label="Close zoom"
           >
             <X className="w-5 h-5" />
           </button>
+          {images.length > 1 && (
+            <>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goPrevImage();
+                }}
+                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/95 text-[#5E2B7A] shadow-lg z-10 hover:bg-white"
+                aria-label="Previous image"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  goNextImage();
+                }}
+                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-white/95 text-[#5E2B7A] shadow-lg z-10 hover:bg-white"
+                aria-label="Next image"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+              <span className="absolute bottom-5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-white/90 text-[#5E2B7A] text-xs font-semibold">
+                {activeImageIdx + 1} / {images.length}
+              </span>
+            </>
+          )}
           <img
             src={images[activeImageIdx]?.url}
             alt={images[activeImageIdx]?.alt || product.title}

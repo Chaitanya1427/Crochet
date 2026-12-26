@@ -29,6 +29,66 @@ export function safeJsonParse<T>(raw: string | null | undefined, fallback: T): T
   }
 }
 
+/**
+ * Resolve the gallery image index for a product variant.
+ * Prefers exact imageUrl match, then filename token overlap, then 1:1 positional index.
+ */
+export function resolveVariantImageIndex(
+  variant:
+    | { name?: string | null; colorName?: string | null; imageUrl?: string | null }
+    | null
+    | undefined,
+  variantIndex: number,
+  totalVariants: number,
+  images: Array<{ url: string }>
+): number {
+  if (!variant || images.length === 0) return -1;
+  if (variant.imageUrl) {
+    const exact = images.findIndex((im) => im.url === variant.imageUrl);
+    if (exact >= 0) return exact;
+  }
+  const stopWords = new Set([
+    "and",
+    "with",
+    "set",
+    "the",
+    "tone",
+    "gold",
+    "silver",
+    "white",
+    "pearl",
+  ]);
+  const tokens = `${variant.name || ""} ${variant.colorName || ""}`
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 3 && !stopWords.has(t));
+  if (tokens.length > 0) {
+    let bestIdx = -1;
+    let bestScore = 0;
+    images.forEach((im, idx) => {
+      const urlLower = im.url.toLowerCase();
+      const score = tokens.reduce(
+        (acc, tok) => acc + (urlLower.includes(tok) ? 1 : 0),
+        0
+      );
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = idx;
+      }
+    });
+    if (bestIdx >= 0) return bestIdx;
+  }
+  if (
+    totalVariants > 1 &&
+    images.length >= totalVariants &&
+    variantIndex >= 0 &&
+    variantIndex < images.length
+  ) {
+    return variantIndex;
+  }
+  return -1;
+}
+
 export const INDIAN_STATES = [
   "Andhra Pradesh",
   "Arunachal Pradesh",

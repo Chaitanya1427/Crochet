@@ -153,9 +153,9 @@ export function CategoryBottomGuide({ slug }: { slug: string }) {
                 {
                   title: "Daily Anti-Tarnish",
                   subtitle: "Office to Dinner Layering",
-                  note: "Sweat-resistant gold chains, clover studs & baguette collar sets.",
+                  note: "Sweat-resistant gold pendant sets, clover studs & baguette collars.",
                   image: "/images/products/poosha-sapphire-clover-necklace.jpeg",
-                  href: "/category/artificial-jewellery?subcategory=necklaces",
+                  href: "/category/artificial-jewellery?subcategory=pendant-sets",
                 },
               ].map((card) => (
                 <Link
