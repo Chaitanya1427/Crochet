@@ -108,6 +108,10 @@ export function Header({
 
   const isCustomMode = pathname === "/customize-crochet";
 
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <>
       {/* Single-Row Sticky Editorial Storefront Header (Subcategories reveal on hover) */}

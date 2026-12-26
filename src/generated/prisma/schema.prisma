@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -127,6 +127,7 @@ model ProductVariant {
   name       String
   colorName  String?
   colorHex   String?
+  imageUrl   String?
   sku        String
   priceDelta Int         @default(0)
   stock      Int         @default(0)

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Instagram, Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { useStore } from "@/components/Providers";
 import type { NavCategory } from "./Header";
@@ -25,9 +26,14 @@ export function Footer({
   categories: NavCategory[];
   settings: FooterSettings;
 }) {
+  const pathname = usePathname();
   const { showToast } = useStore();
   const [email, setEmail] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  if (pathname?.startsWith("/admin")) {
+    return null;
+  }
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();

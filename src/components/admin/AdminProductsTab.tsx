@@ -45,6 +45,7 @@ export interface AdminProduct {
     name: string;
     colorName?: string | null;
     colorHex?: string | null;
+    imageUrl?: string | null;
     sku?: string;
     priceDelta: number;
     stock: number;
@@ -79,6 +80,7 @@ const EMPTY_FORM = {
     name: string;
     colorName?: string | null;
     colorHex?: string | null;
+    imageUrl?: string | null;
     priceDelta: number;
     stock: number;
   }>,
@@ -139,7 +141,8 @@ export function AdminProductsTab({
       variants: p.variants.map((v) => ({
         name: v.name,
         colorName: v.colorName,
-        colorHex: v.colorHex,
+        colorHex: v.colorHex || "#5E2B7A",
+        imageUrl: v.imageUrl || "",
         priceDelta: v.priceDelta,
         stock: v.stock,
       })),
@@ -671,7 +674,7 @@ export function AdminProductsTab({
             <div className="bg-white rounded-xl border border-[#F3E8FA] p-4 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs uppercase tracking-wider font-semibold text-[#5E2B7A]">
-                  Product Variants ({form.variants.length})
+                  Colour / Style Variants ({form.variants.length})
                 </span>
                 <button
                   type="button"
@@ -680,7 +683,14 @@ export function AdminProductsTab({
                       ...f,
                       variants: [
                         ...f.variants,
-                        { name: "Standard Edition", colorName: "", colorHex: "#FFFDF8", priceDelta: 0, stock: 5 },
+                        {
+                          name: "Standard Edition",
+                          colorName: "",
+                          colorHex: "#5E2B7A",
+                          imageUrl: f.images[0]?.url || "",
+                          priceDelta: 0,
+                          stock: 5,
+                        },
                       ],
                     }))
                   }
@@ -690,7 +700,10 @@ export function AdminProductsTab({
                 </button>
               </div>
               {form.variants.map((v, idx) => (
-                <div key={idx} className="grid grid-cols-4 gap-2 items-center">
+                <div
+                  key={idx}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center p-2.5 rounded-lg bg-[#FFFDF8] border border-[#F3E8FA]"
+                >
                   <input
                     type="text"
                     value={v.name}
@@ -699,9 +712,50 @@ export function AdminProductsTab({
                       next[idx].name = e.target.value;
                       setForm({ ...form, variants: next });
                     }}
-                    placeholder="Variant name"
-                    className="col-span-2 px-2.5 py-1.5 rounded border border-[#D8B8EB] text-xs"
+                    placeholder="Colour / style name"
+                    className="sm:col-span-4 px-2.5 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs"
                   />
+                  <div className="sm:col-span-2 flex items-center gap-1.5">
+                    <input
+                      type="color"
+                      value={v.colorHex || "#5E2B7A"}
+                      onChange={(e) => {
+                        const next = [...form.variants];
+                        next[idx].colorHex = e.target.value;
+                        setForm({ ...form, variants: next });
+                      }}
+                      title="Swatch colour"
+                      className="w-8 h-8 rounded border border-[#D8B8EB] bg-white cursor-pointer shrink-0 p-0.5"
+                    />
+                    <input
+                      type="text"
+                      value={v.colorHex || ""}
+                      onChange={(e) => {
+                        const next = [...form.variants];
+                        next[idx].colorHex = e.target.value;
+                        setForm({ ...form, variants: next });
+                      }}
+                      placeholder="#Hex"
+                      className="w-full px-2 py-1.5 rounded border border-[#D8B8EB] bg-white text-[11px]"
+                    />
+                  </div>
+                  <select
+                    value={v.imageUrl || ""}
+                    onChange={(e) => {
+                      const next = [...form.variants];
+                      next[idx].imageUrl = e.target.value;
+                      setForm({ ...form, variants: next });
+                    }}
+                    className="sm:col-span-3 px-2 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs text-[#5E2B7A]"
+                    title="Linked slider photo"
+                  >
+                    <option value="">Default / No linked photo</option>
+                    {form.images.map((im, imgIdx) => (
+                      <option key={imgIdx} value={im.url}>
+                        Photo {imgIdx + 1}: {im.url.split("/").pop()}
+                      </option>
+                    ))}
+                  </select>
                   <input
                     type="number"
                     value={v.priceDelta}
@@ -710,10 +764,11 @@ export function AdminProductsTab({
                       next[idx].priceDelta = Number(e.target.value);
                       setForm({ ...form, variants: next });
                     }}
-                    placeholder="Price +₹"
-                    className="px-2.5 py-1.5 rounded border border-[#D8B8EB] text-xs"
+                    placeholder="+₹"
+                    className="sm:col-span-1 px-2 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs"
+                    title="Price delta (₹)"
                   />
-                  <div className="flex items-center gap-1">
+                  <div className="sm:col-span-2 flex items-center gap-1">
                     <input
                       type="number"
                       value={v.stock}
@@ -723,7 +778,7 @@ export function AdminProductsTab({
                         setForm({ ...form, variants: next });
                       }}
                       placeholder="Stock"
-                      className="w-full px-2.5 py-1.5 rounded border border-[#D8B8EB] text-xs"
+                      className="w-full px-2 py-1.5 rounded border border-[#D8B8EB] bg-white text-xs"
                     />
                     <button
                       type="button"
@@ -733,7 +788,8 @@ export function AdminProductsTab({
                           variants: f.variants.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="text-red-700 p-1"
+                      className="text-red-700 p-1 hover:bg-red-50 rounded"
+                      aria-label="Remove variant"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
